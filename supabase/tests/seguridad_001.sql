@@ -84,7 +84,7 @@ begin
   if n <> 1 then raise exception 'profesor ve % perfiles (solo debe ver el suyo)', n; end if;
   select count(*) into n from public.tutores;
   if n <> 0 then raise exception 'profesor ve tutores'; end if;
-  perform public.t_falla($$update public.perfiles set rol = 'rector' where id = auth.uid()$$, 'profesor se hace rector');
+  perform public.t_falla($$update public.perfiles set rol = 'rector' where id = auth.uid()$$, 'profesor se hace rector (permission denied)');
   perform public.t_falla($$select public.aprobar_cuenta('00000000-0000-0000-0000-0000000000a3')$$, 'profesor aprueba');
   reset role;
 

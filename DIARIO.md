@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · fix · supabase/tests/seguridad_001.sql: funciones auxiliares en public (dentro de la transacción con rollback) porque pg_temp no existe en el entorno remoto.
 - 2026-12-16 · impl · Pruebas SQL de seguridad 001 pasan (supabase/tests/seguridad_001.sql, con rollback); migraciones que retiran privilegios de escritura a authenticated y de lectura de perfiles/tutores a anon. Creadas las academias "La orden del fuego" y "La orden del trueno" y la cuenta de pruebas test-rector (Rector); login verificado en el navegador.
 - 2026-12-16 · fix · .prettierignore ignora supabase/config.jsonc y supabase/.temp para que format:check pase.
 - 2026-12-15 · impl · Spec 001 T2 (registro.ts con TDD, 28 tests) y T3-T6 (migración auth_rls_rpc aplicada: trigger de alta, RLS, RPC aprobar/rechazar/desactivar/reactivar/volver_a_solicitar); T7 script supabase/seed/primer_rector.sql; pruebas SQL en supabase/tests/seguridad_001.sql aún sin ejecutar.
