@@ -1,10 +1,99 @@
-import { Button } from '@heroui/react'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { ProveedorAuth } from './lib/auth/ProveedorAuth'
+import { useAuth, type Rol } from './lib/auth/contexto'
+import { Shell } from './app/Shell'
+import { Login } from './features/auth/Login'
+import { Registro } from './features/auth/Registro'
+import { Recuperar } from './features/auth/Recuperar'
+import { NuevaContrasena } from './features/auth/NuevaContrasena'
+import { EstadoCuenta } from './features/auth/EstadoCuenta'
+import { Inicio } from './features/inicio/Inicio'
+import { Personas } from './features/personas/Personas'
+import { Academias } from './features/academias/Academias'
+
+function Cargando() {
+  return (
+    <p className="p-8 text-tinta-suave" role="status">
+      Cargando…
+    </p>
+  )
+}
+
+/** Solo entran cuentas con sesión y estado activo (CA2, CA5). */
+function Privada({ roles, children }: { roles?: Rol[]; children: React.ReactNode }) {
+  const { cargando, sesion, perfil } = useAuth()
+  if (cargando) return <Cargando />
+  if (!sesion) return <Navigate to="/entrar" replace />
+  if (!perfil) return <Cargando />
+  if (perfil.estado !== 'activo') return <EstadoCuenta />
+  if (roles && !roles.includes(perfil.rol)) return <Navigate to="/" replace />
+  return <>{children}</>
+}
+
+/** Las pantallas de acceso redirigen si ya hay sesión. */
+function Publica({ children }: { children: React.ReactNode }) {
+  const { cargando, sesion } = useAuth()
+  if (cargando) return <Cargando />
+  if (sesion) return <Navigate to="/" replace />
+  return <>{children}</>
+}
 
 export default function App() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 p-6">
-      <h1 className="text-2xl font-bold">Ludosport · Asistencias</h1>
-      <Button>Entrar</Button>
-    </main>
+    <ProveedorAuth>
+      <Routes>
+        <Route
+          path="/entrar"
+          element={
+            <Publica>
+              <Login />
+            </Publica>
+          }
+        />
+        <Route
+          path="/registro"
+          element={
+            <Publica>
+              <Registro />
+            </Publica>
+          }
+        />
+        <Route
+          path="/recuperar"
+          element={
+            <Publica>
+              <Recuperar />
+            </Publica>
+          }
+        />
+        <Route path="/nueva-contrasena" element={<NuevaContrasena />} />
+        <Route
+          element={
+            <Privada>
+              <Shell />
+            </Privada>
+          }
+        >
+          <Route index element={<Inicio />} />
+          <Route
+            path="personas"
+            element={
+              <Privada roles={['rector', 'dean']}>
+                <Personas />
+              </Privada>
+            }
+          />
+          <Route
+            path="academias"
+            element={
+              <Privada roles={['rector']}>
+                <Academias />
+              </Privada>
+            }
+          />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </ProveedorAuth>
   )
 }

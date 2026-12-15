@@ -3,6 +3,8 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-15 · impl · Spec 001 T2 (registro.ts con TDD, 28 tests) y T3-T6 (migración auth_rls_rpc aplicada: trigger de alta, RLS, RPC aprobar/rechazar/desactivar/reactivar/volver_a_solicitar); T7 script supabase/seed/primer_rector.sql; pruebas SQL en supabase/tests/seguridad_001.sql aún sin ejecutar.
+- 2026-12-15 · impl · UI de acceso (T9/T10, borrador): login, registro con tutor, recuperar, estado de cuenta, personas, academias y rutas por rol; diseño con hoja de luz por rol (frontend-design), revisado en móvil y escritorio con agent-browser.
 - 2026-12-15 · regla · Spec 001 R7 + T12: todos los roles pueden tener imagen de perfil (avatar circular, iniciales por defecto); detalles abiertos (tamaño, formatos, visibilidad).
 - 2026-12-15 · impl · Spec 001 T1 hecha: migración perfiles_tutores_roles aplicada a producción (academias mínima, perfiles, tutores, rol_actual/academia_actual, RLS sin políticas); tipos regenerados; db:push ahora usa --remote.
 - 2026-12-15 · regla · Ramas: main, integration, development; cada feature sale de development, se valida en integration y luego pasa a main (CLAUDE.md).
