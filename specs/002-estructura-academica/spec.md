@@ -32,6 +32,8 @@ Definir qué existe en Ludosport dentro de la app: academias, clases con su hora
 - R10: el Rector puede cambiar a un alumno de academia; el historial queda en la de origen y el saldo de recuperables se reinicia en la nueva (RN36).
 - R11: todos los horarios, plazos y festivos usan la zona horaria única de la app, Europa/Madrid (RN35).
 
+- R12: una academia tiene nombre y ciudad (p. ej. "La orden del fuego", Valencia). La ciudad la define el Rector al crearla o editarla y se muestra junto al nombre.
+
 ## Historias de usuario
 
 - HU1: como Rector, quiero crear, editar y desactivar academias y asignarles un Dean.
