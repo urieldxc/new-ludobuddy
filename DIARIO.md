@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · impl · Verificado en navegador: validación del tutor del menor (CA4), el Dean ve sus datos, rechazo con motivo y volver a solicitar (R2, R6). Cuenta de prueba test-menor (alumno menor, fuego, sergiota.cs.alter+menor@gmail.com, adminadmin), creada por SQL por el límite de correos de Auth. Rama feature/001-t1-perfiles mergeada a development.
 - 2026-12-16 · impl · Cuentas de prueba test-dean (una por academia, pass adminadmin, correos sergiota.cs.alter+dean-fuego/trueno@gmail.com): registro por UI y aprobación por el Rector verificados en navegador; T9/T10 hechas. El de trueno se creó por SQL por el límite de correos de Auth.
 - 2026-12-16 · fix · supabase/tests/seguridad_001.sql: funciones auxiliares en public (dentro de la transacción con rollback) porque pg_temp no existe en el entorno remoto.
 - 2026-12-16 · impl · Pruebas SQL de seguridad 001 pasan (supabase/tests/seguridad_001.sql, con rollback); migraciones que retiran privilegios de escritura a authenticated y de lectura de perfiles/tutores a anon. Creadas las academias "La orden del fuego" y "La orden del trueno" y la cuenta de pruebas test-rector (Rector); login verificado en el navegador.
