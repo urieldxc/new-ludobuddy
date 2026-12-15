@@ -164,9 +164,30 @@ export type Database = {
     }
     Functions: {
       academia_actual: { Args: Record<PropertyKey, never>; Returns: string }
+      aprobar_cuenta: { Args: { p_id: string }; Returns: undefined }
+      cambiar_estado_cuenta: {
+        Args: {
+          p_desde: Database["public"]["Enums"]["estado_cuenta"][]
+          p_hacia: Database["public"]["Enums"]["estado_cuenta"]
+          p_id: string
+          p_motivo?: string
+        }
+        Returns: undefined
+      }
+      desactivar_cuenta: { Args: { p_id: string }; Returns: undefined }
+      puede_gestionar: { Args: { p_objetivo: string }; Returns: boolean }
+      reactivar_cuenta: { Args: { p_id: string }; Returns: undefined }
+      rechazar_cuenta: {
+        Args: { p_id: string; p_motivo?: string }
+        Returns: undefined
+      }
       rol_actual: {
         Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["rol_usuario"]
+      }
+      volver_a_solicitar: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
       }
     }
     Enums: {
