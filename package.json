@@ -12,7 +12,10 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "db:types": "supabase gen types typescript --remote > src/lib/supabase/tipos.ts",
+    "db:push": "supabase db push",
+    "db:nueva": "supabase migration new"
   },
   "dependencies": {
     "@heroui/react": "^3.2.9",
@@ -37,6 +40,7 @@
     "jsdom": "^31.3.0",
     "oxlint": "^1.97.0",
     "prettier": "^3.10.3",
+    "supabase": "^3.6.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.3",
     "vitest": "^5.1.2"

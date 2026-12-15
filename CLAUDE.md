@@ -14,7 +14,8 @@ Es una app web para las clases de Ludosport. Stack: React + Vite + TypeScript co
 - `npm test`: todos los tests (Vitest, una pasada). `npm run test:watch`: modo vigilancia.
 - Un solo archivo de tests: `npx vitest run src/lib/tiempo/tiempo.test.ts`. Un solo test por nombre: `npx vitest run -t "puede avisar justo 2 horas antes"`.
 - Los tests viven junto al código (`*.test.ts(x)`); las reglas puras en `src/domain/` y los helpers de hora en `src/lib/tiempo/` (Europa/Madrid, `puedeAvisar`, `instanteMadrid`).
-- Supabase: copia `.env.example` a `.env.local` con la URL y la clave publicable (nunca la `service_role`). El cliente está en `src/lib/supabase/cliente.ts` y `config.ts` rechaza claves secretas. Pendiente (hito 0, T8-T9): comandos de migraciones y generación de tipos.
+- Supabase: copia `.env.example` a `.env.local` con la URL y la clave publicable (nunca la `service_role`). El cliente está en `src/lib/supabase/cliente.ts` y `config.ts` rechaza claves secretas. 
+- Base de datos (la CLI de Supabase es una devDependency, así que no hace falta `npx`; fuera de los scripts de npm usa `npx.cmd` en PowerShell si la política de scripts lo bloquea): el proyecto `qrunykeagidnlfoopqtw` está enlazado (`supabase/`). `npm run db:nueva -- nombre` crea una migración en `supabase/migrations/`, `npm run db:push` la aplica al proyecto remoto y `npm run db:types` regenera `src/lib/supabase/tipos.ts` (no editar a mano). El proyecto está marcado como "production" en la CLI y es el único: toda migración se aplica a él directamente, así que revísala antes de `db:push`.
 
 ## Flujo Spec-Driven Development
 

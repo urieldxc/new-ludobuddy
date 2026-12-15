@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-15 · impl · Hito 0 completo (T8-T9): supabase init + link a qrunykeagidnlfoopqtw, supabase/migrations, tipos generados (db:types), cliente tipado, scripts db:*; primer commit hecho.
 - 2026-12-15 · impl · Hito 0 T7: .env.local y .env.example, @supabase/supabase-js, src/lib/supabase (config validada, rechaza service_role); proyecto responde (auth health 200); 17 tests.
 - 2026-12-15 · impl · Hito 0 T1-T6: git, Vite+React+TS, Tailwind 4 + HeroUI 3, oxlint+Prettier, Vitest; src/domain/constantes.ts (esMenorDeEdad) y src/lib/tiempo (instanteMadrid, puedeAvisar) con 13 tests. Pendiente T7-T9 (Supabase).
 - 2026-12-15 · decisión · Plan técnico aprobado: specs/plan.md (React+Vite+TS, HeroUI+Tailwind, Supabase nube sin Docker, reglas en RPC, saldo derivado de movimientos, RLS); borradores de tasks en specs/hito-0-base y specs/001-autenticacion-roles; CLAUDE.md actualizado.

@@ -9,6 +9,6 @@ Estado: borrador para tu revisión. Deriva de `specs/plan.md`. No tiene spec fun
 - [x] T5: Vitest (+ Testing Library) con un test de ejemplo. Hecho si `npm test` pasa.
 - [x] T6: crear `src/domain/constantes.ts` y `src/lib/tiempo` (Europa/Madrid, plazo de aviso 2 h, mayoría de edad 18), con tests. Hecho si los tests pasan.
 - [x] T7: **tú** creas el proyecto Supabase de desarrollo y me das la URL y la `anon key` (nunca la `service_role`); yo creo `.env.local` y `.env.example`. Hecho si el cliente `src/lib/supabase` responde.
-- [ ] T8: enlazar la CLI con `npx supabase` (login y `link`), crear `supabase/migrations/` y generar tipos TypeScript. Hecho si el comando de tipos funciona.
-- [ ] T9: añadir al `CLAUDE.md` los comandos reales (dev, build, lint, test, un solo test, migraciones y tipos). Hecho si coinciden con `package.json`.
+- [x] T8: enlazar la CLI con `npx supabase` (login y `link`), crear `supabase/migrations/` y generar tipos TypeScript. Hecho si el comando de tipos funciona.
+- [x] T9: añadir al `CLAUDE.md` los comandos reales (dev, build, lint, test, un solo test, migraciones y tipos). Hecho si coinciden con `package.json`.
 - [ ] T10: entrada en `DIARIO.md` y revisión contigo.
