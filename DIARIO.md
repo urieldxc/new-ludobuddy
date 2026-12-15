@@ -3,6 +3,9 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-15 · regla · Spec 001 R7 + T12: todos los roles pueden tener imagen de perfil (avatar circular, iniciales por defecto); detalles abiertos (tamaño, formatos, visibilidad).
+- 2026-12-15 · impl · Spec 001 T1 hecha: migración perfiles_tutores_roles aplicada a producción (academias mínima, perfiles, tutores, rol_actual/academia_actual, RLS sin políticas); tipos regenerados; db:push ahora usa --remote.
+- 2026-12-15 · regla · Ramas: main, integration, development; cada feature sale de development, se valida en integration y luego pasa a main (CLAUDE.md).
 - 2026-12-15 · regla · frontend-design es de uso obligatorio siempre al crear la UI (además de agent-browser); corregido en CLAUDE.md. Remoto origin = urieldxc/new-ludobuddy.
 - 2026-12-15 · decisión · Instaladas skills agent-browser (uso SIEMPRE al crear la UI), frontend-design y vercel-react-best-practices en .claude/skills; regla anotada en CLAUDE.md.
 - 2026-12-15 · fix · supabase pasa a devDependency y db:types usa --remote; tipos.ts regenerado tras quedar vacío por un fallo del script (package.json, src/lib/supabase/tipos.ts).

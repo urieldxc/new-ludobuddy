@@ -2,7 +2,7 @@
 
 Estado: borrador para tu revisión. Se ejecutan después del hito 0. Cada tarea sigue TDD (rojo, verde, refactor) y termina con una entrada en `DIARIO.md`. Los criterios (CA) y reglas (R) son los de `specs/001-autenticacion-roles/spec.md`.
 
-- [ ] T1: migración con `perfiles` (rol, estado, academia, datos personales), `tutores` y funciones `rol_actual()` y `academia_actual()`. Cubre R2, R3. Hecho si las tablas existen y los tipos se regeneran.
+- [x] T1: migración con `perfiles` (rol, estado, academia, datos personales), `tutores` y funciones `rol_actual()` y `academia_actual()`. Cubre R2, R3. Hecho si las tablas existen y los tipos se regeneran.
 - [ ] T2: dominio: validación del registro (campos obligatorios, mayoría de edad en 18, tutor y consentimiento si es menor, contraseña de 8 o más). Cubre CA1, CA4, R5. Hecho si los tests de `src/domain` pasan.
 - [ ] T3: trigger de alta: al registrarse en Auth se crea el perfil en estado "pendiente" y solo con rol Dean, profesor o alumno (nunca Rector). Cubre CA1, CA7. Hecho si un intento de rol Rector falla.
 - [ ] T4: RLS de `perfiles` y `tutores` según la matriz de la spec: Dean solo su academia, alumno solo lo propio, profesor sin acceso directo (vista con solo nombre). Cubre CA3, CA6. Hecho si las pruebas negativas con usuarios de cada rol pasan.
@@ -13,3 +13,4 @@ Estado: borrador para tu revisión. Se ejecutan después del hito 0. Cada tarea 
 - [ ] T9: pantallas: registro (con datos del tutor si es menor), inicio de sesión, recuperar contraseña, y bandeja de solicitudes pendientes para Dean y Rector, con error genérico en credenciales incorrectas. Cubre CA1, CA2, CA5, HU1 a HU5. Hecho si el recorrido por rol funciona en móvil y escritorio.
 - [ ] T10: rutas protegidas por rol y estado (pendiente, rechazado o desactivado no entran). Cubre CA2, CA5. Hecho si cada rol llega solo a su pantalla.
 - [ ] T11: pruebas de integración con usuarios Rector, Dean A, Dean B, profesor y alumno; limpieza de datos de prueba. Hecho si todos los CA de la spec tienen una prueba.
+- [ ] T12: imagen de perfil (R7): columna de avatar en `perfiles`, bucket de Storage con políticas (cada usuario solo su imagen), componente de avatar con iniciales por defecto y subida desde el perfil. Hecho cuando cualquier rol sube, cambia y quita su imagen. Pendiente de cerrar tamaño, formatos y visibilidad.

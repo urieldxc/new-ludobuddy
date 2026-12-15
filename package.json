@@ -14,7 +14,7 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc -b",
     "db:types": "supabase gen types typescript --remote > src/lib/supabase/tipos.ts",
-    "db:push": "supabase db push",
+    "db:push": "supabase db push --remote",
     "db:nueva": "supabase migration new"
   },
   "dependencies": {

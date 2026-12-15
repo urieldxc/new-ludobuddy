@@ -39,16 +39,139 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      academias: {
+        Row: {
+          creada_en: string
+          id: string
+          nombre: string
+        }
+        ComputedFields: never
+        Insert: {
+          creada_en?: string
+          id?: string
+          nombre: string
+        }
+        Update: {
+          creada_en?: string
+          id?: string
+          nombre?: string
+        }
+        Relationships: []
+      }
+      perfiles: {
+        Row: {
+          academia_id: string | null
+          actualizado_en: string
+          correo: string
+          creado_en: string
+          estado: Database["public"]["Enums"]["estado_cuenta"]
+          id: string
+          motivo_rechazo: string | null
+          nacimiento: string
+          nombre: string
+          rol: Database["public"]["Enums"]["rol_usuario"]
+          telefono: string
+        }
+        ComputedFields: never
+        Insert: {
+          academia_id?: string | null
+          actualizado_en?: string
+          correo: string
+          creado_en?: string
+          estado?: Database["public"]["Enums"]["estado_cuenta"]
+          id: string
+          motivo_rechazo?: string | null
+          nacimiento: string
+          nombre: string
+          rol: Database["public"]["Enums"]["rol_usuario"]
+          telefono: string
+        }
+        Update: {
+          academia_id?: string | null
+          actualizado_en?: string
+          correo?: string
+          creado_en?: string
+          estado?: Database["public"]["Enums"]["estado_cuenta"]
+          id?: string
+          motivo_rechazo?: string | null
+          nacimiento?: string
+          nombre?: string
+          rol?: Database["public"]["Enums"]["rol_usuario"]
+          telefono?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "perfiles_academia_id_fkey"
+            columns: ["academia_id"]
+            isOneToOne: false
+            referencedRelation: "academias"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tutores: {
+        Row: {
+          alumno_id: string
+          consentimiento: boolean
+          contacto: string
+          creado_en: string
+          id: string
+          nombre: string
+          verificado_en: string | null
+          verificado_por: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          alumno_id: string
+          consentimiento: boolean
+          contacto: string
+          creado_en?: string
+          id?: string
+          nombre: string
+          verificado_en?: string | null
+          verificado_por?: string | null
+        }
+        Update: {
+          alumno_id?: string
+          consentimiento?: boolean
+          contacto?: string
+          creado_en?: string
+          id?: string
+          nombre?: string
+          verificado_en?: string | null
+          verificado_por?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tutores_alumno_id_fkey"
+            columns: ["alumno_id"]
+            isOneToOne: true
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tutores_verificado_por_fkey"
+            columns: ["verificado_por"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      academia_actual: { Args: Record<PropertyKey, never>; Returns: string }
+      rol_actual: {
+        Args: Record<PropertyKey, never>
+        Returns: Database["public"]["Enums"]["rol_usuario"]
+      }
     }
     Enums: {
-      [_ in never]: never
+      estado_cuenta: "pendiente" | "activo" | "rechazado" | "desactivado"
+      rol_usuario: "rector" | "dean" | "profesor" | "alumno"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -178,6 +301,9 @@ export const Constants = {
     Enums: {},
   },
   public: {
-    Enums: {},
+    Enums: {
+      estado_cuenta: ["pendiente", "activo", "rechazado", "desactivado"],
+      rol_usuario: ["rector", "dean", "profesor", "alumno"],
+    },
   },
 } as const
