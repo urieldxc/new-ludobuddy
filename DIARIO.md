@@ -3,6 +3,16 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · impl · Verificado en navegador: validación del tutor del menor (CA4), el Dean ve sus datos, rechazo con motivo y volver a solicitar (R2, R6). Cuenta de prueba test-menor (alumno menor, fuego, sergiota.cs.alter+menor@gmail.com, adminadmin), creada por SQL por el límite de correos de Auth. Rama feature/001-t1-perfiles mergeada a development.
+- 2026-12-16 · impl · Cuentas de prueba test-dean (una por academia, pass adminadmin, correos sergiota.cs.alter+dean-fuego/trueno@gmail.com): registro por UI y aprobación por el Rector verificados en navegador; T9/T10 hechas. El de trueno se creó por SQL por el límite de correos de Auth.
+- 2026-12-16 · fix · supabase/tests/seguridad_001.sql: funciones auxiliares en public (dentro de la transacción con rollback) porque pg_temp no existe en el entorno remoto.
+- 2026-12-16 · impl · Pruebas SQL de seguridad 001 pasan (supabase/tests/seguridad_001.sql, con rollback); migraciones que retiran privilegios de escritura a authenticated y de lectura de perfiles/tutores a anon. Creadas las academias "La orden del fuego" y "La orden del trueno" y la cuenta de pruebas test-rector (Rector); login verificado en el navegador.
+- 2026-12-16 · fix · .prettierignore ignora supabase/config.jsonc y supabase/.temp para que format:check pase.
+- 2026-12-15 · impl · Spec 001 T2 (registro.ts con TDD, 28 tests) y T3-T6 (migración auth_rls_rpc aplicada: trigger de alta, RLS, RPC aprobar/rechazar/desactivar/reactivar/volver_a_solicitar); T7 script supabase/seed/primer_rector.sql; pruebas SQL en supabase/tests/seguridad_001.sql aún sin ejecutar.
+- 2026-12-15 · impl · UI de acceso (T9/T10, borrador): login, registro con tutor, recuperar, estado de cuenta, personas, academias y rutas por rol; diseño con hoja de luz por rol (frontend-design), revisado en móvil y escritorio con agent-browser.
+- 2026-12-15 · regla · Spec 001 R7 + T12: todos los roles pueden tener imagen de perfil (avatar circular, iniciales por defecto); detalles abiertos (tamaño, formatos, visibilidad).
+- 2026-12-15 · impl · Spec 001 T1 hecha: migración perfiles_tutores_roles aplicada a producción (academias mínima, perfiles, tutores, rol_actual/academia_actual, RLS sin políticas); tipos regenerados; db:push ahora usa --remote.
+- 2026-12-15 · regla · Ramas: main, integration, development; cada feature sale de development, se valida en integration y luego pasa a main (CLAUDE.md).
 - 2026-12-15 · regla · frontend-design es de uso obligatorio siempre al crear la UI (además de agent-browser); corregido en CLAUDE.md. Remoto origin = urieldxc/new-ludobuddy.
 - 2026-12-15 · decisión · Instaladas skills agent-browser (uso SIEMPRE al crear la UI), frontend-design y vercel-react-best-practices en .claude/skills; regla anotada en CLAUDE.md.
 - 2026-12-15 · fix · supabase pasa a devDependency y db:types usa --remote; tipos.ts regenerado tras quedar vacío por un fallo del script (package.json, src/lib/supabase/tipos.ts).

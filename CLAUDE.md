@@ -17,6 +17,10 @@ Es una app web para las clases de Ludosport. Stack: React + Vite + TypeScript co
 - Supabase: copia `.env.example` a `.env.local` con la URL y la clave publicable (nunca la `service_role`). El cliente está en `src/lib/supabase/cliente.ts` y `config.ts` rechaza claves secretas. 
 - Base de datos (la CLI de Supabase es una devDependency, así que no hace falta `npx`; fuera de los scripts de npm usa `npx.cmd` en PowerShell si la política de scripts lo bloquea): el proyecto `qrunykeagidnlfoopqtw` está enlazado (`supabase/`). `npm run db:nueva -- nombre` crea una migración en `supabase/migrations/`, `npm run db:push` la aplica al proyecto remoto y `npm run db:types` regenera `src/lib/supabase/tipos.ts` (no editar a mano). El proyecto está marcado como "production" en la CLI y es el único: toda migración se aplica a él directamente, así que revísala antes de `db:push`.
 
+## Ramas
+
+`main` (producción), `integration` (testeo) y `development`. Cada feature nueva sale de `development` en su propia rama (`feature/...`); validada, se mergea a `integration` para testeo y, si está ok, a `main`. No hagas push directo a `main`.
+
 ## Skills de frontend
 
 Instaladas en `.claude/skills/`: `agent-browser`, `frontend-design` y `vercel-react-best-practices`. Reglas del usuario: **usa SIEMPRE la skill `frontend-design` al crear la interfaz de frontend** y **SIEMPRE `agent-browser` al crear o revisar la interfaz** (abrir la app, capturar y comprobar en móvil y escritorio). Requiere la CLI: `npm i -g agent-browser && agent-browser install`; antes de usarla ejecuta `agent-browser skills get core`.

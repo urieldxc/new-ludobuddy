@@ -4,3 +4,5 @@ package-lock.json
 .claude
 *.md
 src/lib/supabase/tipos.ts
+supabase/config.jsonc
+supabase/.temp

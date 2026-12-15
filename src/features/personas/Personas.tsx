@@ -1,0 +1,205 @@
+import { useCallback, useEffect, useState } from 'react'
+import { Button } from '@heroui/react'
+import { supabase } from '../../lib/supabase/cliente'
+import { useAuth, type Perfil, type EstadoCuenta } from '../../lib/auth/contexto'
+import { esMenorDeEdad } from '../../domain/constantes'
+import { Avatar } from '../../ui/Avatar'
+import { ROL_ETIQUETA } from '../../ui/roles'
+
+type Tutor = { alumno_id: string; nombre: string; contacto: string }
+const ETIQUETA_ESTADO: Record<EstadoCuenta, string> = {
+  pendiente: 'Pendiente',
+  activo: 'Activa',
+  rechazado: 'Rechazada',
+  desactivado: 'Desactivada',
+}
+const hoyISO = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' })
+
+export function Personas() {
+  const { perfil: yo } = useAuth()
+  const [personas, setPersonas] = useState<Perfil[] | null>(null)
+  const [tutores, setTutores] = useState<Record<string, Tutor>>({})
+  const [academias, setAcademias] = useState<Record<string, string>>({})
+  const [error, setError] = useState('')
+
+  const cargar = useCallback(async () => {
+    const [p, t, a] = await Promise.all([
+      supabase
+        .from('perfiles')
+        .select('*')
+        .neq('id', yo?.id ?? '')
+        .order('creado_en'),
+      supabase.from('tutores').select('alumno_id, nombre, contacto'),
+      supabase.from('academias').select('id, nombre'),
+    ])
+    setPersonas(p.data ?? [])
+    setTutores(Object.fromEntries((t.data ?? []).map((x) => [x.alumno_id, x])))
+    setAcademias(Object.fromEntries((a.data ?? []).map((x) => [x.id, x.nombre])))
+  }, [yo?.id])
+  useEffect(() => {
+    void cargar()
+  }, [cargar])
+
+  async function accion(
+    nombre: 'aprobar_cuenta' | 'rechazar_cuenta' | 'desactivar_cuenta' | 'reactivar_cuenta',
+    id: string,
+    motivo?: string,
+  ) {
+    setError('')
+    const { error: fallo } =
+      nombre === 'rechazar_cuenta'
+        ? await supabase.rpc(nombre, { p_id: id, p_motivo: motivo })
+        : await supabase.rpc(nombre, { p_id: id })
+    if (fallo) setError('No se pudo completar la acción.')
+    await cargar()
+  }
+
+  const pendientes = (personas ?? []).filter((p) => p.estado === 'pendiente')
+  const resto = (personas ?? []).filter((p) => p.estado !== 'pendiente')
+
+  return (
+    <section className="flex flex-col gap-8">
+      <h1 className="text-3xl font-bold">Personas</h1>
+      {error ? (
+        <p role="alert" className="font-semibold text-error">
+          {error}
+        </p>
+      ) : null}
+
+      <div className="flex flex-col gap-3">
+        <h2 className="text-xl font-bold">Solicitudes pendientes</h2>
+        {personas && pendientes.length === 0 ? (
+          <p className="text-tinta-suave">No hay solicitudes pendientes.</p>
+        ) : null}
+        <ul className="flex flex-col gap-3">
+          {pendientes.map((p) => (
+            <Solicitud
+              key={p.id}
+              p={p}
+              tutor={tutores[p.id]}
+              academia={academias[p.academia_id ?? '']}
+              menor={p.rol === 'alumno' && esMenorDeEdad(p.nacimiento, hoyISO())}
+              onAprobar={() => accion('aprobar_cuenta', p.id)}
+              onRechazar={(m) => accion('rechazar_cuenta', p.id, m)}
+            />
+          ))}
+        </ul>
+      </div>
+
+      <div className="flex flex-col gap-3">
+        <h2 className="text-xl font-bold">Cuentas</h2>
+        {personas && resto.length === 0 ? (
+          <p className="text-tinta-suave">Aún no hay cuentas.</p>
+        ) : null}
+        <ul className="flex flex-col gap-2">
+          {resto.map((p) => (
+            <li
+              key={p.id}
+              className="flex flex-wrap items-center gap-3 rounded-lg bg-white px-4 py-3"
+            >
+              <Avatar nombre={p.nombre} rol={p.rol} />
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-semibold">{p.nombre}</p>
+                <p className="truncate text-sm text-tinta-suave">
+                  {ROL_ETIQUETA[p.rol]} · {academias[p.academia_id ?? ''] ?? 'Sin academia'} ·{' '}
+                  {ETIQUETA_ESTADO[p.estado]}
+                </p>
+              </div>
+              {p.estado === 'activo' ? (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onPress={() => void accion('desactivar_cuenta', p.id)}
+                >
+                  Desactivar
+                </Button>
+              ) : null}
+              {p.estado === 'desactivado' ? (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onPress={() => void accion('reactivar_cuenta', p.id)}
+                >
+                  Reactivar
+                </Button>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+function Solicitud({
+  p,
+  tutor,
+  academia,
+  menor,
+  onAprobar,
+  onRechazar,
+}: {
+  p: Perfil
+  tutor?: Tutor
+  academia?: string
+  menor: boolean
+  onAprobar: () => void
+  onRechazar: (motivo: string) => void
+}) {
+  const [rechazando, setRechazando] = useState(false)
+  const [motivo, setMotivo] = useState('')
+  return (
+    <li className="flex flex-col gap-3 rounded-xl bg-white p-4">
+      <div className="flex items-center gap-3">
+        <Avatar nombre={p.nombre} rol={p.rol} />
+        <div className="min-w-0">
+          <p className="truncate font-semibold">{p.nombre}</p>
+          <p className="truncate text-sm text-tinta-suave">
+            {ROL_ETIQUETA[p.rol]} · {academia ?? 'Sin academia'}
+          </p>
+        </div>
+      </div>
+      <p className="text-sm text-tinta-suave">
+        {p.correo} · {p.telefono} · Nacimiento: {p.nacimiento}
+      </p>
+      {menor ? (
+        <p className="rounded-lg bg-papel p-3 text-sm">
+          <strong>Menor de edad.</strong>{' '}
+          {tutor
+            ? `Tutor: ${tutor.nombre} (${tutor.contacto}), con consentimiento declarado. Verifícalo antes de aprobar.`
+            : 'Sin datos de tutor.'}
+        </p>
+      ) : null}
+      {rechazando ? (
+        <div className="flex flex-col gap-2">
+          <label htmlFor={`m-${p.id}`} className="text-sm font-semibold">
+            Motivo (opcional)
+          </label>
+          <input
+            id={`m-${p.id}`}
+            className="campo"
+            value={motivo}
+            onChange={(e) => setMotivo(e.target.value)}
+          />
+          <div className="flex gap-2">
+            <Button size="sm" variant="danger" onPress={() => onRechazar(motivo)}>
+              Rechazar solicitud
+            </Button>
+            <Button size="sm" variant="ghost" onPress={() => setRechazando(false)}>
+              Cancelar
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <div className="flex gap-2">
+          <Button size="sm" variant="primary" onPress={onAprobar}>
+            Aprobar
+          </Button>
+          <Button size="sm" variant="outline" onPress={() => setRechazando(true)}>
+            Rechazar
+          </Button>
+        </div>
+      )}
+    </li>
+  )
+}
