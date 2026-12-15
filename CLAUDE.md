@@ -17,6 +17,10 @@ Es una app web para las clases de Ludosport. Stack: React + Vite + TypeScript co
 - Supabase: copia `.env.example` a `.env.local` con la URL y la clave publicable (nunca la `service_role`). El cliente está en `src/lib/supabase/cliente.ts` y `config.ts` rechaza claves secretas. 
 - Base de datos (la CLI de Supabase es una devDependency, así que no hace falta `npx`; fuera de los scripts de npm usa `npx.cmd` en PowerShell si la política de scripts lo bloquea): el proyecto `qrunykeagidnlfoopqtw` está enlazado (`supabase/`). `npm run db:nueva -- nombre` crea una migración en `supabase/migrations/`, `npm run db:push` la aplica al proyecto remoto y `npm run db:types` regenera `src/lib/supabase/tipos.ts` (no editar a mano). El proyecto está marcado como "production" en la CLI y es el único: toda migración se aplica a él directamente, así que revísala antes de `db:push`.
 
+## Skills de frontend
+
+Instaladas en `.claude/skills/`: `agent-browser`, `frontend-design` y `vercel-react-best-practices`. Regla del usuario: **usa SIEMPRE `agent-browser` al crear o revisar la interfaz de frontend** (abrir la app, capturar y comprobar en móvil y escritorio). Requiere la CLI: `npm i -g agent-browser && agent-browser install`; antes de usarla ejecuta `agent-browser skills get core`.
+
 ## Flujo Spec-Driven Development
 
 La especificación es la fuente de verdad. Vive en `specs/NNN-nombre/` con tres archivos: `spec.md`, `plan.md` y `tasks.md`.

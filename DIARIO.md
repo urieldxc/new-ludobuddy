@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-15 · decisión · Instaladas skills agent-browser (uso SIEMPRE al crear la UI), frontend-design y vercel-react-best-practices en .claude/skills; regla anotada en CLAUDE.md.
 - 2026-12-15 · fix · supabase pasa a devDependency y db:types usa --remote; tipos.ts regenerado tras quedar vacío por un fallo del script (package.json, src/lib/supabase/tipos.ts).
 - 2026-12-15 · impl · Hito 0 completo (T8-T9): supabase init + link a qrunykeagidnlfoopqtw, supabase/migrations, tipos generados (db:types), cliente tipado, scripts db:*; primer commit hecho.
 - 2026-12-15 · impl · Hito 0 T7: .env.local y .env.example, @supabase/supabase-js, src/lib/supabase (config validada, rechaza service_role); proyecto responde (auth health 200); 17 tests.
