@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/diario-check.ps1\"",
+            "timeout": 30,
+            "statusMessage": "Comprobando DIARIO.md..."
+          }
+        ]
+      }
+    ]
+  }
+}
