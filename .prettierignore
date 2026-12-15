@@ -5,3 +5,4 @@ package-lock.json
 *.md
 src/lib/supabase/tipos.ts
 supabase/config.jsonc
+supabase/.temp
