@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · impl · Spec 002 T1: src/domain/sesiones.ts (generarSesiones: sin agosto, festivos cancelados, hora de Madrid con cambio de horario) con TDD, 9 tests.
 - 2026-12-16 · regla · Spec 002 R12 (academia con nombre y ciudad) y tasks.md de la 002 (T1-T18) redactado para revisión; rama feature/002-estructura-academica.
 - 2026-12-16 · decisión · Hito 1 (spec 001) integrado en development; siguiente: tasks.md de la spec 002 para revisión (incluye ciudad de la academia); pendientes de 001: T4, T8, T11, T12.
 - 2026-12-16 · impl · Verificado en navegador: validación del tutor del menor (CA4), el Dean ve sus datos, rechazo con motivo y volver a solicitar (R2, R6). Cuenta de prueba test-menor (alumno menor, fuego, sergiota.cs.alter+menor@gmail.com, adminadmin), creada por SQL por el límite de correos de Auth. Rama feature/001-t1-perfiles mergeada a development.

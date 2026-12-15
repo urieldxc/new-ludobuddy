@@ -4,7 +4,7 @@ Estado: borrador para tu revisión. Se ejecutan después del hito 1 (spec 001). 
 
 ## Datos y reglas (sin interfaz)
 
-- [ ] T1: dominio, generación de sesiones: dado el horario semanal de una clase (día y hora), un periodo y los festivos, devuelve las fechas y horas de sus sesiones, sin agosto y con la hora de Europa/Madrid correcta en los cambios de horario. Cubre R7, R11, CA2. Hecho si los tests de `src/domain` pasan (incluido un cambio de hora de marzo y de octubre).
+- [x] T1: dominio, generación de sesiones: dado el horario semanal de una clase (día y hora), un periodo y los festivos, devuelve las fechas y horas de sus sesiones, sin agosto y con la hora de Europa/Madrid correcta en los cambios de horario. Cubre R7, R11, CA2. Hecho si los tests de `src/domain` pasan (incluido un cambio de hora de marzo y de octubre).
 - [ ] T2: dominio, suscripción: N de un alumno en una semana a partir de su historial de matrículas (`desde`/`hasta`); cambiar la matrícula afecta desde esa semana y no a las pasadas. Cubre R2, CA5. Hecho si los tests con cambios a mitad de periodo pasan.
 - [ ] T3: migración: ampliar `academias` (ciudad, activa) y crear `periodos` (fechas configurables, uno activo), `clases`, `matriculas` (con `desde` y `hasta`), `sesiones` (activa, cancelada o extra; sustituto), `festivos` y `alumno_periodo` (Ludosport+ y federado por periodo, con histórico), con RLS por rol. Cubre R1, R8, R12, CA1, CA4. Hecho si las tablas existen, los tipos se regeneran y un Dean no ve ni edita la academia ajena.
 - [ ] T4: RPC de academias para el Rector: crear, editar (nombre y ciudad) y desactivar; una academia no puede tener dos Deans. Cubre HU1, CA1. Hecho si solo el Rector puede y la academia nueva queda sin Dean.
