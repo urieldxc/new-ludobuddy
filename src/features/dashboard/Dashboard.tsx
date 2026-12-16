@@ -185,32 +185,44 @@ export function Dashboard() {
         ) : null}
       </div>
 
-      {perfil?.rol === 'rector' && !academia && comparativa.length > 0 ? (
+      {perfil?.rol === 'rector' && !academia && academias.length > 0 ? (
         <div className="flex flex-col gap-2">
           <h2 className="text-xl font-bold">Comparativa entre academias</h2>
           <ul className="flex flex-col divide-y divide-linea rounded-xl border border-linea bg-white">
-            {comparativa.map((c) => (
-              <li
-                key={c.academiaId}
-                className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-3"
-              >
-                <span className="font-semibold">
-                  {academias.find((a) => a.id === c.academiaId)?.nombre ?? 'Academia'}
-                </span>
-                <span className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
-                  <span>
-                    {c.porcentajeMedio === null
-                      ? 'Sin datos'
-                      : `${Math.round(c.porcentajeMedio)} % de asistencia media`}
+            {academias.map((ac) => {
+              const c = comparativa.find((x) => x.academiaId === ac.id) ?? {
+                academiaId: ac.id,
+                alumnos: 0,
+                conDatos: 0,
+                porcentajeMedio: null,
+                ausenciasSinAviso: 0,
+                saldoTotal: 0,
+              }
+              return (
+                <li
+                  key={c.academiaId}
+                  className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-3"
+                >
+                  <span className="font-semibold">{ac.nombre}</span>
+                  <span className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                    <span>
+                      {c.porcentajeMedio === null
+                        ? 'Sin datos'
+                        : `${Math.round(c.porcentajeMedio)} % de asistencia media`}
+                    </span>
+                    <span>{c.alumnos === 1 ? '1 alumno' : `${c.alumnos} alumnos`}</span>
+                    <span>
+                      {c.ausenciasSinAviso === 1
+                        ? '1 falta sin aviso'
+                        : `${c.ausenciasSinAviso} faltas sin aviso`}
+                    </span>
+                    <span className={c.saldoTotal < 0 ? 'font-bold text-error' : ''}>
+                      Saldo {c.saldoTotal}
+                    </span>
                   </span>
-                  <span>{c.alumnos} alumnos</span>
-                  <span>{c.ausenciasSinAviso} faltas sin aviso</span>
-                  <span className={c.saldoTotal < 0 ? 'font-bold text-error' : ''}>
-                    Saldo {c.saldoTotal}
-                  </span>
-                </span>
-              </li>
-            ))}
+                </li>
+              )
+            })}
           </ul>
         </div>
       ) : null}
