@@ -41,22 +41,200 @@ export type Database = {
     Tables: {
       academias: {
         Row: {
+          activa: boolean
+          ciudad: string | null
           creada_en: string
           id: string
           nombre: string
         }
         ComputedFields: never
         Insert: {
+          activa?: boolean
+          ciudad?: string | null
           creada_en?: string
           id?: string
           nombre: string
         }
         Update: {
+          activa?: boolean
+          ciudad?: string | null
           creada_en?: string
           id?: string
           nombre?: string
         }
         Relationships: []
+      }
+      alumno_periodo: {
+        Row: {
+          actualizado_en: string
+          actualizado_por: string | null
+          alumno_id: string
+          federado: boolean
+          ludosport_plus: boolean
+          periodo_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actualizado_en?: string
+          actualizado_por?: string | null
+          alumno_id: string
+          federado?: boolean
+          ludosport_plus?: boolean
+          periodo_id: string
+        }
+        Update: {
+          actualizado_en?: string
+          actualizado_por?: string | null
+          alumno_id?: string
+          federado?: boolean
+          ludosport_plus?: boolean
+          periodo_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "alumno_periodo_actualizado_por_fkey"
+            columns: ["actualizado_por"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "alumno_periodo_alumno_id_fkey"
+            columns: ["alumno_id"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "alumno_periodo_periodo_id_fkey"
+            columns: ["periodo_id"]
+            isOneToOne: false
+            referencedRelation: "periodos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clases: {
+        Row: {
+          academia_id: string
+          activa: boolean
+          creada_en: string
+          dia: number
+          hora: string
+          id: string
+          nombre: string
+          profesor_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          academia_id: string
+          activa?: boolean
+          creada_en?: string
+          dia: number
+          hora: string
+          id?: string
+          nombre: string
+          profesor_id?: string | null
+        }
+        Update: {
+          academia_id?: string
+          activa?: boolean
+          creada_en?: string
+          dia?: number
+          hora?: string
+          id?: string
+          nombre?: string
+          profesor_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clases_academia_id_fkey"
+            columns: ["academia_id"]
+            isOneToOne: false
+            referencedRelation: "academias"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "clases_profesor_id_fkey"
+            columns: ["profesor_id"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      festivos: {
+        Row: {
+          academia_id: string
+          fecha: string
+          id: string
+          nombre: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          academia_id: string
+          fecha: string
+          id?: string
+          nombre?: string | null
+        }
+        Update: {
+          academia_id?: string
+          fecha?: string
+          id?: string
+          nombre?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "festivos_academia_id_fkey"
+            columns: ["academia_id"]
+            isOneToOne: false
+            referencedRelation: "academias"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      matriculas: {
+        Row: {
+          alumno_id: string
+          clase_id: string
+          creada_en: string
+          desde: string
+          hasta: string | null
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          alumno_id: string
+          clase_id: string
+          creada_en?: string
+          desde: string
+          hasta?: string | null
+          id?: string
+        }
+        Update: {
+          alumno_id?: string
+          clase_id?: string
+          creada_en?: string
+          desde?: string
+          hasta?: string | null
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "matriculas_alumno_id_fkey"
+            columns: ["alumno_id"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "matriculas_clase_id_fkey"
+            columns: ["clase_id"]
+            isOneToOne: false
+            referencedRelation: "clases"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       perfiles: {
         Row: {
@@ -105,6 +283,83 @@ export type Database = {
             columns: ["academia_id"]
             isOneToOne: false
             referencedRelation: "academias"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      periodos: {
+        Row: {
+          creado_en: string
+          fin: string
+          id: string
+          inicio: string
+          nombre: string
+        }
+        ComputedFields: never
+        Insert: {
+          creado_en?: string
+          fin: string
+          id?: string
+          inicio: string
+          nombre: string
+        }
+        Update: {
+          creado_en?: string
+          fin?: string
+          id?: string
+          inicio?: string
+          nombre?: string
+        }
+        Relationships: []
+      }
+      sesiones: {
+        Row: {
+          clase_id: string
+          creada_en: string
+          es_extra: boolean
+          estado: Database["public"]["Enums"]["estado_sesion"]
+          fecha: string
+          hora: string
+          id: string
+          inicio: string
+          sustituto_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          clase_id: string
+          creada_en?: string
+          es_extra?: boolean
+          estado?: Database["public"]["Enums"]["estado_sesion"]
+          fecha: string
+          hora: string
+          id?: string
+          inicio: string
+          sustituto_id?: string | null
+        }
+        Update: {
+          clase_id?: string
+          creada_en?: string
+          es_extra?: boolean
+          estado?: Database["public"]["Enums"]["estado_sesion"]
+          fecha?: string
+          hora?: string
+          id?: string
+          inicio?: string
+          sustituto_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sesiones_clase_id_fkey"
+            columns: ["clase_id"]
+            isOneToOne: false
+            referencedRelation: "clases"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sesiones_sustituto_id_fkey"
+            columns: ["sustituto_id"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
             referencedColumns: ["id"]
           },
         ]
@@ -164,6 +419,7 @@ export type Database = {
     }
     Functions: {
       academia_actual: { Args: Record<PropertyKey, never>; Returns: string }
+      academia_de_clase: { Args: { p_clase: string }; Returns: string }
       aprobar_cuenta: { Args: { p_id: string }; Returns: undefined }
       cambiar_estado_cuenta: {
         Args: {
@@ -192,6 +448,7 @@ export type Database = {
     }
     Enums: {
       estado_cuenta: "pendiente" | "activo" | "rechazado" | "desactivado"
+      estado_sesion: "activa" | "cancelada"
       rol_usuario: "rector" | "dean" | "profesor" | "alumno"
     }
     CompositeTypes: {
@@ -324,6 +581,7 @@ export const Constants = {
   public: {
     Enums: {
       estado_cuenta: ["pendiente", "activo", "rechazado", "desactivado"],
+      estado_sesion: ["activa", "cancelada"],
       rol_usuario: ["rector", "dean", "profesor", "alumno"],
     },
   },

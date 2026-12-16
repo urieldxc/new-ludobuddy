@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · impl · Spec 002 T2 (suscripcion.ts: N por semana, cambios rigen por semana completa; hasta = semana desde la que deja de contar) y T3 (migración estructura_academica aplicada: ciudad/activa, periodos, clases, matriculas, sesiones, festivos, alumno_periodo, RLS solo lectura); pruebas SQL en supabase/tests/seguridad_002.sql; ciudades Valencia/Castellón puestas.
 - 2026-12-16 · impl · Spec 002 T1: src/domain/sesiones.ts (generarSesiones: sin agosto, festivos cancelados, hora de Madrid con cambio de horario) con TDD, 9 tests.
 - 2026-12-16 · regla · Spec 002 R12 (academia con nombre y ciudad) y tasks.md de la 002 (T1-T18) redactado para revisión; rama feature/002-estructura-academica.
 - 2026-12-16 · decisión · Hito 1 (spec 001) integrado en development; siguiente: tasks.md de la spec 002 para revisión (incluye ciudad de la academia); pendientes de 001: T4, T8, T11, T12.
