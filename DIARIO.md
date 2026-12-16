@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · impl · Spec 007 T1-T2 (dominio con TDD): saldo.ts (calcularSaldo por periodo, negativo permitido) y movimientos.ts (efectoDeFila, movimientosDeCambio idempotente); 19 tests nuevos.
 - 2026-12-16 · regla · Recuperar también en otras academias: RN24 (000), R4 (003), R6/R9/CA11 (007) y tasks.md de la 007 actualizados.
 - 2026-12-16 · decisión · Redactado specs/007-recuperaciones-dashboard/tasks.md (T1-T14, 5 decisiones abiertas) pendiente de revisión.
 - 2026-12-16 · impl · Spec 003 cerrada y fusionada en development: rutas y menú (App.tsx, Shell.tsx), tasks.md T9-T12 marcadas y ajuste de validarAsistenciaInvitado (domain/invitados.ts) para el tutor del menor.
