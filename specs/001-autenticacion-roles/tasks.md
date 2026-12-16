@@ -9,7 +9,7 @@ Estado: borrador para tu revisión. Se ejecutan después del hito 0. Cada tarea 
 - [x] T5: RPC `aprobar_cuenta` y `rechazar_cuenta` (motivo opcional): jerarquía Rector a Deans y Dean a profesores y alumnos; el Dean verifica el consentimiento antes de aprobar un menor. Cubre CA2, CA3, R2, R6. Hecho si cada rol solo puede aprobar lo suyo.
 - [x] T6: RPC `desactivar_cuenta` y `reactivar_cuenta`, que conservan el historial. Cubre R4. Hecho si una cuenta desactivada no puede iniciar sesión.
 - [x] T7: script de instalación del primer Rector (una sola vez, fuera del autoregistro). Cubre CA7. Hecho si ejecutarlo dos veces no crea otro Rector.
-- [ ] T8: configurar Supabase Auth: correo y contraseña, mínimo 8, sesión de 30 días, plantillas de recuperación en español. Cubre R1, R5. Hecho si recuperar la contraseña llega al correo.
+- [x] T8: configurar Supabase Auth: correo y contraseña, mínimo 8, sesión de 30 días, plantillas de recuperación en español. Cubre R1, R5. Hecho si recuperar la contraseña llega al correo.
 - [x] T9: pantallas: registro (con datos del tutor si es menor), inicio de sesión, recuperar contraseña, y bandeja de solicitudes pendientes para Dean y Rector, con error genérico en credenciales incorrectas. Cubre CA1, CA2, CA5, HU1 a HU5. Hecho si el recorrido por rol funciona en móvil y escritorio.
 - [x] T10: rutas protegidas por rol y estado (pendiente, rechazado o desactivado no entran). Cubre CA2, CA5. Hecho si cada rol llega solo a su pantalla.
 - [ ] T11: pruebas de integración con usuarios Rector, Dean A, Dean B, profesor y alumno; limpieza de datos de prueba. Hecho si todos los CA de la spec tienen una prueba.

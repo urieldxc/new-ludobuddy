@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · impl · Spec 001 T8 hecha: Auth configurado en el panel (redirect /nueva-contrasena, mínimo 8) y recuperación de contraseña probada de extremo a extremo.
 - 2026-12-16 · fix · El evento PASSWORD_RECOVERY lleva siempre a /nueva-contrasena aunque el enlace caiga en otra ruta (lib/auth/ProveedorAuth.tsx).
 - 2026-12-16 · feature · Imagen de perfil (spec 001 T12/R7): bucket privado avatares + políticas (supabase/migrations/20261216080000_avatares.sql, test seguridad_avatar.sql), dominio avatar.ts, recorte 256 px en navegador, página /mi-perfil y avatar con imagen en cabecera.
 - 2026-12-16 · impl · Spec 006 fusionada en development: dependencia pdfmake (package.json), ruta /reportes (App.tsx), menú Reportes (Shell.tsx) y tareas T8-T13 marcadas (006/tasks.md).
