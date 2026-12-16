@@ -1,0 +1,194 @@
+import { useEffect, useMemo, useState } from 'react'
+import { useAuth } from '../../lib/auth/contexto'
+import { supabase } from '../../lib/supabase/cliente'
+import { NULO } from '../../lib/supabase/rpc'
+import { resumenAlumno, type FilaAsistencia } from '../../domain/dashboard'
+import type { Movimiento } from '../../domain/saldo'
+import type { Matricula } from '../../domain/suscripcion'
+import { DetalleAlumno } from './DetalleAlumno'
+
+type Periodo = { id: string; nombre: string; inicio: string; fin: string }
+type Alumno = { id: string; nombre: string; academia_id: string | null }
+type Academia = { id: string; nombre: string }
+type FilaRpc = {
+  alumno_id: string
+  fecha: string
+  clase_id: string
+  tipo: 'regular' | 'recuperacion'
+  estado: 'presente' | 'ausente'
+  con_aviso: boolean
+}
+type MovRow = Movimiento & { alumno_id: string }
+
+export function Dashboard() {
+  const { perfil } = useAuth()
+  const [periodos, setPeriodos] = useState<Periodo[]>([])
+  const [periodoId, setPeriodoId] = useState('')
+  const [academias, setAcademias] = useState<Academia[]>([])
+  const [academia, setAcademia] = useState('')
+  const [alumnos, setAlumnos] = useState<Alumno[]>([])
+  const [matriculas, setMatriculas] = useState<(Matricula & { alumno_id: string })[]>([])
+  const [filas, setFilas] = useState<FilaRpc[]>([])
+  const [movs, setMovs] = useState<MovRow[]>([])
+  const [abierto, setAbierto] = useState<string | null>(null)
+  const [cargando, setCargando] = useState(true)
+  const [version, setVersion] = useState(0)
+
+  useEffect(() => {
+    void (async () => {
+      const p = await supabase
+        .from('periodos')
+        .select('id, nombre, inicio, fin')
+        .order('inicio', { ascending: false })
+      setPeriodos(p.data ?? [])
+      const hoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' })
+      const vigente = (p.data ?? []).find((x) => x.inicio <= hoy && hoy <= x.fin) ?? p.data?.[0]
+      setPeriodoId(vigente?.id ?? '')
+      if (perfil?.rol === 'rector') {
+        const a = await supabase.from('academias').select('id, nombre').order('nombre')
+        setAcademias(a.data ?? [])
+      }
+    })()
+  }, [perfil?.rol])
+
+  useEffect(() => {
+    if (!periodoId) return
+    void (async () => {
+      setCargando(true)
+      let q = supabase
+        .from('perfiles')
+        .select('id, nombre, academia_id')
+        .eq('rol', 'alumno')
+        .eq('estado', 'activo')
+        .order('nombre')
+      if (academia) q = q.eq('academia_id', academia)
+      const al = await q
+      setAlumnos(al.data ?? [])
+      const mat = await supabase.from('matriculas').select('alumno_id, clase_id, desde, hasta')
+      setMatriculas(
+        (mat.data ?? []).map((m) => ({
+          alumno_id: m.alumno_id,
+          claseId: m.clase_id,
+          desde: m.desde,
+          hasta: m.hasta,
+        })),
+      )
+      const d = await supabase.rpc('dashboard_asistencias', {
+        p_periodo: periodoId,
+        p_academia: academia || NULO,
+      })
+      setFilas((d.data ?? []) as FilaRpc[])
+      const mv = await supabase
+        .from('movimientos_saldo')
+        .select('alumno_id, tipo, cantidad, periodo_id')
+      setMovs(
+        (mv.data ?? []).map((m) => ({
+          alumno_id: m.alumno_id,
+          tipo: m.tipo,
+          cantidad: m.cantidad,
+          periodo: m.periodo_id,
+        })),
+      )
+      setCargando(false)
+    })()
+  }, [periodoId, academia, version])
+
+  const periodo = periodos.find((p) => p.id === periodoId)
+  const resumenes = useMemo(() => {
+    if (!periodo) return []
+    return alumnos.map((a) => ({
+      alumno: a,
+      r: resumenAlumno({
+        periodo,
+        periodoId,
+        matriculas: matriculas.filter((m) => m.alumno_id === a.id),
+        asistencias: filas
+          .filter((f) => f.alumno_id === a.id)
+          .map<FilaAsistencia>((f) => ({
+            fecha: f.fecha,
+            claseId: f.clase_id,
+            tipo: f.tipo,
+            estado: f.estado,
+            conAviso: f.con_aviso,
+          })),
+        movimientos: movs.filter((m) => m.alumno_id === a.id),
+      }),
+    }))
+  }, [alumnos, matriculas, filas, movs, periodo, periodoId])
+
+  return (
+    <section className="flex max-w-3xl flex-col gap-5">
+      <h1 className="text-3xl font-bold">Dashboard</h1>
+      <div className="flex flex-wrap gap-4">
+        <label className="flex flex-col gap-1.5 text-sm font-semibold">
+          Periodo
+          <select
+            className="campo"
+            value={periodoId}
+            onChange={(e) => setPeriodoId(e.target.value)}
+          >
+            {periodos.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.nombre}
+              </option>
+            ))}
+          </select>
+        </label>
+        {perfil?.rol === 'rector' ? (
+          <label className="flex flex-col gap-1.5 text-sm font-semibold">
+            Academia
+            <select
+              className="campo"
+              value={academia}
+              onChange={(e) => setAcademia(e.target.value)}
+            >
+              <option value="">Todas</option>
+              {academias.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.nombre}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+      </div>
+
+      {cargando ? <p className="text-tinta-suave">Cargando…</p> : null}
+      {!cargando && resumenes.length === 0 ? (
+        <p className="text-tinta-suave">No hay alumnos activos.</p>
+      ) : null}
+      <ul className="flex flex-col gap-2">
+        {resumenes.map(({ alumno, r }) => (
+          <li key={alumno.id} className="rounded-xl border border-linea bg-white">
+            <button
+              type="button"
+              aria-expanded={abierto === alumno.id}
+              onClick={() => setAbierto(abierto === alumno.id ? null : alumno.id)}
+              className="flex min-h-14 w-full flex-wrap items-center justify-between gap-3 px-4 py-3 text-left"
+            >
+              <span className="font-semibold">{alumno.nombre}</span>
+              <span className="flex items-center gap-4 text-sm">
+                <span>
+                  {r.porcentaje === null
+                    ? 'Sin datos'
+                    : `${Math.round(r.porcentaje)} % de asistencia`}
+                </span>
+                <span className={r.saldoNegativo ? 'font-bold text-error' : 'font-semibold'}>
+                  Saldo {r.saldo}
+                </span>
+              </span>
+            </button>
+            {abierto === alumno.id && periodo ? (
+              <DetalleAlumno
+                alumno={alumno}
+                resumen={r}
+                periodoId={periodoId}
+                onCambio={() => setVersion((v) => v + 1)}
+              />
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

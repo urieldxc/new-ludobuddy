@@ -3,6 +3,9 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · impl · Spec 007 T11-T14 (UI): alumno /recuperaciones (saldo, apuntarse en cualquier academia, historial), Dean/Rector /dashboard (4 apartados por alumno, ajuste de saldo, conceder/deshacer, historial); recorrido en navegador hecho. Spec 007 cerrada; fusionada en development.
+- 2026-12-16 · impl · Spec 007 T3-T10: dominio apuntarse y dashboard; migraciones 0500xx (movimientos_saldo, inscripciones_recuperacion, apuntarse/desapuntarse, sesiones_recuperables, guardar_lista con movimientos y recuperaciones de otras academias, ajustar_saldo, conceder/deshacer, saldo_alumno, dashboard_asistencias, auditoría legible por el Dean); supabase/tests/rpc_007.sql pasa y las 5 suites previas siguen en verde.
+- 2026-12-16 · impl · Spec 007 T1-T2 (dominio con TDD): saldo.ts (calcularSaldo por periodo, negativo permitido) y movimientos.ts (efectoDeFila, movimientosDeCambio idempotente); 19 tests nuevos.
 - 2026-12-16 · regla · Recuperar también en otras academias: RN24 (000), R4 (003), R6/R9/CA11 (007) y tasks.md de la 007 actualizados.
 - 2026-12-16 · decisión · Redactado specs/007-recuperaciones-dashboard/tasks.md (T1-T14, 5 decisiones abiertas) pendiente de revisión.
 - 2026-12-16 · impl · Spec 003 cerrada y fusionada en development: rutas y menú (App.tsx, Shell.tsx), tasks.md T9-T12 marcadas y ajuste de validarAsistenciaInvitado (domain/invitados.ts) para el tutor del menor.

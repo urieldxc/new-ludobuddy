@@ -17,6 +17,8 @@ import { Festivos } from './features/festivos/Festivos'
 import { Alumnos } from './features/alumnos/Alumnos'
 import { MisClases } from './features/asistencia/MisClases'
 import { SesionesAsistencia } from './features/asistencia/Sesiones'
+import { RecuperarClases } from './features/recuperaciones/Recuperar'
+import { Dashboard } from './features/dashboard/Dashboard'
 import { Lista } from './features/asistencia/Lista'
 import { InvitadosSinApuntar } from './features/asistencia/InvitadosSinApuntar'
 
@@ -129,6 +131,22 @@ export default function App() {
             element={
               <Privada roles={['rector', 'dean']}>
                 <Festivos />
+              </Privada>
+            }
+          />
+          <Route
+            path="recuperaciones"
+            element={
+              <Privada roles={['alumno']}>
+                <RecuperarClases />
+              </Privada>
+            }
+          />
+          <Route
+            path="dashboard"
+            element={
+              <Privada roles={['dean', 'rector']}>
+                <Dashboard />
               </Privada>
             }
           />
