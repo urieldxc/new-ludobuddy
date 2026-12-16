@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+2026-12-16 · feature · Imagen de perfil (spec 001 T12/R7): bucket privado avatares + políticas (supabase/migrations/20261216080000_avatares.sql, test seguridad_avatar.sql), dominio avatar.ts, recorte 256 px en navegador, página /mi-perfil y avatar con imagen en cabecera.
 - 2026-12-16 · impl · Spec 006 fusionada en development: dependencia pdfmake (package.json), ruta /reportes (App.tsx), menú Reportes (Shell.tsx) y tareas T8-T13 marcadas (006/tasks.md).
 - 2026-12-16 · impl · Spec 006 T8-T13: domain/pdf.ts y pdfmake cargado al pulsar, descargas CSV/PDF (lib/exportar), botones en la lista de sesión y página /reportes (profesor: solo nombre y asistencia; Dean/Rector: columnas a elegir, listado, ficha, dashboard, pruebas sin apuntar, comparativa); recorrido hecho (CSV y PDF revisados). Spec 006 cerrada y fusionada en development. Pendiente: logo de Ludosport en el PDF.
 - 2026-12-16 · impl · Spec 006 T5-T7: RPC reporte_clase (titular, sustituto solo de su sesión, Dean, Rector; solo nombre y asistencia) y listado_alumnos (Dean/Rector con Ludosport+ y federado del periodo); supabase/tests/seguridad_006.sql en verde (CA2, CA3, CA6-CA8).

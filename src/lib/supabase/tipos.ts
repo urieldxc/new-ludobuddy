@@ -781,6 +781,7 @@ export type Database = {
       academia_de_alumno: { Args: { p_alumno: string }; Returns: string }
       academia_de_clase: { Args: { p_clase: string }; Returns: string }
       academia_de_sesion: { Args: { p_sesion: string }; Returns: string }
+      academia_de_usuario: { Args: { p_usuario: string }; Returns: string }
       activar_academia: {
         Args: { p_activa: boolean; p_id: string }
         Returns: undefined
@@ -892,6 +893,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      es_carpeta_de_usuario: { Args: { p_carpeta: string }; Returns: string }
       establecer_alumno_periodo: {
         Args: {
           p_alumno: string
