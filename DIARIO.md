@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · impl · Spec 003 T4-T8 (BD): tablas config/avisos/asistencias/invitados con RLS de solo lectura y RPC avisar_ausencia, cancelar_aviso, obtener_lista, guardar_lista (auditoría al corregir), registrar_invitado, invitados_sin_apuntar; supabase/tests/rpc_003.sql pasa y las 4 suites previas siguen en verde; tipos regenerados.
 - 2026-12-16 · impl · Spec 003 T1-T3 (dominio con TDD): plazos.ts (puedePasarLista; el Rector solo corrige fuera de plazo según la matriz de la 001), lista.ts (lista inicial, resolverFila, generaRecuperable, validarLista), invitados.ts (normalización y validación, tutor del menor); 27 tests nuevos.
 - 2026-12-16 · regla · Spec 003: tasks.md (T1-T12) redactado para revisión; el saldo, apuntarse a recuperaciones y conceder recuperable excepcional (R4, R6, CA8) quedan en la 007; propuesta: el plazo de corrección cuenta desde el inicio de la sesión.
 - 2026-12-16 · fix · Shell.tsx con formato Prettier; rama feature/003-registro-asistencia creada desde development.
