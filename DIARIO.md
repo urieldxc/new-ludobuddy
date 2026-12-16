@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · impl · Spec 006 T8-T13: domain/pdf.ts y pdfmake cargado al pulsar, descargas CSV/PDF (lib/exportar), botones en la lista de sesión y página /reportes (profesor: solo nombre y asistencia; Dean/Rector: columnas a elegir, listado, ficha, dashboard, pruebas sin apuntar, comparativa); recorrido hecho (CSV y PDF revisados). Spec 006 cerrada y fusionada en development. Pendiente: logo de Ludosport en el PDF.
 - 2026-12-16 · impl · Spec 006 T5-T7: RPC reporte_clase (titular, sustituto solo de su sesión, Dean, Rector; solo nombre y asistencia) y listado_alumnos (Dean/Rector con Ludosport+ y federado del periodo); supabase/tests/seguridad_006.sql en verde (CA2, CA3, CA6-CA8).
 - 2026-12-16 · impl · Spec 006 T4 (dominio con TDD): filasReporte.ts (filas de lista de sesión, asistencia de clase, dashboard, ficha, listado con Ludosport+/federado, comparativa y pruebas sin apuntar); comparativa.ts añade ausencias con aviso y recuperables pendientes.
 - 2026-12-16 · impl · Spec 006 T1-T3 (dominio con TDD): plantillas.ts (columnas por tipo y rol; el profesor nunca recibe datos personales), csv.ts (BOM, ';', decimales con coma, protección de fórmulas, cabecera opcional), cabecera.ts (cabecera, rango y nombre de archivo en hora de Madrid); 35 tests.

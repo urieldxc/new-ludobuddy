@@ -21,15 +21,15 @@ Estado: borrador para tu revisión. Se ejecutan tras la spec 004 (ya hecha). Cad
 
 ## PDF y descargas
 
-- [ ] T8: generador de PDF en el navegador con cabecera (academia, ámbito, rango, fecha de generación, logo) y tabla legible en español; carga diferida para no engordar la aplicación. Cubre R6, CA5. Hecho si el PDF de prueba se abre bien en móvil y escritorio.
-- [ ] T9: descarga: botones "CSV" y "PDF" reutilizables que generan el archivo al pulsar, con el nombre automático y sin guardar nada. Cubre R7. Hecho si ambos formatos descargan desde la misma pantalla.
+- [x] T8: generador de PDF en el navegador con cabecera (academia, ámbito, rango, fecha de generación, logo) y tabla legible en español; carga diferida para no engordar la aplicación. Cubre R6, CA5. Hecho si el PDF de prueba se abre bien en móvil y escritorio.
+- [x] T9: descarga: botones "CSV" y "PDF" reutilizables que generan el archivo al pulsar, con el nombre automático y sin guardar nada. Cubre R7. Hecho si ambos formatos descargan desde la misma pantalla.
 
 ## Pantallas
 
-- [ ] T10: profesor: exportar la lista de una sesión (en la pantalla de la lista) y la asistencia de una de sus clases por rango de fechas y periodo, solo nombre y asistencia. Cubre HU1, HU2, CA1, CA2, CA3. Hecho si un profesor no ve ninguna opción de columnas.
-- [ ] T11: Dean y Rector: pantalla "Reportes" con el tipo (lista de sesión, asistencia de clase, ficha de alumno, dashboard de academia, listado de alumnos, pruebas sin apuntar), el ámbito, el periodo o rango y la selección de columnas dentro de su rol. Cubre HU3, HU4, R5, R8, R10, CA6, CA7, CA8. Hecho si el Dean solo puede elegir su academia.
-- [ ] T12: Rector: comparativo entre academias con alumnos activos, asistencia media, ausencias con y sin aviso y recuperables pendientes. Cubre HU4, R9. Hecho si la academia sin datos sale como "sin datos".
-- [ ] T13: recorrido manual con agent-browser (profesor, Dean y Rector) en móvil y escritorio, abriendo el CSV y el PDF descargados. Hecho si todos los CA tienen prueba o recorrido.
+- [x] T10: profesor: exportar la lista de una sesión (en la pantalla de la lista) y la asistencia de una de sus clases por rango de fechas y periodo, solo nombre y asistencia. Cubre HU1, HU2, CA1, CA2, CA3. Hecho si un profesor no ve ninguna opción de columnas.
+- [x] T11: Dean y Rector: pantalla "Reportes" con el tipo (lista de sesión, asistencia de clase, ficha de alumno, dashboard de academia, listado de alumnos, pruebas sin apuntar), el ámbito, el periodo o rango y la selección de columnas dentro de su rol. Cubre HU3, HU4, R5, R8, R10, CA6, CA7, CA8. Hecho si el Dean solo puede elegir su academia.
+- [x] T12: Rector: comparativo entre academias con alumnos activos, asistencia media, ausencias con y sin aviso y recuperables pendientes. Cubre HU4, R9. Hecho si la academia sin datos sale como "sin datos".
+- [x] T13: recorrido manual con agent-browser (profesor, Dean y Rector) en móvil y escritorio, abriendo el CSV y el PDF descargados. Hecho si todos los CA tienen prueba o recorrido.
 
 ## Decisiones que necesito de ti antes de empezar
 

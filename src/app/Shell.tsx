@@ -38,9 +38,14 @@ export function Shell() {
               </NavLink>
             </>
           ) : (
-            <NavLink to="/asistencia" className={enlace}>
-              Pasar lista
-            </NavLink>
+            <>
+              <NavLink to="/asistencia" className={enlace}>
+                Pasar lista
+              </NavLink>
+              <NavLink to="/reportes" className={enlace}>
+                Reportes
+              </NavLink>
+            </>
           )}
           {gestiona ? (
             <NavLink to="/personas" className={enlace}>
