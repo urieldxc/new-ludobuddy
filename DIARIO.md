@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · fix · .prettierrc.json reformateado con Prettier; format:check vuelve a pasar.
 - 2026-12-16 · fix · .prettierrc.json con endOfLine auto: git en Windows convierte a CRLF y format:check fallaba.
 - 2026-12-16 · impl · Spec 002 T2 (suscripcion.ts: N por semana, cambios rigen por semana completa; hasta = semana desde la que deja de contar) y T3 (migración estructura_academica aplicada: ciudad/activa, periodos, clases, matriculas, sesiones, festivos, alumno_periodo, RLS solo lectura); pruebas SQL en supabase/tests/seguridad_002.sql; ciudades Valencia/Castellón puestas.
 - 2026-12-16 · impl · Spec 002 T1: src/domain/sesiones.ts (generarSesiones: sin agosto, festivos cancelados, hora de Madrid con cambio de horario) con TDD, 9 tests.
