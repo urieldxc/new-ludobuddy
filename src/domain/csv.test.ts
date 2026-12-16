@@ -71,3 +71,22 @@ describe('generarCsv (CA4, R4)', () => {
     expect(csv).not.toContain('no debe salir')
   })
 })
+
+describe('generarCsv con cabecera (R4)', () => {
+  it('antepone las líneas de cabecera y una línea en blanco antes de la tabla', () => {
+    const csv = generarCsv(cols, [{ nombre: 'Ana', estado: 'Presente' }], {
+      cabecera: [
+        ['Academia', 'La orden del fuego'],
+        ['Rango', '01/10/2026 – 31/10/2026'],
+      ],
+    })
+    expect(csv.slice(1)).toBe(
+      'Academia;La orden del fuego\r\nRango;01/10/2026 – 31/10/2026\r\n\r\nNombre;Estado\r\nAna;Presente',
+    )
+  })
+
+  it('la cabecera también neutraliza fórmulas', () => {
+    const csv = generarCsv(cols, [], { cabecera: [['Ámbito', '=CMD()']] })
+    expect(csv.slice(1).split('\r\n')[0]).toBe("Ámbito;'=CMD()")
+  })
+})

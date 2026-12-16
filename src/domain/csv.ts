@@ -22,8 +22,13 @@ function formatear(v: ValorCsv): string {
 export function generarCsv(
   columnas: readonly ColumnaCsv[],
   filas: readonly Record<string, ValorCsv>[],
+  opciones: { cabecera?: readonly (readonly [string, string])[] } = {},
 ): string {
+  const cabecera = opciones.cabecera?.length
+    ? [...opciones.cabecera.map(([k, v]) => [formatear(k), formatear(v)].join(SEPARADOR)), '']
+    : []
   const lineas = [
+    ...cabecera,
     columnas.map((c) => formatear(c.etiqueta)).join(SEPARADOR),
     ...filas.map((f) => columnas.map((c) => formatear(f[c.clave])).join(SEPARADOR)),
   ]
