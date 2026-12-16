@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · impl · Spec 004 T2-T3 (dominio con TDD): rango de fechas (filtrarPorRango y resumenAlumno con rango opcional; el saldo no depende del rango) y comparativa.ts (compararAcademias, 'sin datos' fuera de la media); 9 tests nuevos.
 - 2026-12-16 · impl · Spec 004 T1 (dominio con TDD): seguimiento.ts (seguimientoAusencias: ausencias cronológicas, con aviso, genera recuperable y quién lo concedió); 7 tests.
 - 2026-12-16 · decisión · Redactado specs/004-consulta-porcentajes/tasks.md (T1-T9, 3 decisiones abiertas): solo lo que falta tras la 007; pendiente de revisión.
 - 2026-12-16 · impl · Spec 007 T11-T14 (UI): alumno /recuperaciones (saldo, apuntarse en cualquier academia, historial), Dean/Rector /dashboard (4 apartados por alumno, ajuste de saldo, conceder/deshacer, historial); recorrido en navegador hecho. Spec 007 cerrada; fusionada en development.

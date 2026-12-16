@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { resumenAlumno, type FilaAsistencia } from './dashboard'
+import { filtrarPorRango, resumenAlumno, type FilaAsistencia } from './dashboard'
 
 const periodo = { inicio: '2026-09-01', fin: '2027-08-31' }
 const reg = (
@@ -165,5 +165,74 @@ describe('resumenAlumno', () => {
       '2027-06',
       '2027-07',
     ])
+  })
+})
+
+describe('rango de fechas (spec 004, HU6, CA7)', () => {
+  const asistencias = [
+    reg('2026-09-07', 'presente'),
+    reg('2026-09-14', 'ausente'),
+    reg('2026-10-05', 'presente'),
+    reg('2026-11-02', 'presente'),
+  ]
+
+  it('filtrarPorRango incluye los dos extremos y admite uno solo', () => {
+    expect(filtrarPorRango(asistencias, '2026-09-14', '2026-10-05').map((a) => a.fecha)).toEqual([
+      '2026-09-14',
+      '2026-10-05',
+    ])
+    expect(filtrarPorRango(asistencias, '2026-10-05', undefined)).toHaveLength(2)
+    expect(filtrarPorRango(asistencias, undefined, '2026-09-07')).toHaveLength(1)
+    expect(filtrarPorRango(asistencias, undefined, undefined)).toHaveLength(4)
+  })
+
+  it('el porcentaje de un rango solo cuenta sus sesiones', () => {
+    const r = resumenAlumno({
+      periodo,
+      matriculas: [lunes],
+      asistencias,
+      movimientos: [],
+      periodoId: 'p1',
+      rango: { desde: '2026-09-01', hasta: '2026-09-30' },
+    })
+    expect(r.suscritas).toBe(2)
+    expect(r.asistidas).toBe(1)
+    expect(r.porcentaje).toBe(50)
+  })
+
+  it('el desglose mensual solo incluye los meses del rango', () => {
+    const r = resumenAlumno({
+      periodo,
+      matriculas: [lunes],
+      asistencias,
+      movimientos: [],
+      periodoId: 'p1',
+      rango: { desde: '2026-10-01', hasta: '2026-11-30' },
+    })
+    expect(r.meses.map((m) => m.mes)).toEqual(['2026-10', '2026-11'])
+  })
+
+  it('un rango sin sesiones da "sin datos"', () => {
+    const r = resumenAlumno({
+      periodo,
+      matriculas: [lunes],
+      asistencias,
+      movimientos: [],
+      periodoId: 'p1',
+      rango: { desde: '2027-01-01', hasta: '2027-01-31' },
+    })
+    expect(r.porcentaje).toBeNull()
+  })
+
+  it('el saldo no depende del rango: es el del periodo', () => {
+    const r = resumenAlumno({
+      periodo,
+      matriculas: [],
+      asistencias: [],
+      movimientos: [{ tipo: 'generado', cantidad: 2, periodo: 'p1' }],
+      periodoId: 'p1',
+      rango: { desde: '2027-01-01', hasta: '2027-01-31' },
+    })
+    expect(r.saldo).toBe(2)
   })
 })
