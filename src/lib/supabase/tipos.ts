@@ -1002,6 +1002,7 @@ export type Database = {
         Args: { p_alumno: string; p_periodo: string }
         Returns: {
           clase: string
+          clase_id: string
           con_aviso: boolean
           concedido: number
           concedido_por: string

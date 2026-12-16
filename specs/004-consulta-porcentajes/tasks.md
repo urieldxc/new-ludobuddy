@@ -18,9 +18,9 @@ Estado: borrador para tu revisión. Se ejecutan tras la spec 007 (ya hecha). Cad
 
 ## Pantallas
 
-- [ ] T6: alumno, "Mi asistencia": porcentaje del periodo vigente (o "sin datos"), historial de sesiones con su estado, ausencias con cuáles dieron recuperable y sus próximas sesiones con las recuperaciones apuntadas. Cubre HU1 a HU3, CA1, CA5, CA6. Hecho si se lee bien en móvil.
-- [ ] T7: Dean y Rector: detalle del alumno en el dashboard con el seguimiento de ausencias, selector de periodo (también anteriores) y filtro por rango de fechas. Cubre HU4, HU6, R4, CA3, CA7. Hecho si cambiar de periodo y de rango actualiza porcentaje y seguimiento.
-- [ ] T8: Rector: comparativa entre academias (porcentaje medio, ausencias sin aviso y saldo) con el mismo periodo. Cubre HU5. Hecho si una academia sin alumnos con datos se muestra como "sin datos".
+- [x] T6: alumno, "Mi asistencia": porcentaje del periodo vigente (o "sin datos"), historial de sesiones con su estado, ausencias con cuáles dieron recuperable y sus próximas sesiones con las recuperaciones apuntadas. Cubre HU1 a HU3, CA1, CA5, CA6. Hecho si se lee bien en móvil.
+- [x] T7: Dean y Rector: detalle del alumno en el dashboard con el seguimiento de ausencias, selector de periodo (también anteriores) y filtro por rango de fechas. Cubre HU4, HU6, R4, CA3, CA7. Hecho si cambiar de periodo y de rango actualiza porcentaje y seguimiento.
+- [x] T8: Rector: comparativa entre academias (porcentaje medio, ausencias sin aviso y saldo) con el mismo periodo. Cubre HU5. Hecho si una academia sin alumnos con datos se muestra como "sin datos".
 - [ ] T9: recorrido manual con agent-browser (alumno, Dean y Rector) en móvil y escritorio. Hecho si todos los CA tienen prueba o recorrido.
 
 ## Decisiones que necesito de ti antes de empezar

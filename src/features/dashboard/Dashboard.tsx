@@ -5,6 +5,7 @@ import { NULO } from '../../lib/supabase/rpc'
 import { resumenAlumno, type FilaAsistencia } from '../../domain/dashboard'
 import type { Movimiento } from '../../domain/saldo'
 import type { Matricula } from '../../domain/suscripcion'
+import { compararAcademias } from '../../domain/comparativa'
 import { DetalleAlumno } from './DetalleAlumno'
 
 type Periodo = { id: string; nombre: string; inicio: string; fin: string }
@@ -33,6 +34,8 @@ export function Dashboard() {
   const [abierto, setAbierto] = useState<string | null>(null)
   const [cargando, setCargando] = useState(true)
   const [version, setVersion] = useState(0)
+  const [desde, setDesde] = useState('')
+  const [hasta, setHasta] = useState('')
 
   useEffect(() => {
     void (async () => {
@@ -112,9 +115,20 @@ export function Dashboard() {
             conAviso: f.con_aviso,
           })),
         movimientos: movs.filter((m) => m.alumno_id === a.id),
+        rango: { desde: desde || undefined, hasta: hasta || undefined },
       }),
     }))
-  }, [alumnos, matriculas, filas, movs, periodo, periodoId])
+  }, [alumnos, matriculas, filas, movs, periodo, periodoId, desde, hasta])
+
+  const comparativa = useMemo(
+    () =>
+      compararAcademias(
+        resumenes.flatMap(({ alumno, r }) =>
+          alumno.academia_id ? [{ academiaId: alumno.academia_id, resumen: r }] : [],
+        ),
+      ),
+    [resumenes],
+  )
 
   return (
     <section className="flex max-w-3xl flex-col gap-5">
@@ -134,6 +148,24 @@ export function Dashboard() {
             ))}
           </select>
         </label>
+        <label className="flex flex-col gap-1.5 text-sm font-semibold">
+          Desde
+          <input
+            type="date"
+            className="campo"
+            value={desde}
+            onChange={(e) => setDesde(e.target.value)}
+          />
+        </label>
+        <label className="flex flex-col gap-1.5 text-sm font-semibold">
+          Hasta
+          <input
+            type="date"
+            className="campo"
+            value={hasta}
+            onChange={(e) => setHasta(e.target.value)}
+          />
+        </label>
         {perfil?.rol === 'rector' ? (
           <label className="flex flex-col gap-1.5 text-sm font-semibold">
             Academia
@@ -152,6 +184,36 @@ export function Dashboard() {
           </label>
         ) : null}
       </div>
+
+      {perfil?.rol === 'rector' && !academia && comparativa.length > 0 ? (
+        <div className="flex flex-col gap-2">
+          <h2 className="text-xl font-bold">Comparativa entre academias</h2>
+          <ul className="flex flex-col divide-y divide-linea rounded-xl border border-linea bg-white">
+            {comparativa.map((c) => (
+              <li
+                key={c.academiaId}
+                className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-3"
+              >
+                <span className="font-semibold">
+                  {academias.find((a) => a.id === c.academiaId)?.nombre ?? 'Academia'}
+                </span>
+                <span className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                  <span>
+                    {c.porcentajeMedio === null
+                      ? 'Sin datos'
+                      : `${Math.round(c.porcentajeMedio)} % de asistencia media`}
+                  </span>
+                  <span>{c.alumnos} alumnos</span>
+                  <span>{c.ausenciasSinAviso} faltas sin aviso</span>
+                  <span className={c.saldoTotal < 0 ? 'font-bold text-error' : ''}>
+                    Saldo {c.saldoTotal}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       {cargando ? <p className="text-tinta-suave">Cargando…</p> : null}
       {!cargando && resumenes.length === 0 ? (
@@ -183,6 +245,7 @@ export function Dashboard() {
                 alumno={alumno}
                 resumen={r}
                 periodoId={periodoId}
+                rango={{ desde: desde || undefined, hasta: hasta || undefined }}
                 onCambio={() => setVersion((v) => v + 1)}
               />
             ) : null}

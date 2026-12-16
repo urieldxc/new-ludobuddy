@@ -30,6 +30,9 @@ export function Shell() {
               <NavLink to="/mis-clases" className={enlace}>
                 Mis clases
               </NavLink>
+              <NavLink to="/mi-asistencia" className={enlace}>
+                Mi asistencia
+              </NavLink>
               <NavLink to="/recuperaciones" className={enlace}>
                 Recuperar
               </NavLink>
