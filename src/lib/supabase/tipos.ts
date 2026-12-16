@@ -114,6 +114,45 @@ export type Database = {
           },
         ]
       }
+      auditoria: {
+        Row: {
+          antes: Json | null
+          creado_en: string
+          despues: Json | null
+          id: string
+          registro: string
+          tabla: string
+          usuario: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          antes?: Json | null
+          creado_en?: string
+          despues?: Json | null
+          id?: string
+          registro: string
+          tabla: string
+          usuario?: string | null
+        }
+        Update: {
+          antes?: Json | null
+          creado_en?: string
+          despues?: Json | null
+          id?: string
+          registro?: string
+          tabla?: string
+          usuario?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "auditoria_usuario_fkey"
+            columns: ["usuario"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       clases: {
         Row: {
           academia_id: string
@@ -322,6 +361,7 @@ export type Database = {
           hora: string
           id: string
           inicio: string
+          motivo_cancelacion: string | null
           sustituto_id: string | null
         }
         ComputedFields: never
@@ -334,6 +374,7 @@ export type Database = {
           hora: string
           id?: string
           inicio: string
+          motivo_cancelacion?: string | null
           sustituto_id?: string | null
         }
         Update: {
@@ -345,6 +386,7 @@ export type Database = {
           hora?: string
           id?: string
           inicio?: string
+          motivo_cancelacion?: string | null
           sustituto_id?: string | null
         }
         Relationships: [
@@ -424,7 +466,27 @@ export type Database = {
         Args: { p_activa: boolean; p_id: string }
         Returns: undefined
       }
+      alumnos_de_sesion: {
+        Args: { p_sesion: string }
+        Returns: {
+          alumno_id: string
+          nombre: string
+        }[]
+      }
+      anadir_festivo: {
+        Args: { p_academia: string; p_fecha: string; p_nombre?: string }
+        Returns: string
+      }
       aprobar_cuenta: { Args: { p_id: string }; Returns: undefined }
+      asignar_sustituto: {
+        Args: { p_sesion: string; p_sustituto: string }
+        Returns: undefined
+      }
+      baja_alumno: { Args: { p_alumno: string }; Returns: undefined }
+      cambiar_academia_alumno: {
+        Args: { p_academia: string; p_alumno: string }
+        Returns: undefined
+      }
       cambiar_estado_cuenta: {
         Args: {
           p_desde: Database["public"]["Enums"]["estado_cuenta"][]
@@ -434,15 +496,50 @@ export type Database = {
         }
         Returns: undefined
       }
+      cancelar_sesion: {
+        Args: { p_cancelar?: boolean; p_sesion: string }
+        Returns: undefined
+      }
       crear_academia: {
         Args: { p_ciudad: string; p_nombre: string }
         Returns: string
       }
+      crear_periodo: {
+        Args: { p_fin: string; p_inicio: string; p_nombre: string }
+        Returns: string
+      }
+      crear_sesion_extra: {
+        Args: { p_clase: string; p_fecha: string; p_hora: string }
+        Returns: string
+      }
       desactivar_cuenta: { Args: { p_id: string }; Returns: undefined }
+      desmatricular: {
+        Args: { p_alumno: string; p_clase: string; p_hasta?: string }
+        Returns: undefined
+      }
       editar_academia: {
         Args: { p_ciudad: string; p_id: string; p_nombre: string }
         Returns: undefined
       }
+      editar_periodo: {
+        Args: {
+          p_fin: string
+          p_id: string
+          p_inicio: string
+          p_nombre: string
+        }
+        Returns: undefined
+      }
+      establecer_alumno_periodo: {
+        Args: {
+          p_alumno: string
+          p_federado: boolean
+          p_ludosport_plus: boolean
+          p_periodo: string
+        }
+        Returns: undefined
+      }
+      exigir_gestion: { Args: { p_academia: string }; Returns: undefined }
       generar_sesiones_clase: {
         Args: { p_clase: string; p_desde: string }
         Returns: number
@@ -458,7 +555,12 @@ export type Database = {
         }
         Returns: string
       }
+      matricular: {
+        Args: { p_alumno: string; p_clase: string; p_desde?: string }
+        Returns: string
+      }
       puede_gestionar: { Args: { p_objetivo: string }; Returns: boolean }
+      quitar_festivo: { Args: { p_festivo: string }; Returns: undefined }
       reactivar_cuenta: { Args: { p_id: string }; Returns: undefined }
       rechazar_cuenta: {
         Args: { p_id: string; p_motivo?: string }
