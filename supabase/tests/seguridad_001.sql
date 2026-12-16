@@ -57,7 +57,7 @@ begin
   perform public.aprobar_cuenta('00000000-0000-0000-0000-0000000000a1');
   perform public.aprobar_cuenta('00000000-0000-0000-0000-0000000000b1');
   perform public.t_falla($$select public.aprobar_cuenta('00000000-0000-0000-0000-0000000000a3')$$, 'rector aprueba alumno');
-  select count(*) into n from public.perfiles;
+  select count(*) into n from public.perfiles where correo like '%@t.es';
   if n <> 7 then raise exception 'rector debería ver 7 perfiles, ve %', n; end if;
   reset role;
 

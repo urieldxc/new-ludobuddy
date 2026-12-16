@@ -10,6 +10,11 @@ import { EstadoCuenta } from './features/auth/EstadoCuenta'
 import { Inicio } from './features/inicio/Inicio'
 import { Personas } from './features/personas/Personas'
 import { Academias } from './features/academias/Academias'
+import { Periodos } from './features/periodos/Periodos'
+import { Clases } from './features/clases/Clases'
+import { Sesiones } from './features/clases/Sesiones'
+import { Festivos } from './features/festivos/Festivos'
+import { Alumnos } from './features/alumnos/Alumnos'
 
 function Cargando() {
   return (
@@ -88,6 +93,46 @@ export default function App() {
             element={
               <Privada roles={['rector']}>
                 <Academias />
+              </Privada>
+            }
+          />
+          <Route
+            path="periodos"
+            element={
+              <Privada roles={['rector']}>
+                <Periodos />
+              </Privada>
+            }
+          />
+          <Route
+            path="clases"
+            element={
+              <Privada roles={['rector', 'dean']}>
+                <Clases />
+              </Privada>
+            }
+          />
+          <Route
+            path="clases/:id"
+            element={
+              <Privada roles={['rector', 'dean']}>
+                <Sesiones />
+              </Privada>
+            }
+          />
+          <Route
+            path="festivos"
+            element={
+              <Privada roles={['rector', 'dean']}>
+                <Festivos />
+              </Privada>
+            }
+          />
+          <Route
+            path="alumnos"
+            element={
+              <Privada roles={['rector', 'dean']}>
+                <Alumnos />
               </Privada>
             }
           />

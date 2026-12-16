@@ -1,0 +1,179 @@
+import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
+import { Button } from '@heroui/react'
+import { supabase } from '../../lib/supabase/cliente'
+import { DIAS, NULO } from '../../lib/supabase/rpc'
+import { Campo, Seleccion } from '../../ui/Campo'
+import { useAcademia } from '../../ui/useAcademia'
+
+type Clase = { id: string; nombre: string; dia: number; hora: string; profesor_id: string | null }
+type Profesor = { id: string; nombre: string }
+const VACIO = { id: '', nombre: '', dia: '1', hora: '18:00', profesor: '' }
+
+export function Clases() {
+  const { academiaId, selector } = useAcademia()
+  const [clases, setClases] = useState<Clase[]>([])
+  const [profesores, setProfesores] = useState<Profesor[]>([])
+  const [f, setF] = useState(VACIO)
+  const [error, setError] = useState('')
+
+  const cargar = useCallback(async () => {
+    if (!academiaId) return
+    const [c, p] = await Promise.all([
+      supabase
+        .from('clases')
+        .select('id, nombre, dia, hora, profesor_id')
+        .eq('academia_id', academiaId)
+        .order('dia')
+        .order('hora'),
+      supabase
+        .from('perfiles')
+        .select('id, nombre')
+        .eq('rol', 'profesor')
+        .eq('estado', 'activo')
+        .eq('academia_id', academiaId)
+        .order('nombre'),
+    ])
+    setClases(c.data ?? [])
+    setProfesores(p.data ?? [])
+  }, [academiaId])
+  useEffect(() => {
+    void cargar()
+  }, [cargar])
+
+  async function guardar(e: FormEvent) {
+    e.preventDefault()
+    if (!f.nombre.trim() || !f.profesor) {
+      setError('Indica el nombre de la clase y su profesor titular.')
+      return
+    }
+    const { error: fallo } = await supabase.rpc('guardar_clase', {
+      p_id: f.id || NULO,
+      p_academia: academiaId,
+      p_nombre: f.nombre,
+      p_dia: Number(f.dia),
+      p_hora: f.hora,
+      p_profesor: f.profesor,
+    })
+    if (fallo) {
+      setError(
+        /duplicate|unique/i.test(fallo.message)
+          ? 'Ya hay una clase con ese nombre.'
+          : 'No se pudo guardar la clase.',
+      )
+      return
+    }
+    setError('')
+    setF(VACIO)
+    await cargar()
+  }
+
+  const nombreProfesor = (id: string | null) =>
+    profesores.find((p) => p.id === id)?.nombre ?? 'Sin profesor'
+
+  return (
+    <section className="flex max-w-2xl flex-col gap-6">
+      <h1 className="text-3xl font-bold">Clases</h1>
+      {selector}
+      <form onSubmit={guardar} className="flex flex-col gap-3 rounded-xl bg-white p-4" noValidate>
+        <h2 className="text-xl font-bold">{f.id ? 'Editar clase' : 'Nueva clase'}</h2>
+        <Campo
+          id="nombre"
+          etiqueta="Nombre"
+          value={f.nombre}
+          onChange={(e) => setF({ ...f, nombre: e.target.value })}
+        />
+        <div className="grid grid-cols-2 gap-3">
+          <Seleccion
+            id="dia"
+            etiqueta="Día"
+            value={f.dia}
+            onChange={(e) => setF({ ...f, dia: e.target.value })}
+          >
+            {DIAS.map((d, i) => (
+              <option key={d} value={i + 1}>
+                {d}
+              </option>
+            ))}
+          </Seleccion>
+          <Campo
+            id="hora"
+            etiqueta="Hora"
+            type="time"
+            value={f.hora}
+            onChange={(e) => setF({ ...f, hora: e.target.value })}
+          />
+        </div>
+        <Seleccion
+          id="profesor"
+          etiqueta="Profesor titular"
+          value={f.profesor}
+          error={error}
+          onChange={(e) => setF({ ...f, profesor: e.target.value })}
+        >
+          <option value="">Elige un profesor</option>
+          {profesores.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.nombre}
+            </option>
+          ))}
+        </Seleccion>
+        {profesores.length === 0 ? (
+          <p className="text-sm text-tinta-suave">
+            Aún no hay profesores activos en esta academia.
+          </p>
+        ) : null}
+        <div className="flex gap-2">
+          <Button type="submit" variant="primary" className="min-h-11">
+            Guardar clase
+          </Button>
+          {f.id ? (
+            <Button variant="ghost" onPress={() => setF(VACIO)}>
+              Cancelar
+            </Button>
+          ) : null}
+        </div>
+      </form>
+      {clases.length === 0 ? (
+        <p className="text-tinta-suave">Esta academia aún no tiene clases.</p>
+      ) : (
+        <ul className="flex flex-col gap-2">
+          {clases.map((c) => (
+            <li
+              key={c.id}
+              className="flex flex-wrap items-center gap-3 rounded-lg bg-white px-4 py-3"
+            >
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-semibold">{c.nombre}</p>
+                <p className="truncate text-sm text-tinta-suave">
+                  {DIAS[c.dia - 1]} {c.hora.slice(0, 5)} · {nombreProfesor(c.profesor_id)}
+                </p>
+              </div>
+              <Button
+                size="sm"
+                variant="outline"
+                onPress={() =>
+                  setF({
+                    id: c.id,
+                    nombre: c.nombre,
+                    dia: String(c.dia),
+                    hora: c.hora.slice(0, 5),
+                    profesor: c.profesor_id ?? '',
+                  })
+                }
+              >
+                Editar
+              </Button>
+              <Link
+                to={`/clases/${c.id}`}
+                className="text-sm font-semibold underline underline-offset-4"
+              >
+                Sesiones
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
