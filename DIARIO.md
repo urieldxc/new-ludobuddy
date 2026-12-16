@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · impl · Spec 002 T4 (RPC crear/editar/activar_academia solo Rector; el registro y la lista pública solo ven academias activas) y T5 (guardar_clase + generar_sesiones_clase en SQL con las reglas del dominio; cambio de horario regenera las futuras); pruebas en supabase/tests/rpc_002.sql; pantalla Academias con ciudad y activar/desactivar.
 - 2026-12-16 · fix · .prettierrc.json reformateado con Prettier; format:check vuelve a pasar.
 - 2026-12-16 · fix · .prettierrc.json con endOfLine auto: git en Windows convierte a CRLF y format:check fallaba.
 - 2026-12-16 · impl · Spec 002 T2 (suscripcion.ts: N por semana, cambios rigen por semana completa; hasta = semana desde la que deja de contar) y T3 (migración estructura_academica aplicada: ciudad/activa, periodos, clases, matriculas, sesiones, festivos, alumno_periodo, RLS solo lectura); pruebas SQL en supabase/tests/seguridad_002.sql; ciudades Valencia/Castellón puestas.

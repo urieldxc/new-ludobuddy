@@ -420,6 +420,10 @@ export type Database = {
     Functions: {
       academia_actual: { Args: Record<PropertyKey, never>; Returns: string }
       academia_de_clase: { Args: { p_clase: string }; Returns: string }
+      activar_academia: {
+        Args: { p_activa: boolean; p_id: string }
+        Returns: undefined
+      }
       aprobar_cuenta: { Args: { p_id: string }; Returns: undefined }
       cambiar_estado_cuenta: {
         Args: {
@@ -430,7 +434,30 @@ export type Database = {
         }
         Returns: undefined
       }
+      crear_academia: {
+        Args: { p_ciudad: string; p_nombre: string }
+        Returns: string
+      }
       desactivar_cuenta: { Args: { p_id: string }; Returns: undefined }
+      editar_academia: {
+        Args: { p_ciudad: string; p_id: string; p_nombre: string }
+        Returns: undefined
+      }
+      generar_sesiones_clase: {
+        Args: { p_clase: string; p_desde: string }
+        Returns: number
+      }
+      guardar_clase: {
+        Args: {
+          p_academia: string
+          p_dia: number
+          p_hora: string
+          p_id: string
+          p_nombre: string
+          p_profesor: string
+        }
+        Returns: string
+      }
       puede_gestionar: { Args: { p_objetivo: string }; Returns: boolean }
       reactivar_cuenta: { Args: { p_id: string }; Returns: undefined }
       rechazar_cuenta: {

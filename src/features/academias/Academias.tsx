@@ -3,15 +3,19 @@ import { Button } from '@heroui/react'
 import { supabase } from '../../lib/supabase/cliente'
 import { Campo } from '../../ui/Campo'
 
-type Academia = { id: string; nombre: string }
+type Academia = { id: string; nombre: string; ciudad: string | null; activa: boolean }
 
 export function Academias() {
   const [lista, setLista] = useState<Academia[] | null>(null)
   const [nombre, setNombre] = useState('')
+  const [ciudad, setCiudad] = useState('')
   const [error, setError] = useState('')
 
   const cargar = useCallback(async () => {
-    const { data } = await supabase.from('academias').select('id, nombre').order('nombre')
+    const { data } = await supabase
+      .from('academias')
+      .select('id, nombre, ciudad, activa')
+      .order('nombre')
     setLista(data ?? [])
   }, [])
   useEffect(() => {
@@ -20,33 +24,46 @@ export function Academias() {
 
   async function crear(e: FormEvent) {
     e.preventDefault()
-    if (!nombre.trim()) {
-      setError('Escribe el nombre de la academia.')
+    if (!nombre.trim() || !ciudad.trim()) {
+      setError('Escribe el nombre y la ciudad de la academia.')
       return
     }
-    const { error: fallo } = await supabase.from('academias').insert({ nombre: nombre.trim() })
+    const { error: fallo } = await supabase.rpc('crear_academia', {
+      p_nombre: nombre,
+      p_ciudad: ciudad,
+    })
     if (fallo) setError('No se pudo crear la academia.')
     else {
       setError('')
       setNombre('')
+      setCiudad('')
       await cargar()
     }
+  }
+
+  async function activar(a: Academia, activa: boolean) {
+    await supabase.rpc('activar_academia', { p_id: a.id, p_activa: activa })
+    await cargar()
   }
 
   return (
     <section className="flex max-w-xl flex-col gap-6">
       <h1 className="text-3xl font-bold">Academias</h1>
-      <form onSubmit={crear} className="flex flex-col gap-3 sm:flex-row sm:items-end">
-        <div className="flex-1">
-          <Campo
-            id="nombre"
-            etiqueta="Nueva academia"
-            value={nombre}
-            error={error}
-            onChange={(e) => setNombre(e.target.value)}
-          />
-        </div>
-        <Button type="submit" variant="primary" className="min-h-11">
+      <form onSubmit={crear} className="flex flex-col gap-3" noValidate>
+        <Campo
+          id="nombre"
+          etiqueta="Nombre de la academia"
+          value={nombre}
+          onChange={(e) => setNombre(e.target.value)}
+        />
+        <Campo
+          id="ciudad"
+          etiqueta="Ciudad"
+          value={ciudad}
+          error={error}
+          onChange={(e) => setCiudad(e.target.value)}
+        />
+        <Button type="submit" variant="primary" className="min-h-11 self-start">
           Crear academia
         </Button>
       </form>
@@ -57,8 +74,17 @@ export function Academias() {
       ) : (
         <ul className="flex flex-col gap-2">
           {(lista ?? []).map((a) => (
-            <li key={a.id} className="rounded-lg bg-white px-4 py-3 font-semibold">
-              {a.nombre}
+            <li key={a.id} className="flex items-center gap-3 rounded-lg bg-white px-4 py-3">
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-semibold">{a.nombre}</p>
+                <p className="truncate text-sm text-tinta-suave">
+                  {a.ciudad ?? 'Sin ciudad'}
+                  {a.activa ? '' : ' · Desactivada'}
+                </p>
+              </div>
+              <Button size="sm" variant="outline" onPress={() => void activar(a, !a.activa)}>
+                {a.activa ? 'Desactivar' : 'Activar'}
+              </Button>
             </li>
           ))}
         </ul>
