@@ -10,7 +10,7 @@ Estado: borrador para tu revisión. Se ejecutan tras la spec 007 (ya hecha). Cad
 
 ## Datos y reglas (sin interfaz)
 
-- [ ] T1: dominio, seguimiento de ausencias: `seguimientoAusencias(filas, concesiones)` devuelve la lista cronológica de ausencias con "con aviso", "genera recuperable" (con aviso o concedida) y quién la concedió (RN30). Cubre CA6. Hecho si cada caso tiene su test: con aviso, sin aviso, sin aviso con concesión y concesión deshecha.
+- [x] T1: dominio, seguimiento de ausencias: `seguimientoAusencias(filas, concesiones)` devuelve la lista cronológica de ausencias con "con aviso", "genera recuperable" (con aviso o concedida) y quién la concedió (RN30). Cubre CA6. Hecho si cada caso tiene su test: con aviso, sin aviso, sin aviso con concesión y concesión deshecha.
 - [ ] T2: dominio, rango de fechas: `filtrarPorRango(filas, desde, hasta)` y que `resumenAlumno` acepte un rango opcional dentro del periodo. Cubre HU6, CA7. Hecho si el porcentaje de un rango solo cuenta sus sesiones y el desglose mensual respeta el rango.
 - [ ] T3: dominio, comparativa entre academias: `compararAcademias(resumenes)` con porcentaje medio, alumnos con datos, ausencias sin aviso y saldo total por academia, sin contar a los alumnos "sin datos". Cubre HU5. Hecho si los tests pasan con una academia sin datos.
 - [ ] T4: RPC `seguimiento_alumno(alumno, periodo)` para el propio alumno, su Dean o el Rector: devuelve sus sesiones del periodo con estado, aviso, tipo (regular o recuperación) y concesión, sin datos de otras personas. Cubre HU1, HU2, HU4, CA1, CA3. Hecho si un alumno ajeno, un Dean de otra academia y el profesor reciben error.
