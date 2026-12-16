@@ -19,15 +19,15 @@ Estado: borrador para tu revisión. Se ejecutan después del hito 1 (spec 001). 
 
 ## Carga CSV
 
-- [ ] T13: dominio, validación del CSV de alumnos: columnas nombre, correo y nacimiento obligatorias, clases separadas por ";", teléfono opcional, tutor si es menor; resumen por fila (correo repetido, fila inválida, menor sin tutor, clase inexistente). Cubre R3, R5, R6, HU6. Hecho si los tests con un CSV válido y uno con cada error pasan. Añade `papaparse`.
-- [ ] T14: función de servidor `crear-alumnos` (Edge Function): el Dean sube las filas válidas; crea cuentas ya aprobadas y matrículas y envía a cada alumno el enlace para fijar su contraseña. La clave `service_role` solo existe dentro de la función, nunca en el repo ni en el frontend; comprueba que quien llama es Dean de esa academia. Cubre R3, R4, HU6. Hecho si un Dean crea alumnos solo en su academia y las cuentas quedan activas.
+- [x] T13: dominio, validación del CSV de alumnos: columnas nombre, correo y nacimiento obligatorias, clases separadas por ";", teléfono opcional, tutor si es menor; resumen por fila (correo repetido, fila inválida, menor sin tutor, clase inexistente). Cubre R3, R5, R6, HU6. Hecho si los tests con un CSV válido y uno con cada error pasan. Añade `papaparse`.
+- [x] T14: función de servidor `crear-alumnos` (Edge Function): el Dean sube las filas válidas; crea cuentas ya aprobadas y matrículas y envía a cada alumno el enlace para fijar su contraseña. La clave `service_role` solo existe dentro de la función, nunca en el repo ni en el frontend; comprueba que quien llama es Dean de esa academia. Cubre R3, R4, HU6. Hecho si un Dean crea alumnos solo en su academia y las cuentas quedan activas.
 
 ## Pantallas
 
 - [x] T15: Rector: academias (lista, crear, editar nombre y ciudad, desactivar) y configuración del periodo. Cubre HU1, HU8, R12. Hecho si el recorrido funciona en móvil y escritorio.
 - [x] T16: Dean: clases y horarios, sesiones (cancelar, extra, sustituto) y festivos. Cubre HU2, HU3, HU4, HU9. Hecho si el recorrido funciona en móvil y escritorio.
-- [ ] T17: Dean y Rector: alumnos (matrículas, suscripción, Ludosport+ y federado, baja, cambio de academia solo Rector) y carga CSV con resumen antes de importar. Cubre HU5, HU6, HU7, HU10, R10. Hecho si el recorrido funciona en móvil y escritorio.
-- [ ] T18: pruebas SQL de seguridad de la spec 002 (Dean A y Dean B, profesor, alumno, Rector) y recorrido manual con `agent-browser`. Hecho si todos los CA de la spec tienen una prueba.
+- [x] T17: Dean y Rector: alumnos (matrículas, suscripción, Ludosport+ y federado, baja, cambio de academia solo Rector) y carga CSV con resumen antes de importar. Cubre HU5, HU6, HU7, HU10, R10. Hecho si el recorrido funciona en móvil y escritorio.
+- [x] T18: pruebas SQL de seguridad de la spec 002 (Dean A y Dean B, profesor, alumno, Rector) y recorrido manual con `agent-browser`. Hecho si todos los CA de la spec tienen una prueba.
 
 ## Decisiones que necesito de ti antes de empezar
 

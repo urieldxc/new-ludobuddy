@@ -5,6 +5,7 @@ import { useAuth } from '../../lib/auth/contexto'
 import { DIAS, hoyMadrid } from '../../lib/supabase/rpc'
 import { Avatar } from '../../ui/Avatar'
 import { useAcademia } from '../../ui/useAcademia'
+import { CargaCsv } from './CargaCsv'
 
 type Alumno = { id: string; nombre: string }
 type Clase = { id: string; nombre: string; dia: number; hora: string }
@@ -91,6 +92,13 @@ export function Alumnos() {
     <section className="flex max-w-3xl flex-col gap-6">
       <h1 className="text-3xl font-bold">Alumnos</h1>
       {selector}
+      {academiaId ? (
+        <CargaCsv
+          academiaId={academiaId}
+          clases={clases.map((c) => c.nombre)}
+          onImportado={() => void cargar()}
+        />
+      ) : null}
       {error ? (
         <p role="alert" className="font-semibold text-error">
           {error}
