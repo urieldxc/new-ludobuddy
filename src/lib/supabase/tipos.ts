@@ -390,6 +390,43 @@ export type Database = {
           },
         ]
       }
+      inscripciones_recuperacion: {
+        Row: {
+          alumno_id: string
+          creada_en: string
+          id: string
+          sesion_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          alumno_id: string
+          creada_en?: string
+          id?: string
+          sesion_id: string
+        }
+        Update: {
+          alumno_id?: string
+          creada_en?: string
+          id?: string
+          sesion_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inscripciones_recuperacion_alumno_id_fkey"
+            columns: ["alumno_id"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inscripciones_recuperacion_sesion_id_fkey"
+            columns: ["sesion_id"]
+            isOneToOne: false
+            referencedRelation: "sesiones"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       invitados: {
         Row: {
           academia_id: string
@@ -485,6 +522,72 @@ export type Database = {
             columns: ["clase_id"]
             isOneToOne: false
             referencedRelation: "clases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      movimientos_saldo: {
+        Row: {
+          alumno_id: string
+          cantidad: number
+          creado_en: string
+          creado_por: string | null
+          id: string
+          motivo: string | null
+          periodo_id: string
+          sesion_id: string | null
+          tipo: Database["public"]["Enums"]["tipo_movimiento"]
+        }
+        ComputedFields: never
+        Insert: {
+          alumno_id: string
+          cantidad: number
+          creado_en?: string
+          creado_por?: string | null
+          id?: string
+          motivo?: string | null
+          periodo_id: string
+          sesion_id?: string | null
+          tipo: Database["public"]["Enums"]["tipo_movimiento"]
+        }
+        Update: {
+          alumno_id?: string
+          cantidad?: number
+          creado_en?: string
+          creado_por?: string | null
+          id?: string
+          motivo?: string | null
+          periodo_id?: string
+          sesion_id?: string | null
+          tipo?: Database["public"]["Enums"]["tipo_movimiento"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "movimientos_saldo_alumno_id_fkey"
+            columns: ["alumno_id"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "movimientos_saldo_creado_por_fkey"
+            columns: ["creado_por"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "movimientos_saldo_periodo_id_fkey"
+            columns: ["periodo_id"]
+            isOneToOne: false
+            referencedRelation: "periodos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "movimientos_saldo_sesion_id_fkey"
+            columns: ["sesion_id"]
+            isOneToOne: false
+            referencedRelation: "sesiones"
             referencedColumns: ["id"]
           },
         ]
@@ -675,10 +778,20 @@ export type Database = {
     }
     Functions: {
       academia_actual: { Args: Record<PropertyKey, never>; Returns: string }
+      academia_de_alumno: { Args: { p_alumno: string }; Returns: string }
       academia_de_clase: { Args: { p_clase: string }; Returns: string }
       academia_de_sesion: { Args: { p_sesion: string }; Returns: string }
       activar_academia: {
         Args: { p_activa: boolean; p_id: string }
+        Returns: undefined
+      }
+      ajustar_saldo: {
+        Args: {
+          p_alumno: string
+          p_cantidad: number
+          p_motivo: string
+          p_periodo: string
+        }
         Returns: undefined
       }
       alumnos_de_sesion: {
@@ -693,6 +806,11 @@ export type Database = {
         Returns: string
       }
       aprobar_cuenta: { Args: { p_id: string }; Returns: undefined }
+      apuntadas_pendientes: {
+        Args: { p_alumno: string; p_periodo: string }
+        Returns: number
+      }
+      apuntarse_recuperacion: { Args: { p_sesion: string }; Returns: undefined }
       asignar_sustituto: {
         Args: { p_sesion: string; p_sustituto: string }
         Returns: undefined
@@ -721,6 +839,10 @@ export type Database = {
         Args: { p_cancelar?: boolean; p_sesion: string }
         Returns: undefined
       }
+      conceder_recuperable: {
+        Args: { p_alumno: string; p_motivo: string; p_sesion: string }
+        Returns: undefined
+      }
       crear_academia: {
         Args: { p_ciudad: string; p_nombre: string }
         Returns: string
@@ -733,7 +855,26 @@ export type Database = {
         Args: { p_clase: string; p_fecha: string; p_hora: string }
         Returns: string
       }
+      dashboard_asistencias: {
+        Args: { p_academia?: string; p_periodo: string }
+        Returns: {
+          alumno_id: string
+          clase_id: string
+          con_aviso: boolean
+          estado: string
+          fecha: string
+          tipo: string
+        }[]
+      }
       desactivar_cuenta: { Args: { p_id: string }; Returns: undefined }
+      desapuntarse_recuperacion: {
+        Args: { p_sesion: string }
+        Returns: undefined
+      }
+      deshacer_concesion: {
+        Args: { p_alumno: string; p_sesion: string }
+        Returns: undefined
+      }
       desmatricular: {
         Args: { p_alumno: string; p_clase: string; p_hasta?: string }
         Returns: undefined
@@ -824,6 +965,7 @@ export type Database = {
           tutor_contacto: string
         }[]
       }
+      periodo_de_fecha: { Args: { p_fecha: string }; Returns: string }
       plazo_correccion_horas: {
         Args: Record<PropertyKey, never>
         Returns: number
@@ -848,6 +990,26 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["rol_usuario"]
       }
+      saldo_alumno: {
+        Args: { p_alumno: string; p_periodo?: string }
+        Returns: number
+      }
+      saldo_de: {
+        Args: { p_alumno: string; p_periodo: string }
+        Returns: number
+      }
+      sesiones_recuperables: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          academia: string
+          apuntada: boolean
+          ciudad: string
+          clase: string
+          fecha: string
+          hora: string
+          sesion_id: string
+        }[]
+      }
       volver_a_solicitar: {
         Args: Record<PropertyKey, never>
         Returns: undefined
@@ -859,6 +1021,13 @@ export type Database = {
       estado_sesion: "activa" | "cancelada"
       rol_usuario: "rector" | "dean" | "profesor" | "alumno"
       tipo_asistencia: "regular" | "recuperacion"
+      tipo_movimiento:
+        | "generado"
+        | "usado"
+        | "devuelto"
+        | "concedido"
+        | "perdido"
+        | "ajuste"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -994,6 +1163,14 @@ export const Constants = {
       estado_sesion: ["activa", "cancelada"],
       rol_usuario: ["rector", "dean", "profesor", "alumno"],
       tipo_asistencia: ["regular", "recuperacion"],
+      tipo_movimiento: [
+        "generado",
+        "usado",
+        "devuelto",
+        "concedido",
+        "perdido",
+        "ajuste",
+      ],
     },
   },
 } as const

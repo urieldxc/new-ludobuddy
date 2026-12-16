@@ -4,6 +4,8 @@
 begin;
 
 -- Los datos reales no entran en las pruebas: se vacían dentro de la transacción (que acaba en rollback).
+delete from public.movimientos_saldo; delete from public.inscripciones_recuperacion;
+delete from public.asistencia_invitados; delete from public.invitados; delete from public.asistencias; delete from public.avisos;
 delete from public.alumno_periodo; delete from public.matriculas; delete from public.sesiones;
 delete from public.festivos; delete from public.clases; delete from public.periodos;
 
