@@ -1,3 +1,4 @@
+import { Fila, Tabla } from '../../ui/Tabla'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Button } from '@heroui/react'
 import { supabase } from '../../lib/supabase/cliente'
@@ -80,16 +81,18 @@ export function Periodos() {
           Aún no hay periodos. Crea el primero para generar sesiones.
         </p>
       ) : (
-        <ul className="flex flex-col gap-2">
+        <Tabla
+          columnas={['Periodo', 'Inicio', 'Fin']}
+          rejilla="sm:grid-cols-[minmax(0,2fr)_1fr_1fr]"
+        >
           {(lista ?? []).map((p) => (
-            <li key={p.id} className="rounded-lg bg-white px-4 py-3">
-              <p className="font-semibold">{p.nombre}</p>
-              <p className="text-sm text-tinta-suave">
-                {p.inicio} a {p.fin}
-              </p>
-            </li>
+            <Fila key={p.id}>
+              <span className="font-bold">{p.nombre}</span>
+              <span className="text-sm text-tinta-suave">{p.inicio}</span>
+              <span className="text-sm text-tinta-suave">{p.fin}</span>
+            </Fila>
           ))}
-        </ul>
+        </Tabla>
       )}
     </section>
   )

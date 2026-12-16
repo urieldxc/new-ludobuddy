@@ -1,3 +1,4 @@
+import { Fila, Tabla } from '../../ui/Tabla'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '@heroui/react'
@@ -137,42 +138,45 @@ export function Clases() {
       {clases.length === 0 ? (
         <p className="text-tinta-suave">Esta academia aún no tiene clases.</p>
       ) : (
-        <ul className="flex flex-col gap-2">
+        <Tabla
+          columnas={['Clase', 'Horario', 'Profesor', '']}
+          rejilla="sm:grid-cols-[minmax(0,2fr)_1fr_1fr_11rem]"
+        >
           {clases.map((c) => (
-            <li
-              key={c.id}
-              className="flex flex-wrap items-center gap-3 rounded-lg bg-white px-4 py-3"
-            >
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-semibold">{c.nombre}</p>
-                <p className="truncate text-sm text-tinta-suave">
-                  {DIAS[c.dia - 1]} {c.hora.slice(0, 5)} · {nombreProfesor(c.profesor_id)}
-                </p>
-              </div>
-              <Button
-                size="sm"
-                variant="outline"
-                onPress={() =>
-                  setF({
-                    id: c.id,
-                    nombre: c.nombre,
-                    dia: String(c.dia),
-                    hora: c.hora.slice(0, 5),
-                    profesor: c.profesor_id ?? '',
-                  })
-                }
-              >
-                Editar
-              </Button>
-              <Link
-                to={`/clases/${c.id}`}
-                className="text-sm font-semibold underline underline-offset-4"
-              >
-                Sesiones
-              </Link>
-            </li>
+            <Fila key={c.id}>
+              <span className="truncate font-bold">{c.nombre}</span>
+              <span className="text-sm">
+                {DIAS[c.dia - 1]} {c.hora.slice(0, 5)}
+              </span>
+              <span className="truncate text-sm text-tinta-suave">
+                {nombreProfesor(c.profesor_id)}
+              </span>
+              <span className="flex items-center gap-3 sm:justify-self-end">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onPress={() =>
+                    setF({
+                      id: c.id,
+                      nombre: c.nombre,
+                      dia: String(c.dia),
+                      hora: c.hora.slice(0, 5),
+                      profesor: c.profesor_id ?? '',
+                    })
+                  }
+                >
+                  Editar
+                </Button>
+                <Link
+                  to={`/clases/${c.id}`}
+                  className="text-sm font-bold text-acento hover:underline"
+                >
+                  Sesiones
+                </Link>
+              </span>
+            </Fila>
           ))}
-        </ul>
+        </Tabla>
       )}
     </section>
   )

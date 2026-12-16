@@ -1,3 +1,4 @@
+import { Fila, Tabla } from '../../ui/Tabla'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Button } from '@heroui/react'
 import { supabase } from '../../lib/supabase/cliente'
@@ -74,19 +75,19 @@ export function Festivos() {
       {lista.length === 0 ? (
         <p className="text-tinta-suave">No hay festivos en esta academia.</p>
       ) : (
-        <ul className="flex flex-col gap-2">
+        <Tabla columnas={['Fecha', 'Nombre', '']} rejilla="sm:grid-cols-[10rem_minmax(0,1fr)_6rem]">
           {lista.map((x) => (
-            <li key={x.id} className="flex items-center gap-3 rounded-lg bg-white px-4 py-3">
-              <p className="flex-1 font-semibold">
-                {x.fecha}
-                {x.nombre ? ` · ${x.nombre}` : ''}
-              </p>
-              <Button size="sm" variant="outline" onPress={() => void quitar(x.id)}>
-                Quitar
-              </Button>
-            </li>
+            <Fila key={x.id}>
+              <span className="font-bold">{x.fecha}</span>
+              <span className="text-sm text-tinta-suave">{x.nombre}</span>
+              <span className="sm:justify-self-end">
+                <Button size="sm" variant="outline" onPress={() => void quitar(x.id)}>
+                  Quitar
+                </Button>
+              </span>
+            </Fila>
           ))}
-        </ul>
+        </Tabla>
       )}
     </section>
   )

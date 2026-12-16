@@ -1,3 +1,4 @@
+import { Fila, Tabla } from '../../ui/Tabla'
 import { useCallback, useEffect, useState } from 'react'
 import { Button } from '@heroui/react'
 import { supabase } from '../../lib/supabase/cliente'
@@ -119,7 +120,7 @@ export function RecuperarClases() {
             No hay sesiones de otras clases en los próximos 60 días.
           </p>
         ) : null}
-        <ul className="flex flex-col gap-2">
+        <ul className="divide-y divide-linea overflow-hidden rounded-2xl border border-linea bg-white empty:hidden">
           {sesiones.map((s) => {
             const r = puedeApuntarse({
               saldo: saldo ?? 0,
@@ -134,7 +135,7 @@ export function RecuperarClases() {
             return (
               <li
                 key={s.sesion_id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-linea bg-white px-4 py-3"
+                className="flex flex-wrap items-center justify-between gap-3 px-5 py-3"
               >
                 <div>
                   <p className="font-semibold">{s.clase}</p>
@@ -166,22 +167,25 @@ export function RecuperarClases() {
         {movimientos.length === 0 ? (
           <p className="text-tinta-suave">Aún no hay movimientos.</p>
         ) : (
-          <ul className="flex flex-col divide-y divide-linea rounded-xl border border-linea bg-white">
+          <Tabla
+            columnas={['Movimiento', 'Fecha', 'Saldo']}
+            rejilla="sm:grid-cols-[minmax(0,2fr)_1fr_5rem]"
+          >
             {movimientos.map((m) => (
-              <li key={m.id} className="flex items-center justify-between gap-3 px-4 py-2.5">
-                <span>
+              <Fila key={m.id}>
+                <span className="font-bold">
                   {ETIQUETA[m.tipo] ?? m.tipo}
                   {m.motivo ? (
-                    <span className="text-sm text-tinta-suave"> · {m.motivo}</span>
+                    <span className="text-sm font-normal text-tinta-suave"> · {m.motivo}</span>
                   ) : null}
-                  <span className="block text-sm text-tinta-suave">
-                    {new Date(m.creado_en).toLocaleDateString('es-ES', {
-                      timeZone: 'Europe/Madrid',
-                    })}
-                  </span>
+                </span>
+                <span className="text-sm text-tinta-suave">
+                  {new Date(m.creado_en).toLocaleDateString('es-ES', {
+                    timeZone: 'Europe/Madrid',
+                  })}
                 </span>
                 <span
-                  className={`font-semibold ${
+                  className={`font-bold ${
                     ['usado', 'perdido'].includes(m.tipo) || m.cantidad < 0
                       ? 'text-error'
                       : 'text-profesor'
@@ -190,9 +194,9 @@ export function RecuperarClases() {
                   {['usado', 'perdido'].includes(m.tipo) ? '-' : m.cantidad > 0 ? '+' : ''}
                   {m.cantidad}
                 </span>
-              </li>
+              </Fila>
             ))}
-          </ul>
+          </Tabla>
         )}
       </div>
     </section>

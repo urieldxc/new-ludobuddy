@@ -1,3 +1,4 @@
+import { Etiqueta, Fila, Tabla } from '../../ui/Tabla'
 import { useCallback, useEffect, useState } from 'react'
 import { Button } from '@heroui/react'
 import { supabase } from '../../lib/supabase/cliente'
@@ -107,7 +108,7 @@ export function MisClases() {
 
   const ahora = new Date()
   return (
-    <section className="flex max-w-2xl flex-col gap-8">
+    <section className="flex max-w-4xl flex-col gap-8">
       <div className="flex flex-col gap-3">
         <h1 className="text-3xl font-bold">Mis próximas clases</h1>
         {cargando ? <p className="text-tinta-suave">Cargando…</p> : null}
@@ -116,14 +117,14 @@ export function MisClases() {
             No tienes clases próximas. Cuando tu Dean te matricule en una, aparecerá aquí.
           </p>
         ) : null}
-        <ul className="flex flex-col gap-2">
+        <ul className="divide-y divide-linea overflow-hidden rounded-2xl border border-linea bg-white empty:hidden">
           {proximas.map((s) => {
             const avisada = avisadas.has(s.id)
             const abierto = puedeAvisar(s, ahora)
             return (
               <li
                 key={s.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-linea bg-white px-4 py-3"
+                className="flex flex-wrap items-center justify-between gap-3 px-5 py-3"
               >
                 <div>
                   <p className="font-semibold">{s.clase}</p>
@@ -164,28 +165,24 @@ export function MisClases() {
         {historial.length === 0 ? (
           <p className="text-tinta-suave">Aún no hay asistencias registradas.</p>
         ) : (
-          <ul className="flex flex-col divide-y divide-linea rounded-xl border border-linea bg-white">
+          <Tabla
+            columnas={['Clase', 'Fecha', 'Estado']}
+            rejilla="sm:grid-cols-[minmax(0,2fr)_1fr_11rem]"
+          >
             {historial.map((h) => (
-              <li key={h.id} className="flex items-center justify-between gap-3 px-4 py-2.5">
-                <span>
-                  {h.clase} · <span className="text-tinta-suave">{fechaCorta(h.fecha)}</span>
-                </span>
-                <span
-                  className={
-                    h.estado === 'presente'
-                      ? 'font-semibold text-profesor'
-                      : 'font-semibold text-error'
-                  }
-                >
+              <Fila key={h.id}>
+                <span className="font-bold">{h.clase}</span>
+                <span className="text-sm text-tinta-suave">{fechaCorta(h.fecha)}</span>
+                <Etiqueta tono={h.estado === 'presente' ? 'verde' : h.con_aviso ? 'ambar' : 'rojo'}>
                   {h.estado === 'presente'
                     ? 'Presente'
                     : h.con_aviso
                       ? 'Ausente con aviso'
                       : 'Ausente'}
-                </span>
-              </li>
+                </Etiqueta>
+              </Fila>
             ))}
-          </ul>
+          </Tabla>
         )}
       </div>
     </section>

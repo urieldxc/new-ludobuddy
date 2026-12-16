@@ -7,9 +7,11 @@ import { DIAS } from '../../lib/supabase/rpc'
 import { instanteMadrid } from '../../lib/tiempo/tiempo'
 import { puedePasarLista, type MotivoDenegado } from '../../domain/plazos'
 import { validarAsistenciaInvitado } from '../../domain/invitados'
+import { Avatar } from '../../ui/Avatar'
 import { Campo } from '../../ui/Campo'
 import { BotonesExportar, type DatosReporte } from '../reportes/BotonesExportar'
 import { filasListaSesion } from '../../domain/filasReporte'
+import { Fila, Tabla } from '../../ui/Tabla'
 
 type Fila = {
   clase: string
@@ -219,7 +221,7 @@ export function Lista() {
   }
 
   return (
-    <section className="flex max-w-2xl flex-col gap-5">
+    <section className="flex max-w-3xl flex-col gap-5">
       <Link to="/asistencia" className="text-sm font-semibold underline underline-offset-4">
         ← Sesiones
       </Link>
@@ -243,21 +245,28 @@ export function Lista() {
         </p>
       ) : null}
 
-      <ul className="flex flex-col divide-y divide-linea rounded-xl border border-linea bg-white">
+      <Tabla columnas={['Alumno', 'Asistencia']} rejilla="sm:grid-cols-[minmax(0,1fr)_auto]">
         {alumnos.length === 0 ? (
-          <li className="px-4 py-3 text-tinta-suave">
+          <li className="px-5 py-3 text-tinta-suave">
             No hay alumnos matriculados en esta sesión.
           </li>
         ) : null}
         {alumnos.map((a) => (
-          <li key={a.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-            <span>
-              <span className="font-semibold">{a.nombre}</span>
-              {a.con_aviso ? (
-                <span className="ml-2 text-sm text-tinta-suave">avisó de que no venía</span>
-              ) : null}
-            </span>
-            <span className="flex gap-1.5" role="group" aria-label={`Asistencia de ${a.nombre}`}>
+          <Fila key={a.id}>
+            <div className="flex min-w-0 items-center gap-3">
+              <Avatar nombre={a.nombre} rol="alumno" className="size-9" />
+              <div className="min-w-0">
+                <p className="truncate font-bold">{a.nombre}</p>
+                {a.con_aviso ? (
+                  <p className="text-sm text-tinta-suave">avisó de que no venía</p>
+                ) : null}
+              </div>
+            </div>
+            <span
+              className="flex gap-1 rounded-xl bg-papel p-1"
+              role="group"
+              aria-label={`Asistencia de ${a.nombre}`}
+            >
               {(['presente', 'ausente'] as const).map((e) => (
                 <button
                   key={e}
@@ -265,26 +274,26 @@ export function Lista() {
                   disabled={!puedeEditar}
                   aria-pressed={a.estado === e}
                   onClick={() => cambiar('alumno', a.id, { estado: e })}
-                  className={`min-h-11 min-w-24 rounded-lg border-2 px-3 font-semibold disabled:opacity-50 ${
+                  className={`min-h-10 min-w-24 rounded-lg px-3 text-sm font-bold disabled:opacity-50 ${
                     a.estado === e
                       ? e === 'presente'
-                        ? 'border-profesor bg-profesor text-white'
-                        : 'border-error bg-error text-white'
-                      : 'border-linea bg-white'
+                        ? 'bg-profesor text-white'
+                        : 'bg-error text-white'
+                      : 'text-tinta-suave'
                   }`}
                 >
                   {e === 'presente' ? 'Presente' : 'Ausente'}
                 </button>
               ))}
             </span>
-          </li>
+          </Fila>
         ))}
-      </ul>
+      </Tabla>
 
       {invitados.length > 0 ? (
         <div className="flex flex-col gap-2">
           <h2 className="text-xl font-bold">Invitados a clase de prueba</h2>
-          <ul className="flex flex-col divide-y divide-linea rounded-xl border border-linea bg-white">
+          <ul className="flex flex-col divide-y divide-linea rounded-2xl border border-linea bg-white">
             {invitados.map((i) => (
               <li key={i.id} className="flex flex-col gap-2 px-4 py-3">
                 <label className="flex min-h-11 items-center gap-3 font-semibold">

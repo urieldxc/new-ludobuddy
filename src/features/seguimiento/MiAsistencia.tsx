@@ -5,6 +5,7 @@ import { resumenAlumno } from '../../domain/dashboard'
 import { seguimientoAusencias } from '../../domain/seguimiento'
 import { cargarSeguimiento, type DatosSeguimiento } from './seguimiento'
 import { ListaAusencias } from './ListaAusencias'
+import { Etiqueta, Fila, Tabla } from '../../ui/Tabla'
 
 type Periodo = { id: string; nombre: string; inicio: string; fin: string }
 type Recuperacion = {
@@ -86,14 +87,20 @@ export function MiAsistencia() {
       {apuntadas.length > 0 ? (
         <div className="flex flex-col gap-3">
           <h2 className="text-xl font-bold">Recuperaciones apuntadas</h2>
-          <ul className="flex flex-col divide-y divide-linea rounded-xl border border-linea bg-white">
+          <Tabla
+            columnas={['Clase', 'Fecha', 'Academia']}
+            rejilla="sm:grid-cols-[minmax(0,2fr)_1fr_1fr]"
+          >
             {apuntadas.map((s) => (
-              <li key={s.sesion_id} className="px-4 py-2.5">
-                {s.clase} · {fecha(s.fecha)} {s.hora.slice(0, 5)}
-                <span className="text-tinta-suave"> · {s.academia}</span>
-              </li>
+              <Fila key={s.sesion_id}>
+                <span className="font-bold">{s.clase}</span>
+                <span className="text-sm">
+                  {fecha(s.fecha)} {s.hora.slice(0, 5)}
+                </span>
+                <span className="text-sm text-tinta-suave">{s.academia}</span>
+              </Fila>
             ))}
-          </ul>
+          </Tabla>
         </div>
       ) : null}
 
@@ -107,34 +114,29 @@ export function MiAsistencia() {
         {datos.filas.length === 0 ? (
           <p className="text-tinta-suave">Aún no hay asistencias registradas.</p>
         ) : (
-          <ul className="flex flex-col divide-y divide-linea rounded-xl border border-linea bg-white">
+          <Tabla
+            columnas={['Clase', 'Fecha', 'Estado']}
+            rejilla="sm:grid-cols-[minmax(0,2fr)_1fr_11rem]"
+          >
             {[...datos.filas].reverse().map((f) => (
-              <li
-                key={f.sesion_id}
-                className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5"
-              >
-                <span>
-                  {f.clase} <span className="text-tinta-suave">· {fecha(f.fecha)}</span>
+              <Fila key={f.sesion_id}>
+                <span className="font-bold">
+                  {f.clase}
                   {f.tipo === 'recuperacion' ? (
-                    <span className="text-tinta-suave"> · recuperación</span>
+                    <span className="font-normal text-tinta-suave"> · recuperación</span>
                   ) : null}
                 </span>
-                <span
-                  className={
-                    f.estado === 'presente'
-                      ? 'font-semibold text-profesor'
-                      : 'font-semibold text-error'
-                  }
-                >
+                <span className="text-sm text-tinta-suave">{fecha(f.fecha)}</span>
+                <Etiqueta tono={f.estado === 'presente' ? 'verde' : f.con_aviso ? 'ambar' : 'rojo'}>
                   {f.estado === 'presente'
                     ? 'Presente'
                     : f.con_aviso
                       ? 'Ausente con aviso'
                       : 'Ausente'}
-                </span>
-              </li>
+                </Etiqueta>
+              </Fila>
             ))}
-          </ul>
+          </Tabla>
         )}
       </div>
     </section>

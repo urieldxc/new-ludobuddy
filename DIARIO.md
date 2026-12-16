@@ -3,6 +3,9 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · impl · Listas con aspecto de tabla (ui/Tabla.tsx: cabecera de columnas, filas, etiquetas de estado de color) en personas, clases, sesiones, pasar lista, invitados, academias, festivos, periodos, dashboard, historiales y ausencias; en móvil las filas se apilan.
+- 2026-12-16 · impl · Nuevo estilo de la interfaz (inspirado en Jibble), en la rama feature/ui-estilo-jibble: barra lateral blanca con iconos en escritorio y cajón en móvil (app/Shell.tsx, app/navegacion.ts, ui/IconoSeccion.tsx); fuente Nunito, acento naranja --color-acento, tarjetas con sombra suave (index.css); inicio con saludo y accesos rápidos; acceso en tarjeta centrada (ui/PantallaAcceso.tsx).
+- 2026-12-16 · regla · Eliminada la skill frontend-design (ya no se usa al crear la UI); agent-browser sigue siendo obligatorio (CLAUDE.md, skills-lock.json).
 - 2026-12-16 · impl · Spec 001 completa (T1-T12 hechas): T4 cerrada, la vista del profesor son las RPC de la spec 003.
 - 2026-12-16 · impl · Spec 001 T11 hecha: supabase/tests/seguridad_001b.sql (CA1/CA2/CA4/CA6/CA7) y Login.test.tsx (CA5). El teléfono no se exige en BD (las altas por CSV no lo traen); lo valida el formulario.
 - 2026-12-16 · impl · Spec 001 T8 hecha: Auth configurado en el panel (redirect /nueva-contrasena, mínimo 8) y recuperación de contraseña probada de extremo a extremo.

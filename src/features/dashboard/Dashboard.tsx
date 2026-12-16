@@ -1,3 +1,5 @@
+import { Avatar } from '../../ui/Avatar'
+import { Tabla } from '../../ui/Tabla'
 import { useEffect, useMemo, useState } from 'react'
 import { useAuth } from '../../lib/auth/contexto'
 import { supabase } from '../../lib/supabase/cliente'
@@ -188,7 +190,7 @@ export function Dashboard() {
       {perfil?.rol === 'rector' && !academia && academias.length > 0 ? (
         <div className="flex flex-col gap-2">
           <h2 className="text-xl font-bold">Comparativa entre academias</h2>
-          <ul className="flex flex-col divide-y divide-linea rounded-xl border border-linea bg-white">
+          <ul className="flex flex-col divide-y divide-linea rounded-2xl border border-linea bg-white">
             {academias.map((ac) => {
               const c = comparativa.find((x) => x.academiaId === ac.id) ?? {
                 academiaId: ac.id,
@@ -231,39 +233,58 @@ export function Dashboard() {
       {!cargando && resumenes.length === 0 ? (
         <p className="text-tinta-suave">No hay alumnos activos.</p>
       ) : null}
-      <ul className="flex flex-col gap-2">
-        {resumenes.map(({ alumno, r }) => (
-          <li key={alumno.id} className="rounded-xl border border-linea bg-white">
-            <button
-              type="button"
-              aria-expanded={abierto === alumno.id}
-              onClick={() => setAbierto(abierto === alumno.id ? null : alumno.id)}
-              className="flex min-h-14 w-full flex-wrap items-center justify-between gap-3 px-4 py-3 text-left"
-            >
-              <span className="font-semibold">{alumno.nombre}</span>
-              <span className="flex items-center gap-4 text-sm">
-                <span>
-                  {r.porcentaje === null
-                    ? 'Sin datos'
-                    : `${Math.round(r.porcentaje)} % de asistencia`}
+      {resumenes.length > 0 ? (
+        <Tabla
+          columnas={['Alumno', 'Asistencia', 'Saldo']}
+          rejilla="sm:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_6rem]"
+        >
+          {resumenes.map(({ alumno, r }) => (
+            <li key={alumno.id}>
+              <button
+                type="button"
+                aria-expanded={abierto === alumno.id}
+                onClick={() => setAbierto(abierto === alumno.id ? null : alumno.id)}
+                className="flex min-h-14 w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 text-left transition-colors hover:bg-papel/50 sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_6rem]"
+              >
+                <span className="flex min-w-0 items-center gap-3">
+                  <Avatar nombre={alumno.nombre} rol="alumno" className="size-9" />
+                  <span className="truncate font-bold">{alumno.nombre}</span>
                 </span>
-                <span className={r.saldoNegativo ? 'font-bold text-error' : 'font-semibold'}>
+                <span className="flex items-center gap-3 text-sm">
+                  <span
+                    aria-hidden="true"
+                    className="hidden h-2 w-28 rounded-full bg-papel sm:block"
+                  >
+                    <span
+                      className="block h-full rounded-full bg-profesor"
+                      style={{ width: `${r.porcentaje ?? 0}%` }}
+                    />
+                  </span>
+                  <span>
+                    {r.porcentaje === null
+                      ? 'Sin datos'
+                      : `${Math.round(r.porcentaje)} % de asistencia`}
+                  </span>
+                </span>
+                <span
+                  className={`text-sm ${r.saldoNegativo ? 'font-bold text-error' : 'font-semibold'}`}
+                >
                   Saldo {r.saldo}
                 </span>
-              </span>
-            </button>
-            {abierto === alumno.id && periodo ? (
-              <DetalleAlumno
-                alumno={alumno}
-                resumen={r}
-                periodoId={periodoId}
-                rango={{ desde: desde || undefined, hasta: hasta || undefined }}
-                onCambio={() => setVersion((v) => v + 1)}
-              />
-            ) : null}
-          </li>
-        ))}
-      </ul>
+              </button>
+              {abierto === alumno.id && periodo ? (
+                <DetalleAlumno
+                  alumno={alumno}
+                  resumen={r}
+                  periodoId={periodoId}
+                  rango={{ desde: desde || undefined, hasta: hasta || undefined }}
+                  onCambio={() => setVersion((v) => v + 1)}
+                />
+              ) : null}
+            </li>
+          ))}
+        </Tabla>
+      ) : null}
     </section>
   )
 }

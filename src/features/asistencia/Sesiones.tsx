@@ -1,3 +1,4 @@
+import { Etiqueta, Tabla } from '../../ui/Tabla'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../../lib/supabase/cliente'
@@ -49,40 +50,44 @@ export function SesionesAsistencia() {
 
   const ahora = new Date()
   return (
-    <section className="flex max-w-2xl flex-col gap-4">
+    <section className="flex max-w-4xl flex-col gap-4">
       <h1 className="text-3xl font-bold">Pasar lista</h1>
       <p className="text-tinta-suave">Sesiones de la última semana y de la próxima.</p>
       {cargando ? <p className="text-tinta-suave">Cargando…</p> : null}
       {!cargando && filas.length === 0 ? (
         <p className="text-tinta-suave">No hay sesiones en estas fechas.</p>
       ) : null}
-      <ul className="flex flex-col gap-2">
-        {filas.map((f) => {
-          const futura = instanteMadrid(f.fecha, f.hora) > ahora
-          return (
-            <li key={f.id}>
-              <Link
-                to={`/asistencia/${f.id}`}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-linea bg-white px-4 py-3 hover:border-tinta"
-              >
-                <span>
-                  <span className="font-semibold">{f.clase}</span>
-                  <span className="block text-sm text-tinta-suave">
-                    {diaDe(f.fecha)} {f.fecha.slice(8)}/{f.fecha.slice(5, 7)} · {f.hora}
+      {filas.length > 0 ? (
+        <Tabla
+          columnas={['Clase', 'Fecha', 'Hora', 'Estado']}
+          rejilla="sm:grid-cols-[minmax(0,2fr)_1fr_5rem_9rem]"
+        >
+          {filas.map((f) => {
+            const futura = instanteMadrid(f.fecha, f.hora) > ahora
+            return (
+              <li key={f.id}>
+                <Link
+                  to={`/asistencia/${f.id}`}
+                  className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 transition-colors hover:bg-acento-suave/50 sm:grid sm:grid-cols-[minmax(0,2fr)_1fr_5rem_9rem]"
+                >
+                  <span className="truncate font-bold">{f.clase}</span>
+                  <span className="text-sm text-tinta-suave">
+                    {diaDe(f.fecha)} {f.fecha.slice(8)}/{f.fecha.slice(5, 7)}
                   </span>
-                </span>
-                <span className="text-sm font-semibold text-tinta-suave">
-                  {f.estado === 'cancelada'
-                    ? 'Cancelada'
-                    : futura
-                      ? 'Aún no empieza'
-                      : 'Abrir lista'}
-                </span>
-              </Link>
-            </li>
-          )
-        })}
-      </ul>
+                  <span className="text-sm">{f.hora}</span>
+                  <Etiqueta tono={f.estado === 'cancelada' ? 'rojo' : futura ? 'gris' : 'verde'}>
+                    {f.estado === 'cancelada'
+                      ? 'Cancelada'
+                      : futura
+                        ? 'Aún no empieza'
+                        : 'Abrir lista'}
+                  </Etiqueta>
+                </Link>
+              </li>
+            )
+          })}
+        </Tabla>
+      ) : null}
     </section>
   )
 }

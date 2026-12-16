@@ -1,95 +1,144 @@
+import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
-import { Button } from '@heroui/react'
-import { useAuth } from '../lib/auth/contexto'
+import { useAuth, type Perfil } from '../lib/auth/contexto'
 import { Avatar } from '../ui/Avatar'
+import { IconoSeccion } from '../ui/IconoSeccion'
 import { ROL_COLOR, ROL_ETIQUETA } from '../ui/roles'
+import { seccionesDe } from './navegacion'
+
+function Marca() {
+  return (
+    <div className="flex items-center gap-2.5 px-2">
+      <span
+        aria-hidden="true"
+        className="grid size-8 place-items-center rounded-lg bg-acento font-display text-lg font-extrabold text-white"
+      >
+        L
+      </span>
+      <span className="font-display text-lg font-extrabold tracking-tight">Ludosport</span>
+    </div>
+  )
+}
+
+function Menu({ perfil }: { perfil: Perfil }) {
+  const enlace = ({ isActive }: { isActive: boolean }) =>
+    `flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.95rem] font-semibold transition-colors ${
+      isActive ? 'bg-acento-suave text-acento' : 'text-tinta-suave hover:bg-papel hover:text-tinta'
+    }`
+  return (
+    <nav aria-label="Principal" className="flex flex-col gap-0.5">
+      {seccionesDe(perfil.rol).map((s) => (
+        <NavLink key={s.ruta} to={s.ruta} end={s.ruta === '/'} className={enlace}>
+          <IconoSeccion icono={s.icono} />
+          {s.texto}
+        </NavLink>
+      ))}
+    </nav>
+  )
+}
+
+function Usuario({ perfil, onSalir }: { perfil: Perfil; onSalir: () => void }) {
+  return (
+    <div className="flex items-center gap-3 rounded-xl border border-linea p-2.5">
+      <NavLink to="/mi-perfil" aria-label="Mi perfil" className="rounded-full">
+        <Avatar nombre={perfil.nombre} rol={perfil.rol} usuarioId={perfil.id} className="size-9" />
+      </NavLink>
+      <div className="min-w-0 flex-1 leading-tight">
+        <p className="truncate text-sm font-bold">{perfil.nombre}</p>
+        <p className="flex items-center gap-1.5 text-xs text-tinta-suave">
+          <span
+            aria-hidden="true"
+            className="size-2 rounded-full"
+            style={{ background: ROL_COLOR[perfil.rol] }}
+          />
+          {ROL_ETIQUETA[perfil.rol]}
+        </p>
+      </div>
+      <button
+        type="button"
+        onClick={onSalir}
+        className="rounded-lg px-2 py-1.5 text-xs font-semibold text-tinta-suave hover:bg-papel hover:text-tinta"
+      >
+        Salir
+      </button>
+    </div>
+  )
+}
 
 export function Shell() {
   const { perfil, cerrarSesion } = useAuth()
+  const [abierto, setAbierto] = useState(false)
+
   if (!perfil) return null
-  const gestiona = perfil.rol === 'rector' || perfil.rol === 'dean'
-  const enlace = ({ isActive }: { isActive: boolean }) =>
-    `rounded-lg px-3 py-2 text-sm font-semibold ${isActive ? 'bg-tinta text-white' : 'hover:bg-white'}`
+  const salir = () => void cerrarSesion()
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col">
-      <header
-        className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b-4 px-4 py-3"
-        style={{ borderColor: ROL_COLOR[perfil.rol] }}
-      >
-        <p className="font-display text-lg font-bold">Ludosport</p>
-        <nav
-          aria-label="Principal"
-          className="order-last flex w-full flex-wrap gap-1 sm:order-none sm:w-auto sm:flex-1"
-        >
-          <NavLink to="/" end className={enlace}>
-            Inicio
-          </NavLink>
-          {perfil.rol === 'alumno' ? (
-            <>
-              <NavLink to="/mis-clases" className={enlace}>
-                Mis clases
-              </NavLink>
-              <NavLink to="/mi-asistencia" className={enlace}>
-                Mi asistencia
-              </NavLink>
-              <NavLink to="/recuperaciones" className={enlace}>
-                Recuperar
-              </NavLink>
-            </>
-          ) : (
-            <>
-              <NavLink to="/asistencia" className={enlace}>
-                Pasar lista
-              </NavLink>
-              <NavLink to="/reportes" className={enlace}>
-                Reportes
-              </NavLink>
-            </>
-          )}
-          {gestiona ? (
-            <NavLink to="/personas" className={enlace}>
-              Personas
-            </NavLink>
-          ) : null}
-          {perfil.rol === 'rector' ? (
-            <NavLink to="/academias" className={enlace}>
-              Academias
-            </NavLink>
-          ) : null}
-          {gestiona
-            ? [
-                ['/clases', 'Clases'],
-                ['/dashboard', 'Dashboard'],
-                ['/alumnos', 'Alumnos'],
-                ['/festivos', 'Festivos'],
-                ['/invitados', 'Pruebas'],
-              ].map(([ruta, texto]) => (
-                <NavLink key={ruta} to={ruta} className={enlace}>
-                  {texto}
-                </NavLink>
-              ))
-            : null}
-          {perfil.rol === 'rector' ? (
-            <NavLink to="/periodos" className={enlace}>
-              Periodos
-            </NavLink>
-          ) : null}
-        </nav>
-        <div className="flex items-center gap-3">
-          <div className="hidden text-right leading-tight sm:block">
-            <p className="text-sm font-semibold">{perfil.nombre}</p>
-            <p className="text-xs text-tinta-suave">{ROL_ETIQUETA[perfil.rol]}</p>
-          </div>
-          <NavLink to="/mi-perfil" aria-label="Mi perfil" className="rounded-full">
-            <Avatar nombre={perfil.nombre} rol={perfil.rol} usuarioId={perfil.id} />
-          </NavLink>
-          <Button variant="outline" size="sm" onPress={() => void cerrarSesion()}>
-            Salir
-          </Button>
+    <div className="min-h-dvh lg:pl-64">
+      {/* Escritorio: barra lateral fija */}
+      <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col gap-6 border-r border-linea bg-white px-4 py-5 lg:flex">
+        <Marca />
+        <div className="flex-1 overflow-y-auto">
+          <Menu perfil={perfil} />
         </div>
+        <Usuario perfil={perfil} onSalir={salir} />
+      </aside>
+
+      {/* Móvil: barra superior y cajón */}
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-linea bg-white/90 px-4 py-3 backdrop-blur lg:hidden">
+        <button
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded={abierto}
+          onClick={() => setAbierto(true)}
+          className="grid size-10 place-items-center rounded-xl hover:bg-papel"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="size-6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+        <Marca />
+        <NavLink to="/mi-perfil" aria-label="Mi perfil" className="rounded-full">
+          <Avatar
+            nombre={perfil.nombre}
+            rol={perfil.rol}
+            usuarioId={perfil.id}
+            className="size-9"
+          />
+        </NavLink>
       </header>
-      <main className="flex-1 px-4 py-6 sm:px-6">
+      {abierto ? (
+        <div className="fixed inset-0 z-30 lg:hidden">
+          <button
+            type="button"
+            aria-label="Cerrar menú"
+            onClick={() => setAbierto(false)}
+            className="absolute inset-0 bg-tinta/30"
+          />
+          {/* Al pulsar cualquier enlace del cajón, se cierra. */}
+          <aside
+            onClick={(e) => {
+              if ((e.target as HTMLElement).closest('a')) setAbierto(false)
+            }}
+            className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col gap-6 bg-white px-4 py-5 shadow-xl"
+          >
+            <Marca />
+            <div className="flex-1 overflow-y-auto">
+              <Menu perfil={perfil} />
+            </div>
+            <Usuario perfil={perfil} onSalir={salir} />
+          </aside>
+        </div>
+      ) : null}
+
+      <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-8 sm:py-8">
         <Outlet />
       </main>
     </div>

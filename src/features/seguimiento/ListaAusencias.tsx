@@ -1,3 +1,4 @@
+import { Etiqueta, Fila, Tabla } from '../../ui/Tabla'
 import type { Ausencia } from '../../domain/seguimiento'
 
 const fecha = (f: string) => f.split('-').reverse().join('/')
@@ -7,29 +8,28 @@ export function ListaAusencias({ ausencias }: { ausencias: Ausencia[] }) {
   if (ausencias.length === 0)
     return <p className="text-tinta-suave">No hay ausencias en este periodo.</p>
   return (
-    <ul className="flex flex-col divide-y divide-linea rounded-xl border border-linea bg-white">
+    <Tabla
+      columnas={['Fecha', 'Aviso', 'Recuperable']}
+      rejilla="sm:grid-cols-[1fr_8rem_minmax(0,2fr)]"
+    >
       {ausencias.map((a) => (
-        <li
-          key={a.sesionId}
-          className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5"
-        >
-          <span>
+        <Fila key={a.sesionId}>
+          <span className="font-bold">
             {fecha(a.fecha)}
             {a.tipo === 'recuperacion' ? (
-              <span className="text-tinta-suave"> · recuperación</span>
+              <span className="font-normal text-tinta-suave"> · recuperación</span>
             ) : null}
           </span>
-          <span className="text-sm font-semibold">
+          <Etiqueta tono={a.conAviso ? 'ambar' : 'rojo'}>
             {a.conAviso ? 'Con aviso' : 'Sin aviso'}
-            {a.generaRecuperable ? (
-              <span className="text-profesor">
-                {' '}
-                · da recuperable{a.concedidoPor ? ` (concedido por ${a.concedidoPor})` : ''}
-              </span>
-            ) : null}
+          </Etiqueta>
+          <span className="text-sm font-semibold text-profesor">
+            {a.generaRecuperable
+              ? `da recuperable${a.concedidoPor ? ` (concedido por ${a.concedidoPor})` : ''}`
+              : ''}
           </span>
-        </li>
+        </Fila>
       ))}
-    </ul>
+    </Tabla>
   )
 }

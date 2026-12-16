@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-/** Marco de las pantallas de acceso: la hoja de luz a un lado y el formulario al otro. */
+/** Marco de las pantallas de acceso: una tarjeta blanca centrada sobre el fondo gris. */
 export function PantallaAcceso({
   titulo,
   subtitulo,
@@ -9,23 +9,36 @@ export function PantallaAcceso({
 }: {
   titulo: string
   subtitulo?: string
+  /** Color de la franja superior de la tarjeta (por defecto, el acento). */
   hoja?: string
   children: ReactNode
 }) {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-4xl items-stretch gap-6 px-5 py-8 sm:gap-12 sm:px-8 sm:py-14">
-      <div
-        aria-hidden="true"
-        className="hoja w-1 shrink-0 rounded-full sm:w-1.5"
-        style={hoja ? ({ '--hoja': hoja } as React.CSSProperties) : undefined}
-      />
-      <div className="flex w-full max-w-md flex-col justify-center gap-6">
-        <header className="flex flex-col gap-2">
-          <p className="font-display text-lg font-bold text-tinta-suave">Ludosport</p>
-          <h1 className="text-3xl font-bold leading-tight sm:text-4xl">{titulo}</h1>
-          {subtitulo ? <p className="text-tinta-suave">{subtitulo}</p> : null}
-        </header>
-        {children}
+    <main className="flex min-h-dvh w-full items-start justify-center px-4 py-8 sm:items-center sm:py-14">
+      <div className="flex w-full max-w-md flex-col gap-5">
+        <div className="flex items-center justify-center gap-2.5">
+          <span
+            aria-hidden="true"
+            className="grid size-9 place-items-center rounded-lg bg-acento text-lg font-extrabold text-white"
+          >
+            L
+          </span>
+          <span className="text-xl font-extrabold tracking-tight">Ludosport</span>
+        </div>
+        <div className="overflow-hidden rounded-2xl border border-linea bg-white">
+          <div
+            aria-hidden="true"
+            className="h-1"
+            style={{ background: hoja ?? 'var(--color-acento)' }}
+          />
+          <div className="flex flex-col gap-6 px-6 py-7 sm:px-8">
+            <header className="flex flex-col gap-2">
+              <h1 className="text-2xl leading-tight sm:text-3xl">{titulo}</h1>
+              {subtitulo ? <p className="text-tinta-suave">{subtitulo}</p> : null}
+            </header>
+            {children}
+          </div>
+        </div>
       </div>
     </main>
   )

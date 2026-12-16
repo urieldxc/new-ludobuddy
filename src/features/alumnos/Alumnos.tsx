@@ -89,7 +89,7 @@ export function Alumnos() {
   }
 
   return (
-    <section className="flex max-w-3xl flex-col gap-6">
+    <section className="flex max-w-4xl flex-col gap-6">
       <h1 className="text-3xl font-bold">Alumnos</h1>
       {selector}
       {academiaId ? (
@@ -112,13 +112,13 @@ export function Alumnos() {
       {alumnos.length === 0 ? (
         <p className="text-tinta-suave">No hay alumnos activos en esta academia.</p>
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className="divide-y divide-linea overflow-hidden rounded-2xl border border-linea bg-white">
           {alumnos.map((al) => {
             const suyas = matriculas.filter((m) => m.alumno_id === al.id)
             const libres = clases.filter((c) => !suyas.some((m) => m.clase_id === c.id))
             const aj = ajustes.find((x) => x.alumno_id === al.id)
             return (
-              <li key={al.id} className="flex flex-col gap-3 rounded-xl bg-white p-4">
+              <li key={al.id} className="flex flex-col gap-3 px-5 py-4">
                 <div className="flex items-center gap-3">
                   <Avatar nombre={al.nombre} rol="alumno" />
                   <div className="min-w-0 flex-1">

@@ -1,3 +1,4 @@
+import { Etiqueta, Fila, Tabla } from '../../ui/Tabla'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Button } from '@heroui/react'
 import { supabase } from '../../lib/supabase/cliente'
@@ -72,22 +73,25 @@ export function Academias() {
           Aún no hay academias. Crea la primera para que los Deans puedan registrarse.
         </p>
       ) : (
-        <ul className="flex flex-col gap-2">
+        <Tabla
+          columnas={['Academia', 'Ciudad', 'Estado', '']}
+          rejilla="sm:grid-cols-[minmax(0,2fr)_1fr_8rem_7rem]"
+        >
           {(lista ?? []).map((a) => (
-            <li key={a.id} className="flex items-center gap-3 rounded-lg bg-white px-4 py-3">
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-semibold">{a.nombre}</p>
-                <p className="truncate text-sm text-tinta-suave">
-                  {a.ciudad ?? 'Sin ciudad'}
-                  {a.activa ? '' : ' · Desactivada'}
-                </p>
-              </div>
-              <Button size="sm" variant="outline" onPress={() => void activar(a, !a.activa)}>
-                {a.activa ? 'Desactivar' : 'Activar'}
-              </Button>
-            </li>
+            <Fila key={a.id}>
+              <span className="truncate font-bold">{a.nombre}</span>
+              <span className="truncate text-sm text-tinta-suave">{a.ciudad ?? 'Sin ciudad'}</span>
+              <Etiqueta tono={a.activa ? 'verde' : 'gris'}>
+                {a.activa ? 'Activa' : 'Desactivada'}
+              </Etiqueta>
+              <span className="sm:justify-self-end">
+                <Button size="sm" variant="outline" onPress={() => void activar(a, !a.activa)}>
+                  {a.activa ? 'Desactivar' : 'Activar'}
+                </Button>
+              </span>
+            </Fila>
           ))}
-        </ul>
+        </Tabla>
       )}
     </section>
   )

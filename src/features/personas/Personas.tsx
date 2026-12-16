@@ -5,6 +5,7 @@ import { useAuth, type Perfil, type EstadoCuenta } from '../../lib/auth/contexto
 import { esMenorDeEdad } from '../../domain/constantes'
 import { Avatar } from '../../ui/Avatar'
 import { ROL_ETIQUETA } from '../../ui/roles'
+import { Etiqueta, Fila, Tabla } from '../../ui/Tabla'
 
 type Tutor = { alumno_id: string; nombre: string; contacto: string }
 const ETIQUETA_ESTADO: Record<EstadoCuenta, string> = {
@@ -91,41 +92,50 @@ export function Personas() {
         {personas && resto.length === 0 ? (
           <p className="text-tinta-suave">Aún no hay cuentas.</p>
         ) : null}
-        <ul className="flex flex-col gap-2">
-          {resto.map((p) => (
-            <li
-              key={p.id}
-              className="flex flex-wrap items-center gap-3 rounded-lg bg-white px-4 py-3"
-            >
-              <Avatar nombre={p.nombre} rol={p.rol} />
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-semibold">{p.nombre}</p>
-                <p className="truncate text-sm text-tinta-suave">
-                  {ROL_ETIQUETA[p.rol]} · {academias[p.academia_id ?? ''] ?? 'Sin academia'} ·{' '}
+        {resto.length > 0 ? (
+          <Tabla
+            columnas={['Nombre', 'Rol', 'Academia', 'Estado', '']}
+            rejilla="sm:grid-cols-[minmax(0,2fr)_1fr_1fr_1fr_8rem]"
+          >
+            {resto.map((p) => (
+              <Fila key={p.id}>
+                <div className="flex min-w-0 items-center gap-3">
+                  <Avatar nombre={p.nombre} rol={p.rol} className="size-9" />
+                  <div className="min-w-0">
+                    <p className="truncate font-bold">{p.nombre}</p>
+                  </div>
+                </div>
+                <span className="text-sm">{ROL_ETIQUETA[p.rol]}</span>
+                <span className="truncate text-sm text-tinta-suave">
+                  {academias[p.academia_id ?? ''] ?? 'Sin academia'}
+                </span>
+                <Etiqueta tono={p.estado === 'activo' ? 'verde' : 'gris'}>
                   {ETIQUETA_ESTADO[p.estado]}
-                </p>
-              </div>
-              {p.estado === 'activo' ? (
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onPress={() => void accion('desactivar_cuenta', p.id)}
-                >
-                  Desactivar
-                </Button>
-              ) : null}
-              {p.estado === 'desactivado' ? (
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onPress={() => void accion('reactivar_cuenta', p.id)}
-                >
-                  Reactivar
-                </Button>
-              ) : null}
-            </li>
-          ))}
-        </ul>
+                </Etiqueta>
+                <span className="sm:justify-self-end">
+                  {p.estado === 'activo' ? (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onPress={() => void accion('desactivar_cuenta', p.id)}
+                    >
+                      Desactivar
+                    </Button>
+                  ) : null}
+                  {p.estado === 'desactivado' ? (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onPress={() => void accion('reactivar_cuenta', p.id)}
+                    >
+                      Reactivar
+                    </Button>
+                  ) : null}
+                </span>
+              </Fila>
+            ))}
+          </Tabla>
+        ) : null}
       </div>
     </section>
   )
@@ -149,7 +159,7 @@ function Solicitud({
   const [rechazando, setRechazando] = useState(false)
   const [motivo, setMotivo] = useState('')
   return (
-    <li className="flex flex-col gap-3 rounded-xl bg-white p-4">
+    <li className="flex flex-col gap-3 rounded-2xl border border-linea bg-white p-5">
       <div className="flex items-center gap-3">
         <Avatar nombre={p.nombre} rol={p.rol} />
         <div className="min-w-0">

@@ -2,17 +2,19 @@
 @import '@heroui/styles';
 
 @theme {
-  --color-papel: #edf0f7;
-  --color-tinta: #151a33;
-  --color-tinta-suave: #4a5170;
-  --color-linea: #d3d8e6;
+  --color-papel: #f4f5f8;
+  --color-tinta: #1d2433;
+  --color-tinta-suave: #6b7385;
+  --color-linea: #e6e8ee;
+  --color-acento: #f26b1f;
+  --color-acento-suave: #fff1e8;
   --color-rector: #7c3aed;
   --color-dean: #2d5bff;
   --color-profesor: #0f9d58;
   --color-alumno: #d98a00;
   --color-error: #c62339;
-  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
-  --font-sans: 'Figtree', system-ui, sans-serif;
+  --font-display: 'Nunito', system-ui, sans-serif;
+  --font-sans: 'Nunito', system-ui, sans-serif;
 }
 
 body {
@@ -25,11 +27,19 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+/* Tarjetas: blancas, borde tenue y una sombra muy ligera. */
+.bg-white.border-linea {
+  box-shadow:
+    0 1px 2px rgb(29 36 51 / 0.04),
+    0 1px 8px rgb(29 36 51 / 0.03);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-dean);
+  outline: 3px solid color-mix(in srgb, var(--color-acento) 55%, transparent);
   outline-offset: 2px;
 }
 
@@ -70,10 +80,14 @@ h3 {
   width: 100%;
   min-height: 2.75rem;
   border: 1.5px solid var(--color-linea);
-  border-radius: 0.6rem;
+  border-radius: 0.75rem;
   background: #fff;
   padding: 0.5rem 0.8rem;
   font: inherit;
+}
+.campo:focus {
+  border-color: var(--color-acento);
+  outline: none;
 }
 .campo[aria-invalid='true'] {
   border-color: var(--color-error);
@@ -81,6 +95,6 @@ h3 {
 
 :root,
 [data-theme='light'] {
-  --accent: var(--color-tinta);
+  --accent: var(--color-acento);
   --accent-foreground: #fff;
 }

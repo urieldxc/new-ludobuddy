@@ -1,3 +1,4 @@
+import { Etiqueta, Fila, Tabla } from '../../ui/Tabla'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Button } from '@heroui/react'
@@ -113,26 +114,24 @@ export function Sesiones() {
           No hay sesiones futuras. Crea un periodo para generarlas.
         </p>
       ) : (
-        <ul className="flex flex-col gap-2">
+        <Tabla
+          columnas={['Fecha', 'Estado', 'Sustituto', '']}
+          rejilla="sm:grid-cols-[minmax(0,2fr)_8rem_12rem_7rem]"
+        >
           {sesiones.map((s) => (
-            <li
-              key={s.id}
-              className="flex flex-wrap items-center gap-3 rounded-lg bg-white px-4 py-3"
-            >
-              <div className="min-w-0 flex-1">
-                <p
-                  className={`font-semibold ${s.estado === 'cancelada' ? 'line-through text-tinta-suave' : ''}`}
-                >
-                  {dia(s.fecha)} {s.fecha} · {s.hora.slice(0, 5)}
-                </p>
-                <p className="text-sm text-tinta-suave">
-                  {s.estado === 'cancelada' ? 'Cancelada' : 'Activa'}
-                  {s.es_extra ? ' · Extra' : ''}
-                </p>
-              </div>
+            <Fila key={s.id}>
+              <span
+                className={`font-bold ${s.estado === 'cancelada' ? 'text-tinta-suave line-through' : ''}`}
+              >
+                {dia(s.fecha)} {s.fecha} · {s.hora.slice(0, 5)}
+              </span>
+              <Etiqueta tono={s.estado === 'cancelada' ? 'rojo' : 'verde'}>
+                {s.estado === 'cancelada' ? 'Cancelada' : 'Activa'}
+                {s.es_extra ? ' · Extra' : ''}
+              </Etiqueta>
               <select
                 aria-label={`Sustituto del ${s.fecha}`}
-                className="campo !w-auto"
+                className="campo !w-auto sm:!w-full"
                 value={s.sustituto_id ?? ''}
                 onChange={(e) => void sustituto(s, e.target.value)}
               >
@@ -143,12 +142,14 @@ export function Sesiones() {
                   </option>
                 ))}
               </select>
-              <Button size="sm" variant="outline" onPress={() => void cancelar(s)}>
-                {s.estado === 'activa' ? 'Cancelar' : 'Reactivar'}
-              </Button>
-            </li>
+              <span className="sm:justify-self-end">
+                <Button size="sm" variant="outline" onPress={() => void cancelar(s)}>
+                  {s.estado === 'activa' ? 'Cancelar' : 'Reactivar'}
+                </Button>
+              </span>
+            </Fila>
           ))}
-        </ul>
+        </Tabla>
       )}
     </section>
   )
