@@ -19,10 +19,10 @@ La spec 003 cubre avisos, lista, correcciones con auditoría e invitados. Lo que
 
 ## Pantallas
 
-- [ ] T9: alumno: sus próximas sesiones con el botón "Avisar de que no voy" y "Quitar aviso", el mensaje cuando falta menos de 2 horas, y su historial de asistencia. El saldo de recuperables se muestra cuando exista la 007. Cubre HU1, HU2, HU6, CA1, CA2. Hecho si avisar y quitar el aviso funciona en pocos toques desde el móvil.
-- [ ] T10: profesor: sus sesiones (de hoy y las pasadas dentro del plazo), pantalla de lista con presente o ausente por alumno, avisos ya marcados, invitados con consentimiento del tutor si son menores, y guardar; indica cuando la sesión es futura, está cancelada o fuera de plazo. Cubre HU3, HU4, R3, R9, CA4, CA5, CA7, CA10. Hecho si pasar lista de una sesión pasada funciona en móvil y escritorio.
-- [ ] T11: Dean y Rector: ver y corregir la lista de cualquier sesión de su ámbito aunque esté fuera de plazo, con historial de cambios; registrar invitados; y el apartado "Clases de prueba sin apuntar". Cubre HU5, R5, R7, R12, CA6, CA9. Hecho si una corrección fuera de plazo queda auditada.
-- [ ] T12: pruebas SQL de seguridad y de RPC de la spec 003 (alumno, profesor titular, sustituto, profesor ajeno, Dean A y B, Rector) y recorrido manual: el alumno avisa, el profesor pasa lista y el Dean corrige. Hecho si todos los CA de la spec tienen una prueba, salvo CA8 que se prueba en la 007.
+- [x] T9: alumno: sus próximas sesiones con el botón "Avisar de que no voy" y "Quitar aviso", el mensaje cuando falta menos de 2 horas, y su historial de asistencia. El saldo de recuperables se muestra cuando exista la 007. Cubre HU1, HU2, HU6, CA1, CA2. Hecho si avisar y quitar el aviso funciona en pocos toques desde el móvil.
+- [x] T10: profesor: sus sesiones (de hoy y las pasadas dentro del plazo), pantalla de lista con presente o ausente por alumno, avisos ya marcados, invitados con consentimiento del tutor si son menores, y guardar; indica cuando la sesión es futura, está cancelada o fuera de plazo. Cubre HU3, HU4, R3, R9, CA4, CA5, CA7, CA10. Hecho si pasar lista de una sesión pasada funciona en móvil y escritorio.
+- [x] T11: Dean y Rector: ver y corregir la lista de cualquier sesión de su ámbito aunque esté fuera de plazo, con historial de cambios; registrar invitados; y el apartado "Clases de prueba sin apuntar". Cubre HU5, R5, R7, R12, CA6, CA9. Hecho si una corrección fuera de plazo queda auditada.
+- [x] T12: pruebas SQL de seguridad y de RPC de la spec 003 (alumno, profesor titular, sustituto, profesor ajeno, Dean A y B, Rector) y recorrido manual: el alumno avisa, el profesor pasa lista y el Dean corrige. Hecho si todos los CA de la spec tienen una prueba, salvo CA8 que se prueba en la 007.
 
 ## Decisiones que necesito de ti antes de empezar
 
