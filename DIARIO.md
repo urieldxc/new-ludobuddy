@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · impl · Spec 002 T15-T16 y gran parte de T17: pantallas Periodos (Rector), Clases y Sesiones, Festivos y Alumnos (matrículas, N semanal, Ludosport+/federado, baja, cambio de academia del Rector); recorrido Rector->Dean verificado en navegador. Pruebas SQL aisladas de datos reales (vacían tablas dentro del rollback). Cuentas de prueba: test-profesor y test-alumno (adminadmin, +profesor/+alumno@, academia fuego); periodo 2026-2027 creado.
 - 2026-12-16 · impl · Spec 002 T6-T12 (migraciones sesiones_festivos_matriculas y alumnos_de_sesion_permiso): cancelar/extra/sustituto, festivos, matricular/desmatricular/baja, periodos, Ludosport+/federado con auditoría, cambio de academia, alumnos_de_sesion (solo nombre para el profesor); pruebas en supabase/tests/rpc_002b.sql (cazaron un fallo de permiso con null, corregido).
 - 2026-12-16 · impl · Spec 002 T4 (RPC crear/editar/activar_academia solo Rector; el registro y la lista pública solo ven academias activas) y T5 (guardar_clase + generar_sesiones_clase en SQL con las reglas del dominio; cambio de horario regenera las futuras); pruebas en supabase/tests/rpc_002.sql; pantalla Academias con ciudad y activar/desactivar.
 - 2026-12-16 · fix · .prettierrc.json reformateado con Prettier; format:check vuelve a pasar.

@@ -3,6 +3,10 @@
 --   npx supabase db query --remote --yes -f supabase/tests/seguridad_002.sql
 begin;
 
+-- Los datos reales no entran en las pruebas: se vacían dentro de la transacción (que acaba en rollback).
+delete from public.alumno_periodo; delete from public.matriculas; delete from public.sesiones;
+delete from public.festivos; delete from public.clases; delete from public.periodos;
+
 insert into public.academias (id, nombre, ciudad) values
   ('aaaaaaaa-0000-0000-0000-00000000000a', 'Test A', 'Valencia'),
   ('bbbbbbbb-0000-0000-0000-00000000000b', 'Test B', 'Castellón');
@@ -18,7 +22,7 @@ insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-0000000000b3', 'alub@t.es', '{"rol":"alumno","academia_id":"bbbbbbbb-0000-0000-0000-00000000000b","nombre":"Alumno B","telefono":"1","nacimiento":"2000-01-01"}');
 
 update public.perfiles set rol = 'rector', academia_id = null where id = '00000000-0000-0000-0000-000000000001';
-update public.perfiles set estado = 'activo';
+update public.perfiles set estado = 'activo' where correo like '%@t.es';
 
 insert into public.periodos (id, nombre, inicio, fin)
   values ('cccccccc-0000-0000-0000-000000000001', '2026-2027', '2026-09-01', '2027-08-31');

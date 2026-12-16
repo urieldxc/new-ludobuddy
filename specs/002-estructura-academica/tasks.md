@@ -24,8 +24,8 @@ Estado: borrador para tu revisión. Se ejecutan después del hito 1 (spec 001). 
 
 ## Pantallas
 
-- [ ] T15: Rector: academias (lista, crear, editar nombre y ciudad, desactivar) y configuración del periodo. Cubre HU1, HU8, R12. Hecho si el recorrido funciona en móvil y escritorio.
-- [ ] T16: Dean: clases y horarios, sesiones (cancelar, extra, sustituto) y festivos. Cubre HU2, HU3, HU4, HU9. Hecho si el recorrido funciona en móvil y escritorio.
+- [x] T15: Rector: academias (lista, crear, editar nombre y ciudad, desactivar) y configuración del periodo. Cubre HU1, HU8, R12. Hecho si el recorrido funciona en móvil y escritorio.
+- [x] T16: Dean: clases y horarios, sesiones (cancelar, extra, sustituto) y festivos. Cubre HU2, HU3, HU4, HU9. Hecho si el recorrido funciona en móvil y escritorio.
 - [ ] T17: Dean y Rector: alumnos (matrículas, suscripción, Ludosport+ y federado, baja, cambio de academia solo Rector) y carga CSV con resumen antes de importar. Cubre HU5, HU6, HU7, HU10, R10. Hecho si el recorrido funciona en móvil y escritorio.
 - [ ] T18: pruebas SQL de seguridad de la spec 002 (Dean A y Dean B, profesor, alumno, Rector) y recorrido manual con `agent-browser`. Hecho si todos los CA de la spec tienen una prueba.
 

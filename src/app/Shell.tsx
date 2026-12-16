@@ -32,6 +32,22 @@ export function Shell() {
               Academias
             </NavLink>
           ) : null}
+          {gestiona
+            ? [
+                ['/clases', 'Clases'],
+                ['/alumnos', 'Alumnos'],
+                ['/festivos', 'Festivos'],
+              ].map(([ruta, texto]) => (
+                <NavLink key={ruta} to={ruta} className={enlace}>
+                  {texto}
+                </NavLink>
+              ))
+            : null}
+          {perfil.rol === 'rector' ? (
+            <NavLink to="/periodos" className={enlace}>
+              Periodos
+            </NavLink>
+          ) : null}
         </nav>
         <div className="flex items-center gap-3">
           <div className="hidden text-right leading-tight sm:block">
