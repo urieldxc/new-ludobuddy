@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · decisión · Redactado specs/006-reportes-exportables/tasks.md (T1-T13, 5 decisiones abiertas: separador CSV, librería PDF, logo, protección de fórmulas, comparativa); pendiente de revisión.
 - 2026-12-16 · impl · Spec 004 T6-T9 (UI): alumno /mi-asistencia (porcentaje, ausencias, historial, recuperaciones apuntadas), Dean/Rector con seguimiento de ausencias y filtro por rango en el dashboard, comparativa entre academias (Rector); RPC seguimiento_alumno con clase_id. Spec 004 cerrada y fusionada en development.
 - 2026-12-16 · impl · Spec 004 T4-T5: RPC seguimiento_alumno (alumno, su Dean o Rector; incluye recuperaciones en otras academias y concesiones) y supabase/tests/seguridad_004.sql (CA1-CA3) en verde.
 - 2026-12-16 · impl · Spec 004 T2-T3 (dominio con TDD): rango de fechas (filtrarPorRango y resumenAlumno con rango opcional; el saldo no depende del rango) y comparativa.ts (compararAcademias, 'sin datos' fuera de la media); 9 tests nuevos.
