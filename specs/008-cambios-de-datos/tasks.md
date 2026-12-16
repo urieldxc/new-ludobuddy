@@ -9,7 +9,7 @@ La rama `feature/008-cambios-de-datos` debería salir de `development`, pero las
 ## Tareas
 
 - [x] T1: dominio `cambiosDatos.ts`: validación de nombre, teléfono y fecha, y lista de diferencias entre lo actual y lo propuesto. Cubre R1, R4, CA1. Hecho si los tests incluyen teléfono vacío previo, fecha futura y envío sin cambios.
-- [ ] T2: migración con `solicitudes_cambio`, índice de una sola pendiente, RLS de lectura y permisos; regenerar tipos. Cubre R3, R7, CA4, CA6, CA7. Hecho si nadie puede escribir en la tabla directamente.
+- [x] T2: migración con `solicitudes_cambio`, índice de una sola pendiente, RLS de lectura y permisos; regenerar tipos. Cubre R3, R7, CA4, CA6, CA7. Hecho si nadie puede escribir en la tabla directamente.
 - [ ] T3: RPC `solicitar_cambio` y `cancelar_cambio`, con aplicación inmediata para el Rector. Cubre R2, R3, CA1, CA5, CA6, CA8. Hecho si el perfil no cambia al pedir, salvo el del Rector.
 - [ ] T4: RPC `aprobar_cambio` y `rechazar_cambio` con `puede_resolver_cambio`. Cubre HU2, HU3, R5, R6, R9, CA2, CA3, CA4, CA9. Hecho si cada rol solo resuelve lo suyo y queda en `auditoria`.
 - [ ] T5: pruebas SQL `supabase/tests/seguridad_008.sql`. Cubre CA1 a CA9. Hecho si pasan junto a las suites anteriores.

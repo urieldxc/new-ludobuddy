@@ -723,6 +723,64 @@ export type Database = {
           },
         ]
       }
+      solicitudes_cambio: {
+        Row: {
+          antes: Json | null
+          creada_en: string
+          estado: Database["public"]["Enums"]["estado_solicitud"]
+          id: string
+          motivo: string | null
+          nacimiento: string
+          nombre: string
+          perfil_id: string
+          resuelta_en: string | null
+          resuelta_por: string | null
+          telefono: string
+        }
+        ComputedFields: never
+        Insert: {
+          antes?: Json | null
+          creada_en?: string
+          estado?: Database["public"]["Enums"]["estado_solicitud"]
+          id?: string
+          motivo?: string | null
+          nacimiento: string
+          nombre: string
+          perfil_id: string
+          resuelta_en?: string | null
+          resuelta_por?: string | null
+          telefono: string
+        }
+        Update: {
+          antes?: Json | null
+          creada_en?: string
+          estado?: Database["public"]["Enums"]["estado_solicitud"]
+          id?: string
+          motivo?: string | null
+          nacimiento?: string
+          nombre?: string
+          perfil_id?: string
+          resuelta_en?: string | null
+          resuelta_por?: string | null
+          telefono?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "solicitudes_cambio_perfil_id_fkey"
+            columns: ["perfil_id"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "solicitudes_cambio_resuelta_por_fkey"
+            columns: ["resuelta_por"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tutores: {
         Row: {
           alumno_id: string
@@ -1060,6 +1118,7 @@ export type Database = {
       estado_asistencia: "presente" | "ausente"
       estado_cuenta: "pendiente" | "activo" | "rechazado" | "desactivado"
       estado_sesion: "activa" | "cancelada"
+      estado_solicitud: "pendiente" | "aprobada" | "rechazada" | "cancelada"
       rol_usuario: "rector" | "dean" | "profesor" | "alumno"
       tipo_asistencia: "regular" | "recuperacion"
       tipo_movimiento:
@@ -1202,6 +1261,7 @@ export const Constants = {
       estado_asistencia: ["presente", "ausente"],
       estado_cuenta: ["pendiente", "activo", "rechazado", "desactivado"],
       estado_sesion: ["activa", "cancelada"],
+      estado_solicitud: ["pendiente", "aprobada", "rechazada", "cancelada"],
       rol_usuario: ["rector", "dean", "profesor", "alumno"],
       tipo_asistencia: ["regular", "recuperacion"],
       tipo_movimiento: [
