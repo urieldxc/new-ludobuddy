@@ -7,8 +7,11 @@ export type ResumenAcademia = {
   conDatos: number
   /** Media de los porcentajes de los alumnos con datos, o null si ninguno tiene. */
   porcentajeMedio: number | null
+  ausenciasConAviso: number
   ausenciasSinAviso: number
   saldoTotal: number
+  /** Recuperables pendientes: suma de los saldos positivos (R9). */
+  recuperablesPendientes: number
 }
 
 /** Comparativa del Rector entre academias para un mismo periodo (spec 004, HU5). */
@@ -26,8 +29,10 @@ export function compararAcademias(
       porcentajeMedio: conPorcentaje.length
         ? conPorcentaje.reduce((s, p) => s + p, 0) / conPorcentaje.length
         : null,
+      ausenciasConAviso: rs.reduce((s, x) => s + x.ausenciasConAviso, 0),
       ausenciasSinAviso: rs.reduce((s, x) => s + x.ausenciasSinAviso, 0),
       saldoTotal: rs.reduce((s, x) => s + x.saldo, 0),
+      recuperablesPendientes: rs.reduce((s, x) => s + Math.max(0, x.saldo), 0),
     }
   })
 }
