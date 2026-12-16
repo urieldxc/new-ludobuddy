@@ -998,6 +998,21 @@ export type Database = {
         Args: { p_alumno: string; p_periodo: string }
         Returns: number
       }
+      seguimiento_alumno: {
+        Args: { p_alumno: string; p_periodo: string }
+        Returns: {
+          clase: string
+          clase_id: string
+          con_aviso: boolean
+          concedido: number
+          concedido_por: string
+          estado: string
+          fecha: string
+          hora: string
+          sesion_id: string
+          tipo: string
+        }[]
+      }
       sesiones_recuperables: {
         Args: Record<PropertyKey, never>
         Returns: {

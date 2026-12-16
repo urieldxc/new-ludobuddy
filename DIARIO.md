@@ -3,6 +3,11 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · impl · Spec 004 T6-T9 (UI): alumno /mi-asistencia (porcentaje, ausencias, historial, recuperaciones apuntadas), Dean/Rector con seguimiento de ausencias y filtro por rango en el dashboard, comparativa entre academias (Rector); RPC seguimiento_alumno con clase_id. Spec 004 cerrada y fusionada en development.
+- 2026-12-16 · impl · Spec 004 T4-T5: RPC seguimiento_alumno (alumno, su Dean o Rector; incluye recuperaciones en otras academias y concesiones) y supabase/tests/seguridad_004.sql (CA1-CA3) en verde.
+- 2026-12-16 · impl · Spec 004 T2-T3 (dominio con TDD): rango de fechas (filtrarPorRango y resumenAlumno con rango opcional; el saldo no depende del rango) y comparativa.ts (compararAcademias, 'sin datos' fuera de la media); 9 tests nuevos.
+- 2026-12-16 · impl · Spec 004 T1 (dominio con TDD): seguimiento.ts (seguimientoAusencias: ausencias cronológicas, con aviso, genera recuperable y quién lo concedió); 7 tests.
+- 2026-12-16 · decisión · Redactado specs/004-consulta-porcentajes/tasks.md (T1-T9, 3 decisiones abiertas): solo lo que falta tras la 007; pendiente de revisión.
 - 2026-12-16 · impl · Spec 007 T11-T14 (UI): alumno /recuperaciones (saldo, apuntarse en cualquier academia, historial), Dean/Rector /dashboard (4 apartados por alumno, ajuste de saldo, conceder/deshacer, historial); recorrido en navegador hecho. Spec 007 cerrada; fusionada en development.
 - 2026-12-16 · impl · Spec 007 T3-T10: dominio apuntarse y dashboard; migraciones 0500xx (movimientos_saldo, inscripciones_recuperacion, apuntarse/desapuntarse, sesiones_recuperables, guardar_lista con movimientos y recuperaciones de otras academias, ajustar_saldo, conceder/deshacer, saldo_alumno, dashboard_asistencias, auditoría legible por el Dean); supabase/tests/rpc_007.sql pasa y las 5 suites previas siguen en verde.
 - 2026-12-16 · impl · Spec 007 T1-T2 (dominio con TDD): saldo.ts (calcularSaldo por periodo, negativo permitido) y movimientos.ts (efectoDeFila, movimientosDeCambio idempotente); 19 tests nuevos.

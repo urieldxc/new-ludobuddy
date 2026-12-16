@@ -33,6 +33,17 @@ export type ResumenAlumno = {
   meses: MesResumen[]
 }
 
+export type Rango = { desde?: string; hasta?: string }
+
+/** Filas con fecha entre `desde` y `hasta`, ambas incluidas; cada extremo es opcional. */
+export function filtrarPorRango<T extends { fecha: string }>(
+  filas: readonly T[],
+  desde?: string,
+  hasta?: string,
+): T[] {
+  return filas.filter((f) => (!desde || f.fecha >= desde) && (!hasta || f.fecha <= hasta))
+}
+
 const MES_LIBRE = '08'
 
 function mesesDelPeriodo(p: Periodo): string[] {
@@ -62,12 +73,17 @@ export function resumenAlumno(e: {
   matriculas: readonly Matricula[]
   asistencias: readonly FilaAsistencia[]
   movimientos: readonly Movimiento[]
+  /** Rango opcional dentro del periodo (spec 004, HU6). El saldo sigue siendo el del periodo. */
+  rango?: Rango
 }): ResumenAlumno {
+  const desde = e.rango?.desde
+  const hasta = e.rango?.hasta
+  const delRango = (mes: string) =>
+    (!desde || mes >= desde.slice(0, 7)) && (!hasta || mes <= hasta.slice(0, 7))
   const meses = new Map<string, MesResumen>(
-    mesesDelPeriodo(e.periodo).map((mes) => [
-      mes,
-      { mes, suscritas: 0, asistidas: 0, recuperaciones: 0 },
-    ]),
+    mesesDelPeriodo(e.periodo)
+      .filter(delRango)
+      .map((mes) => [mes, { mes, suscritas: 0, asistidas: 0, recuperaciones: 0 }]),
   )
   let suscritas = 0
   let asistidas = 0
@@ -75,7 +91,7 @@ export function resumenAlumno(e: {
   let sinAviso = 0
   let recuperaciones = 0
 
-  for (const a of e.asistencias) {
+  for (const a of filtrarPorRango(e.asistencias, desde, hasta)) {
     const mes = meses.get(a.fecha.slice(0, 7))
     if (a.tipo === 'recuperacion') {
       if (a.estado === 'presente') {

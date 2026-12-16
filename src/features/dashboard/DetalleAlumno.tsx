@@ -3,6 +3,10 @@ import { Button } from '@heroui/react'
 import { supabase } from '../../lib/supabase/cliente'
 import type { ResumenAlumno } from '../../domain/dashboard'
 import { Campo } from '../../ui/Campo'
+import { filtrarPorRango, type Rango } from '../../domain/dashboard'
+import { seguimientoAusencias } from '../../domain/seguimiento'
+import { cargarSeguimiento, type DatosSeguimiento } from '../seguimiento/seguimiento'
+import { ListaAusencias } from '../seguimiento/ListaAusencias'
 
 type Falta = { sesion_id: string; fecha: string; concedido: boolean }
 type Mov = { id: string; tipo: string; cantidad: number; motivo: string | null; creado_en: string }
@@ -39,17 +43,20 @@ export function DetalleAlumno({
   alumno,
   resumen: r,
   periodoId,
+  rango,
   onCambio,
 }: {
   alumno: { id: string; nombre: string }
   resumen: ResumenAlumno
   periodoId: string
+  rango: Rango
   onCambio: () => void
 }) {
   const [movs, setMovs] = useState<Mov[]>([])
   const [faltas, setFaltas] = useState<Falta[]>([])
   const [ajuste, setAjuste] = useState({ cantidad: '1', motivo: '' })
   const [error, setError] = useState('')
+  const [seg, setSeg] = useState<DatosSeguimiento | null>(null)
 
   const cargar = useCallback(async () => {
     const m = await supabase
@@ -59,6 +66,7 @@ export function DetalleAlumno({
       .eq('periodo_id', periodoId)
       .order('creado_en', { ascending: false })
     setMovs(m.data ?? [])
+    setSeg(await cargarSeguimiento(alumno.id, periodoId))
     const a = await supabase
       .from('asistencias')
       .select('sesion_id')
@@ -129,6 +137,12 @@ export function DetalleAlumno({
     onCambio()
   }
 
+  const ausencias = seg
+    ? seguimientoAusencias(
+        filtrarPorRango(seg.seguimiento, rango.desde, rango.hasta),
+        seg.concesiones,
+      )
+    : []
   const maxMes = Math.max(1, ...r.meses.map((m) => m.suscritas))
   return (
     <div className="grid gap-3 border-t border-linea p-3 sm:grid-cols-2">
@@ -206,6 +220,10 @@ export function DetalleAlumno({
               ))}
             </ul>
           )}
+        </Bloque>
+
+        <Bloque titulo="Seguimiento de ausencias">
+          <ListaAusencias ausencias={ausencias} />
         </Bloque>
 
         {faltas.length > 0 ? (
