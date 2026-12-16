@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · impl · Spec 008 T4: RPC aprobar_cambio y rechazar_cambio (Dean su academia, Rector cualquiera; menor sin tutor no se aprueba), en producción (migración 20261216212117); seguridad_008.sql en verde.
 - 2026-12-16 · impl · Spec 008 T3: RPC solicitar_cambio y cancelar_cambio (el Rector se aplica al momento y queda en auditoria), en producción (migración 20261216210902); seguridad_008.sql ampliada y en verde.
 - 2026-12-16 · impl · Spec 008 T2: tabla solicitudes_cambio con RLS de solo lectura, aplicada en producción (migración 20261216210617), tipos regenerados y supabase/tests/seguridad_008.sql en verde.
 - 2026-12-16 · impl · Spec 008 T1 (TDD): domain/cambiosDatos.ts (validarCambio y diferencias). Antes, estilo nuevo y modo oscuro fusionados en development (sin push).

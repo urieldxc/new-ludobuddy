@@ -864,6 +864,7 @@ export type Database = {
         Args: { p_academia: string; p_fecha: string; p_nombre?: string }
         Returns: string
       }
+      aprobar_cambio: { Args: { p_id: string }; Returns: undefined }
       aprobar_cuenta: { Args: { p_id: string }; Returns: undefined }
       apuntadas_pendientes: {
         Args: { p_alumno: string; p_periodo: string }
@@ -1046,8 +1047,13 @@ export type Database = {
         Returns: number
       }
       puede_gestionar: { Args: { p_objetivo: string }; Returns: boolean }
+      puede_resolver_cambio: { Args: { p_objetivo: string }; Returns: boolean }
       quitar_festivo: { Args: { p_festivo: string }; Returns: undefined }
       reactivar_cuenta: { Args: { p_id: string }; Returns: undefined }
+      rechazar_cambio: {
+        Args: { p_id: string; p_motivo?: string }
+        Returns: undefined
+      }
       rechazar_cuenta: {
         Args: { p_id: string; p_motivo?: string }
         Returns: undefined

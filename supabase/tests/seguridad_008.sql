@@ -62,6 +62,10 @@ declare
   a3 uuid := '00000000-0000-0000-0000-0000000008a3';
   dean_a uuid := '00000000-0000-0000-0000-0000000008a1';
   dean_b uuid := '00000000-0000-0000-0000-0000000008b1';
+  b3 uuid := '00000000-0000-0000-0000-0000000008b3';
+  s_a3 uuid;
+  s_b3 uuid;
+  s_dean uuid;
   prof_a uuid := '00000000-0000-0000-0000-0000000008a2';
   rector uuid := '00000000-0000-0000-0000-000000000801';
   n int;
@@ -130,6 +134,86 @@ begin
   update public.perfiles set estado = 'desactivado' where id = dean_b;
   perform public.t_como(dean_b);
   perform public.t_falla($q$select public.solicitar_cambio('X', '600000000', '1990-01-01')$q$, 'cuenta desactivada');
+  reset role;
+
+  -- T4: aprobar y rechazar (R5, R6, R9, CA2, CA3, CA4, CA9).
+  update public.perfiles set estado = 'activo' where id = dean_b;
+  select id into s_a3 from public.solicitudes_cambio where perfil_id = a3 and estado = 'pendiente';
+  select id into s_b3 from public.solicitudes_cambio where perfil_id = b3 and estado = 'pendiente';
+  select id into s_dean from public.solicitudes_cambio where perfil_id = dean_a and estado = 'pendiente';
+
+  -- CA4 y R6: quién no puede resolver.
+  perform public.t_como(dean_b);
+  perform public.t_falla(format('select public.aprobar_cambio(%L)', s_a3), 'CA4 Dean de otra academia aprueba');
+  perform public.t_falla(format('select public.rechazar_cambio(%L)', s_a3), 'CA4 Dean de otra academia rechaza');
+  reset role;
+  perform public.t_como(dean_a);
+  perform public.t_falla(format('select public.aprobar_cambio(%L)', s_dean), 'R6 aprobar la propia');
+  reset role;
+  perform public.t_como(prof_a);
+  perform public.t_falla(format('select public.aprobar_cambio(%L)', s_a3), 'un profesor aprueba');
+  reset role;
+  perform public.t_como(a3);
+  perform public.t_falla(format('select public.aprobar_cambio(%L)', s_a3), 'R6 el alumno se aprueba');
+  reset role;
+
+  -- CA2: el Dean aprueba a su alumno y los datos se aplican.
+  perform public.t_como(dean_a);
+  perform public.aprobar_cambio(s_a3);
+  perform public.t_falla(format('select public.aprobar_cambio(%L)', s_a3), 'aprobar dos veces');
+  reset role;
+  select count(*) into n from public.perfiles
+    where id = a3 and nombre = 'Alumno A nuevo' and telefono = '611111111' and nacimiento = '1991-02-03';
+  if n <> 1 then raise exception 'CA2: no se aplica'; end if;
+  select count(*) into n from public.solicitudes_cambio
+    where id = s_a3 and estado = 'aprobada' and resuelta_por = dean_a and antes->>'nombre' = 'Alumno A';
+  if n <> 1 then raise exception 'R7: no queda quién resolvió y el antes'; end if;
+  select count(*) into n from public.auditoria where tabla = 'perfiles' and registro = a3::text and usuario = dean_a;
+  if n <> 1 then raise exception 'R7: no queda en auditoria'; end if;
+
+  -- CA3: rechazo con motivo; los datos no cambian.
+  perform public.t_como(dean_b);
+  perform public.rechazar_cambio(s_b3, '  No coincide con la ficha ');
+  reset role;
+  select count(*) into n from public.perfiles where id = b3 and nombre = 'Alumno B';
+  if n <> 1 then raise exception 'CA3: los datos han cambiado'; end if;
+  perform public.t_como(b3);
+  select count(*) into n from public.solicitudes_cambio
+    where id = s_b3 and estado = 'rechazada' and motivo = 'No coincide con la ficha';
+  if n <> 1 then raise exception 'CA3: quien pidió no ve el motivo'; end if;
+  reset role;
+
+  -- HU3: el Rector aprueba a un Dean.
+  perform public.t_como(rector);
+  perform public.aprobar_cambio(s_dean);
+  reset role;
+  select count(*) into n from public.perfiles where id = dean_a and nombre = 'Dean A nuevo';
+  if n <> 1 then raise exception 'HU3: el Rector no aprueba a un Dean'; end if;
+
+  -- CA9: un alumno sin tutor no pasa a menor.
+  perform public.t_como(a3);
+  perform public.solicitar_cambio('Alumno A nuevo', '611111111', (current_date - interval '10 years')::date);
+  reset role;
+  select id into s_a3 from public.solicitudes_cambio where perfil_id = a3 and estado = 'pendiente';
+  perform public.t_como(dean_a);
+  begin
+    perform public.aprobar_cambio(s_a3);
+    raise exception 'CA9: se ha aprobado';
+  exception when others then
+    if sqlerrm <> 'MENOR_SIN_TUTOR' then raise; end if;
+  end;
+  reset role;
+  -- Con tutor registrado sí se puede.
+  insert into public.tutores (alumno_id, nombre, contacto, consentimiento) values (a3, 'Tutor', 'x', true);
+  perform public.t_como(dean_a);
+  perform public.aprobar_cambio(s_a3);
+  reset role;
+
+  -- No se aprueba a una cuenta que ya no está activa.
+  update public.perfiles set estado = 'desactivado' where id = prof_a;
+  select id into s_b3 from public.solicitudes_cambio where perfil_id = prof_a and estado = 'pendiente';
+  perform public.t_como(dean_a);
+  perform public.t_falla(format('select public.aprobar_cambio(%L)', s_b3), 'aprobar una cuenta desactivada');
   reset role;
 
   raise notice 'OK seguridad_008';
