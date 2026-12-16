@@ -24,7 +24,7 @@ Es una app web para las clases de Ludosport. Stack: React + Vite + TypeScript co
 
 ## Skills de frontend
 
-Instaladas en `.claude/skills/`: `agent-browser`, `frontend-design` y `vercel-react-best-practices`. Reglas del usuario: **usa SIEMPRE la skill `frontend-design` al crear la interfaz de frontend** y **SIEMPRE `agent-browser` al crear o revisar la interfaz** (abrir la app, capturar y comprobar en móvil y escritorio). Requiere la CLI: `npm i -g agent-browser && agent-browser install`; antes de usarla ejecuta `agent-browser skills get core`.
+Instaladas en `.claude/skills/`: `agent-browser` y `vercel-react-best-practices`. Reglas del usuario: **SIEMPRE `agent-browser` al crear o revisar la interfaz** (abrir la app, capturar y comprobar en móvil y escritorio). Requiere la CLI: `npm i -g agent-browser && agent-browser install`; antes de usarla ejecuta `agent-browser skills get core`.
 
 ## Flujo Spec-Driven Development
 
