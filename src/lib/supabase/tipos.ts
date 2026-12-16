@@ -937,6 +937,20 @@ export type Database = {
           telefono: string
         }[]
       }
+      listado_alumnos: {
+        Args: { p_academia: string; p_periodo: string }
+        Returns: {
+          alumno_id: string
+          correo: string
+          federado: boolean
+          ludosport_plus: boolean
+          nacimiento: string
+          nombre: string
+          telefono: string
+          tutor_contacto: string
+          tutor_nombre: string
+        }[]
+      }
       matriculados_de_sesion: {
         Args: { p_sesion: string }
         Returns: {
@@ -985,6 +999,16 @@ export type Database = {
           p_telefono: string
         }
         Returns: string
+      }
+      reporte_clase: {
+        Args: { p_clase: string; p_desde: string; p_hasta: string }
+        Returns: {
+          con_aviso: boolean
+          estado: string
+          fecha: string
+          nombre: string
+          tipo: string
+        }[]
       }
       rol_actual: {
         Args: Record<PropertyKey, never>

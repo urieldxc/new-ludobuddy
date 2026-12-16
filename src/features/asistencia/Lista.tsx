@@ -8,6 +8,8 @@ import { instanteMadrid } from '../../lib/tiempo/tiempo'
 import { puedePasarLista, type MotivoDenegado } from '../../domain/plazos'
 import { validarAsistenciaInvitado } from '../../domain/invitados'
 import { Campo } from '../../ui/Campo'
+import { BotonesExportar, type DatosReporte } from '../reportes/BotonesExportar'
+import { filasListaSesion } from '../../domain/filasReporte'
 
 type Fila = {
   clase: string
@@ -15,6 +17,7 @@ type Fila = {
   nombre: string
   estado: string | null
   con_aviso: boolean | null
+  tipo: string | null
   guardado: boolean | null
   asistio: boolean | null
   es_menor: boolean | null
@@ -56,7 +59,11 @@ export function Lista() {
   const { id = '' } = useParams()
   const { perfil, sesion: auth } = useAuth()
   const [ses, setSes] = useState<Ses | null>(null)
-  const [clase, setClase] = useState<{ nombre: string; profesor_id: string | null } | null>(null)
+  const [clase, setClase] = useState<{
+    nombre: string
+    profesor_id: string | null
+    academia_id: string
+  } | null>(null)
   const [plazo, setPlazo] = useState(24)
   const [filas, setFilas] = useState<Fila[]>([])
   const [cambios, setCambios] = useState<Cambio[]>([])
@@ -75,7 +82,7 @@ export function Lista() {
     setSes({ ...s.data, hora: s.data.hora.slice(0, 5) })
     const c = await supabase
       .from('clases')
-      .select('nombre, profesor_id')
+      .select('nombre, profesor_id, academia_id')
       .eq('id', s.data.clase_id)
       .maybeSingle()
     setClase(c.data)
@@ -152,6 +159,41 @@ export function Lista() {
     else {
       setOk(true)
       await cargar()
+    }
+  }
+
+  async function cargarReporte(): Promise<DatosReporte> {
+    const a = await supabase
+      .from('academias')
+      .select('nombre')
+      .eq('id', clase?.academia_id ?? '')
+      .maybeSingle()
+    const p = await supabase
+      .from('periodos')
+      .select('nombre, inicio, fin')
+      .lte('inicio', ses?.fecha ?? '')
+      .gte('fin', ses?.fecha ?? '')
+      .maybeSingle()
+    return {
+      titulo: 'Lista de la sesión',
+      academia: a.data?.nombre ?? '',
+      ambito: `${clase?.nombre ?? 'Clase'} · ${ses?.fecha.split('-').reverse().join('/')} ${ses?.hora}`,
+      periodo: p.data ?? { nombre: '', inicio: ses?.fecha ?? '', fin: ses?.fecha ?? '' },
+      desde: ses?.fecha,
+      hasta: ses?.fecha,
+      filas: filasListaSesion(
+        filas.map((f) =>
+          f.clase === 'invitado'
+            ? { clase: 'invitado' as const, nombre: f.nombre, asistio: f.asistio }
+            : {
+                clase: 'alumno' as const,
+                nombre: f.nombre,
+                tipo: f.tipo === 'recuperacion' ? ('recuperacion' as const) : ('regular' as const),
+                estado: f.estado === 'ausente' ? ('ausente' as const) : ('presente' as const),
+                conAviso: !!f.con_aviso,
+              },
+        ),
+      ),
     }
   }
 
@@ -310,6 +352,7 @@ export function Lista() {
           Lista guardada.
         </p>
       ) : null}
+      <BotonesExportar tipo="lista_sesion" rol={perfil.rol} cargar={cargarReporte} />
       {puedeEditar ? (
         <Button className="self-start" onPress={() => void guardar()}>
           Guardar lista

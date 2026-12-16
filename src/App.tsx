@@ -19,6 +19,7 @@ import { MisClases } from './features/asistencia/MisClases'
 import { SesionesAsistencia } from './features/asistencia/Sesiones'
 import { RecuperarClases } from './features/recuperaciones/Recuperar'
 import { MiAsistencia } from './features/seguimiento/MiAsistencia'
+import { Reportes } from './features/reportes/Reportes'
 import { Dashboard } from './features/dashboard/Dashboard'
 import { Lista } from './features/asistencia/Lista'
 import { InvitadosSinApuntar } from './features/asistencia/InvitadosSinApuntar'
@@ -148,6 +149,14 @@ export default function App() {
             element={
               <Privada roles={['alumno']}>
                 <MiAsistencia />
+              </Privada>
+            }
+          />
+          <Route
+            path="reportes"
+            element={
+              <Privada roles={['profesor', 'dean', 'rector']}>
+                <Reportes />
               </Privada>
             }
           />
