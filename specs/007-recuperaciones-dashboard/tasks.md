@@ -23,10 +23,10 @@ Estado: borrador para tu revisión. Se ejecutan tras la spec 003 (ya hecha) y an
 
 ## Pantallas
 
-- [ ] T11: alumno: su saldo, sesiones futuras de su academia y de otras (con la academia y la ciudad visibles) donde puede apuntarse (con el botón deshabilitado y el motivo si no puede), sus recuperaciones apuntadas y el historial de movimientos. Cubre HU1, R2, R6, CA3. Hecho si apuntarse y desapuntarse funciona en pocos toques en móvil.
-- [ ] T12: dashboard del Dean y del Rector (con filtro por academia y por periodo): lista de alumnos y, al abrir uno, cuatro apartados separados con etiquetas claras (porcentaje, ausencias, recuperables, desglose mensual); saldo negativo marcado en rojo con aviso. Cubre R4, R8, HU2, HU3, CA10. Hecho si se lee bien en móvil y escritorio, sin tablas densas.
-- [ ] T13: historial de movimientos de un alumno y formularios de ajuste manual y de concesión excepcional (con motivo obligatorio y deshacer). Cubre R3, R7, HU4, HU5, CA9. Hecho si un ajuste queda en el historial con quién, cuándo, cuánto y por qué.
-- [ ] T14: pruebas SQL de seguridad y RPC de la spec 007 (alumno, profesor, Dean A y B, Rector) y recorrido manual: el alumno avisa, el profesor pasa lista y el saldo sube; el alumno se apunta, asiste y el saldo vuelve a 0; el Dean ajusta. Hecho si todos los CA tienen prueba.
+- [x] T11: alumno: su saldo, sesiones futuras de su academia y de otras (con la academia y la ciudad visibles) donde puede apuntarse (con el botón deshabilitado y el motivo si no puede), sus recuperaciones apuntadas y el historial de movimientos. Cubre HU1, R2, R6, CA3. Hecho si apuntarse y desapuntarse funciona en pocos toques en móvil.
+- [x] T12: dashboard del Dean y del Rector (con filtro por academia y por periodo): lista de alumnos y, al abrir uno, cuatro apartados separados con etiquetas claras (porcentaje, ausencias, recuperables, desglose mensual); saldo negativo marcado en rojo con aviso. Cubre R4, R8, HU2, HU3, CA10. Hecho si se lee bien en móvil y escritorio, sin tablas densas.
+- [x] T13: historial de movimientos de un alumno y formularios de ajuste manual y de concesión excepcional (con motivo obligatorio y deshacer). Cubre R3, R7, HU4, HU5, CA9. Hecho si un ajuste queda en el historial con quién, cuándo, cuánto y por qué.
+- [x] T14: pruebas SQL de seguridad y RPC de la spec 007 (alumno, profesor, Dean A y B, Rector) y recorrido manual: el alumno avisa, el profesor pasa lista y el saldo sube; el alumno se apunta, asiste y el saldo vuelve a 0; el Dean ajusta. Hecho si todos los CA tienen prueba.
 
 ## Decisiones que necesito de ti antes de empezar
 

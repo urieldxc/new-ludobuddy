@@ -26,9 +26,14 @@ export function Shell() {
             Inicio
           </NavLink>
           {perfil.rol === 'alumno' ? (
-            <NavLink to="/mis-clases" className={enlace}>
-              Mis clases
-            </NavLink>
+            <>
+              <NavLink to="/mis-clases" className={enlace}>
+                Mis clases
+              </NavLink>
+              <NavLink to="/recuperaciones" className={enlace}>
+                Recuperar
+              </NavLink>
+            </>
           ) : (
             <NavLink to="/asistencia" className={enlace}>
               Pasar lista
@@ -47,9 +52,9 @@ export function Shell() {
           {gestiona
             ? [
                 ['/clases', 'Clases'],
+                ['/dashboard', 'Dashboard'],
                 ['/alumnos', 'Alumnos'],
                 ['/festivos', 'Festivos'],
-                ['/invitados', 'Pruebas'],
                 ['/invitados', 'Pruebas'],
               ].map(([ruta, texto]) => (
                 <NavLink key={ruta} to={ruta} className={enlace}>
