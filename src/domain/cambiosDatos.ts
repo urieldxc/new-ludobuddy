@@ -67,3 +67,9 @@ export function validarCambio(
 
   return { ok: Object.keys(errores).length === 0, errores }
 }
+
+/** Cómo se enseña un valor: la fecha en DD/MM/AAAA y un aviso si no hay dato. */
+export function mostrarValor(campo: CampoCambio, valor: string): string {
+  if (campo === 'nacimiento') return valor.split('-').reverse().join('/')
+  return valor || 'sin dato'
+}

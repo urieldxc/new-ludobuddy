@@ -5,6 +5,7 @@ import { useAuth, type Perfil, type EstadoCuenta } from '../../lib/auth/contexto
 import { esMenorDeEdad } from '../../domain/constantes'
 import { Avatar } from '../../ui/Avatar'
 import { ROL_ETIQUETA } from '../../ui/roles'
+import { CambiosPendientes } from './CambiosPendientes'
 import { Etiqueta, Fila, Tabla } from '../../ui/Tabla'
 
 type Tutor = { alumno_id: string; nombre: string; contacto: string }
@@ -86,6 +87,8 @@ export function Personas() {
           ))}
         </ul>
       </div>
+
+      {yo ? <CambiosPendientes yoId={yo.id} onResuelto={() => void cargar()} /> : null}
 
       <div className="flex flex-col gap-3">
         <h2 className="text-xl font-bold">Cuentas</h2>

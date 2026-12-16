@@ -5,15 +5,12 @@ import { useAuth } from '../../lib/auth/contexto'
 import { supabase } from '../../lib/supabase/cliente'
 import type { Database } from '../../lib/supabase/tipos'
 import { Campo } from '../../ui/Campo'
+import { Diferencias } from '../../ui/Diferencias'
 
 type Solicitud = Pick<
   Database['public']['Tables']['solicitudes_cambio']['Row'],
   'estado' | 'nombre' | 'telefono' | 'nacimiento' | 'motivo'
 >
-
-const fecha = (f: string) => f.split('-').reverse().join('/')
-const ver = (campo: keyof DatosPersonales, valor: string) =>
-  campo === 'nacimiento' ? fecha(valor) : valor || 'sin dato'
 
 function textoError(mensaje: string): string {
   if (/CAMBIO_PENDIENTE/.test(mensaje)) return 'Ya tienes una solicitud pendiente.'
@@ -107,15 +104,7 @@ export function CambioDatos() {
           <p role="status" className="text-sm">
             Tienes un cambio pendiente de aprobación. Mientras tanto se ven tus datos anteriores.
           </p>
-          <dl className="flex flex-col gap-2 text-sm">
-            {diferencias(actual, ultima).map((d) => (
-              <div key={d.campo} className="flex flex-wrap items-baseline gap-x-2">
-                <dt className="font-semibold">{d.etiqueta}:</dt>
-                <dd className="text-tinta-suave line-through">{ver(d.campo, d.antes)}</dd>
-                <dd className="font-bold">{ver(d.campo, d.despues)}</dd>
-              </div>
-            ))}
-          </dl>
+          <Diferencias cambios={diferencias(actual, ultima)} />
           <Button
             variant="outline"
             className="self-start"
