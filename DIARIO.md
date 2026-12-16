@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · fix · Shell.tsx con formato Prettier; rama feature/003-registro-asistencia creada desde development.
 - 2026-12-16 · impl · Spec 002 T13 (csvAlumnos.ts + leerCsv con papaparse, 11 tests), T14 (Edge Function crear-alumnos desplegada: valida Dean/Rector y su academia, crea cuentas activas con invitación y matrículas; probada 401/403/200) y T17-T18 (carga CSV en Alumnos con resumen por fila, nav móvil corregida). Spec 002 completa. Las invitaciones dependen del límite de correos de Auth (~2/h) y del Site URL de Auth (T8 de la 001).
 - 2026-12-16 · impl · Spec 002 T15-T16 y gran parte de T17: pantallas Periodos (Rector), Clases y Sesiones, Festivos y Alumnos (matrículas, N semanal, Ludosport+/federado, baja, cambio de academia del Rector); recorrido Rector->Dean verificado en navegador. Pruebas SQL aisladas de datos reales (vacían tablas dentro del rollback). Cuentas de prueba: test-profesor y test-alumno (adminadmin, +profesor/+alumno@, academia fuego); periodo 2026-2027 creado.
 - 2026-12-16 · impl · Spec 002 T6-T12 (migraciones sesiones_festivos_matriculas y alumnos_de_sesion_permiso): cancelar/extra/sustituto, festivos, matricular/desmatricular/baja, periodos, Ludosport+/federado con auditoría, cambio de academia, alumnos_de_sesion (solo nombre para el profesor); pruebas en supabase/tests/rpc_002b.sql (cazaron un fallo de permiso con null, corregido).

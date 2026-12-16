@@ -18,7 +18,10 @@ export function Shell() {
         style={{ borderColor: ROL_COLOR[perfil.rol] }}
       >
         <p className="font-display text-lg font-bold">Ludosport</p>
-        <nav aria-label="Principal" className="order-last flex w-full flex-wrap gap-1 sm:order-none sm:w-auto sm:flex-1">
+        <nav
+          aria-label="Principal"
+          className="order-last flex w-full flex-wrap gap-1 sm:order-none sm:w-auto sm:flex-1"
+        >
           <NavLink to="/" end className={enlace}>
             Inicio
           </NavLink>
