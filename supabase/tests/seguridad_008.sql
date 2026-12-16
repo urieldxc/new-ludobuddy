@@ -64,6 +64,7 @@ declare
   dean_b uuid := '00000000-0000-0000-0000-0000000008b1';
   prof_a uuid := '00000000-0000-0000-0000-0000000008a2';
   rector uuid := '00000000-0000-0000-0000-000000000801';
+  n int;
 begin
   -- CA4, CA7: cada uno ve lo que le toca.
   perform public.t_ve(a3, 1, 'CA7 alumno A solo la suya');
@@ -86,6 +87,50 @@ begin
   perform public.t_falla(
     format('insert into public.solicitudes_cambio (perfil_id, nombre, telefono, nacimiento) values (%L, ''x'', ''1'', ''1990-01-01'')', a3),
     'CA6 segunda pendiente');
+
+  -- T3: pedir y cancelar (R2, R3, CA1, CA5, CA6, CA8).
+  -- CA6: con una pendiente no se puede pedir otra.
+  perform public.t_como(a3);
+  perform public.t_falla($q$select public.solicitar_cambio('Otro', '600000000', '1990-01-01')$q$, 'CA6 pedir con una pendiente');
+  perform public.cancelar_cambio();
+  perform public.t_falla('select public.cancelar_cambio()', 'cancelar sin pendiente');
+  -- Validaciones.
+  perform public.t_falla($q$select public.solicitar_cambio('  ', '600000000', '1990-01-01')$q$, 'nombre vacío');
+  perform public.t_falla($q$select public.solicitar_cambio('Otro', ' ', '1990-01-01')$q$, 'borrar el teléfono');
+  perform public.t_falla($q$select public.solicitar_cambio('Otro', '600000000', (current_date + 2))$q$, 'fecha futura');
+  perform public.t_falla($q$select public.solicitar_cambio('Alumno A ', '600000000', '1990-01-01')$q$, 'sin diferencias');
+  -- CA1: queda pendiente y el perfil no cambia.
+  perform public.solicitar_cambio('  Alumno A nuevo ', '611111111', '1991-02-03');
+  select count(*) into n from public.solicitudes_cambio
+    where perfil_id = a3 and estado = 'pendiente' and nombre = 'Alumno A nuevo';
+  if n <> 1 then raise exception 'CA1: no queda la pendiente'; end if;
+  select count(*) into n from public.perfiles where id = a3 and nombre = 'Alumno A' and telefono = '600000000';
+  if n <> 1 then raise exception 'CA1: el perfil ha cambiado'; end if;
+  reset role;
+
+  -- Las altas por CSV no traen teléfono: se puede seguir sin él.
+  update public.perfiles set telefono = '' where id = prof_a;
+  perform public.t_como(prof_a);
+  perform public.solicitar_cambio('Prof A nuevo', '', '1990-01-01');
+  reset role;
+
+  -- CA8: el Rector se aplica al momento y queda registrado.
+  perform public.t_como(rector);
+  perform public.solicitar_cambio('Rector cambiado', '622222222', '1980-05-05');
+  reset role;
+  select count(*) into n from public.perfiles where id = rector and nombre = 'Rector cambiado' and nacimiento = '1980-05-05';
+  if n <> 1 then raise exception 'CA8: no se aplica'; end if;
+  select count(*) into n from public.solicitudes_cambio
+    where perfil_id = rector and estado = 'aprobada' and antes->>'nombre' = 'Rector' and resuelta_por = rector;
+  if n <> 1 then raise exception 'CA8: no queda la solicitud aprobada'; end if;
+  select count(*) into n from public.auditoria where tabla = 'perfiles' and registro = rector::text and usuario = rector;
+  if n <> 1 then raise exception 'CA8: no queda en auditoria'; end if;
+
+  -- Una cuenta que no está activa no puede pedir nada.
+  update public.perfiles set estado = 'desactivado' where id = dean_b;
+  perform public.t_como(dean_b);
+  perform public.t_falla($q$select public.solicitar_cambio('X', '600000000', '1990-01-01')$q$, 'cuenta desactivada');
+  reset role;
 
   raise notice 'OK seguridad_008';
 end $t$;

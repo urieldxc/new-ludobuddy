@@ -894,6 +894,7 @@ export type Database = {
         Returns: undefined
       }
       cancelar_aviso: { Args: { p_sesion: string }; Returns: undefined }
+      cancelar_cambio: { Args: Record<PropertyKey, never>; Returns: undefined }
       cancelar_sesion: {
         Args: { p_cancelar?: boolean; p_sesion: string }
         Returns: undefined
@@ -1108,6 +1109,10 @@ export type Database = {
           hora: string
           sesion_id: string
         }[]
+      }
+      solicitar_cambio: {
+        Args: { p_nacimiento: string; p_nombre: string; p_telefono: string }
+        Returns: string
       }
       volver_a_solicitar: {
         Args: Record<PropertyKey, never>
