@@ -23,7 +23,12 @@ export function ProveedorAuth({ children }: { children: ReactNode }) {
       setCargando(false)
     }
     void supabase.auth.getSession().then(({ data }) => aplicar(data.session))
-    const { data } = supabase.auth.onAuthStateChange((_evento, s) => {
+    const { data } = supabase.auth.onAuthStateChange((evento, s) => {
+      // Si el enlace de recuperación cae en otra ruta (p. ej. el Site URL), se lleva a elegir la contraseña.
+      if (evento === 'PASSWORD_RECOVERY' && window.location.pathname !== '/nueva-contrasena') {
+        window.location.replace('/nueva-contrasena')
+        return
+      }
       // Se difiere para no bloquear el cliente de Auth con otra llamada dentro del callback.
       setTimeout(() => void aplicar(s), 0)
     })
