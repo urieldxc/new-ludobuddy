@@ -94,7 +94,8 @@ begin
   if n <> 1 then raise exception 'el Dean A no ve la imagen de su alumno'; end if;
   reset role;
   perform public.t_como(rector);
-  select count(*) into n from storage.objects where bucket_id = 'avatares';
+  select count(*) into n from storage.objects where bucket_id = 'avatares'
+    and name in (a3 || '/avatar', prof_a || '/avatar', b3 || '/avatar', rector || '/avatar'); -- puede haber imágenes reales
   if n <> 4 then raise exception 'el Rector debía ver las 4 imágenes, ve %', n; end if;
   reset role;
 
