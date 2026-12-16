@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · impl · Spec 003 T1-T3 (dominio con TDD): plazos.ts (puedePasarLista; el Rector solo corrige fuera de plazo según la matriz de la 001), lista.ts (lista inicial, resolverFila, generaRecuperable, validarLista), invitados.ts (normalización y validación, tutor del menor); 27 tests nuevos.
 - 2026-12-16 · regla · Spec 003: tasks.md (T1-T12) redactado para revisión; el saldo, apuntarse a recuperaciones y conceder recuperable excepcional (R4, R6, CA8) quedan en la 007; propuesta: el plazo de corrección cuenta desde el inicio de la sesión.
 - 2026-12-16 · fix · Shell.tsx con formato Prettier; rama feature/003-registro-asistencia creada desde development.
 - 2026-12-16 · impl · Spec 002 T13 (csvAlumnos.ts + leerCsv con papaparse, 11 tests), T14 (Edge Function crear-alumnos desplegada: valida Dean/Rector y su academia, crea cuentas activas con invitación y matrículas; probada 401/403/200) y T17-T18 (carga CSV en Alumnos con resumen por fila, nav móvil corregida). Spec 002 completa. Las invitaciones dependen del límite de correos de Auth (~2/h) y del Site URL de Auth (T8 de la 001).
