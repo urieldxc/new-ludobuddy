@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · impl · Spec 001 completa (T1-T12 hechas): T4 cerrada, la vista del profesor son las RPC de la spec 003.
 - 2026-12-16 · impl · Spec 001 T11 hecha: supabase/tests/seguridad_001b.sql (CA1/CA2/CA4/CA6/CA7) y Login.test.tsx (CA5). El teléfono no se exige en BD (las altas por CSV no lo traen); lo valida el formulario.
 - 2026-12-16 · impl · Spec 001 T8 hecha: Auth configurado en el panel (redirect /nueva-contrasena, mínimo 8) y recuperación de contraseña probada de extremo a extremo.
 - 2026-12-16 · fix · El evento PASSWORD_RECOVERY lleva siempre a /nueva-contrasena aunque el enlace caiga en otra ruta (lib/auth/ProveedorAuth.tsx).
