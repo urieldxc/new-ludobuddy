@@ -5,6 +5,7 @@ import { useAuth } from '../../lib/auth/contexto'
 import { prepararImagen, quitarAvatar, subirAvatar } from '../../lib/avatar/imagen'
 import { Avatar } from '../../ui/Avatar'
 import { ROL_ETIQUETA } from '../../ui/roles'
+import { CambioDatos } from './CambioDatos'
 
 const MOTIVOS = {
   formato: 'Usa una imagen JPEG, PNG o WebP.',
@@ -90,6 +91,7 @@ export function MiPerfil() {
           {mensaje?.texto}
         </p>
       </div>
+      <CambioDatos />
     </section>
   )
 }
