@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-17 · decisión · Spec 008 (spec, plan, tareas y dominio cambiosDatos) fusionada en development junto al estilo nuevo y el modo oscuro; sin push.
 - 2026-12-17 · impl · Spec 008 completa (T8): recorrido real de alumno (móvil, oscuro) y Dean (escritorio, claro): pedir, cancelar, rechazar, aprobar y menor sin tutor. Falta probar a mano el rol Rector. Cuenta alumno-prueba-008@example.com desactivada.
 - 2026-12-17 · impl · Spec 008 T7 (TDD): "Cambios de datos pendientes" en Personas (features/personas/CambiosPendientes.tsx): actual y propuesto, aprobar y rechazar con motivo; ui/Diferencias.tsx compartido con Mi perfil. 218 tests.
 - 2026-12-17 · impl · Spec 008 T6 (TDD): "Mis datos" en Mi perfil (features/perfil/CambioDatos.tsx): pedir cambio, ver y cancelar la pendiente, motivo de rechazo; el Rector guarda directamente. 213 tests.
