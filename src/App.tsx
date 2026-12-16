@@ -8,6 +8,7 @@ import { Recuperar } from './features/auth/Recuperar'
 import { NuevaContrasena } from './features/auth/NuevaContrasena'
 import { EstadoCuenta } from './features/auth/EstadoCuenta'
 import { Inicio } from './features/inicio/Inicio'
+import { MiPerfil } from './features/perfil/MiPerfil'
 import { Personas } from './features/personas/Personas'
 import { Academias } from './features/academias/Academias'
 import { Periodos } from './features/periodos/Periodos'
@@ -197,6 +198,14 @@ export default function App() {
             element={
               <Privada roles={['dean', 'rector']}>
                 <InvitadosSinApuntar />
+              </Privada>
+            }
+          />
+          <Route
+            path="mi-perfil"
+            element={
+              <Privada>
+                <MiPerfil />
               </Privada>
             }
           />

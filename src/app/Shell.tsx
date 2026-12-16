@@ -81,7 +81,9 @@ export function Shell() {
             <p className="text-sm font-semibold">{perfil.nombre}</p>
             <p className="text-xs text-tinta-suave">{ROL_ETIQUETA[perfil.rol]}</p>
           </div>
-          <Avatar nombre={perfil.nombre} rol={perfil.rol} />
+          <NavLink to="/mi-perfil" aria-label="Mi perfil" className="rounded-full">
+            <Avatar nombre={perfil.nombre} rol={perfil.rol} usuarioId={perfil.id} />
+          </NavLink>
           <Button variant="outline" size="sm" onPress={() => void cerrarSesion()}>
             Salir
           </Button>

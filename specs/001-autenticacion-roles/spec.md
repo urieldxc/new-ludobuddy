@@ -51,7 +51,7 @@ El detalle funcional de cada acción se especifica en las specs 002 a 007; aquí
 - R3: el tutor de un menor no tiene cuenta; solo se guardan su nombre, su contacto y el consentimiento (CA4).
 - R5: la contraseña tiene un mínimo de 8 caracteres; la sesión se mantiene abierta en el dispositivo hasta 30 días sin uso.
 - R6: el alumno menor declara los datos del tutor y que cuenta con su consentimiento al registrarse; el Dean lo verifica antes de aprobar la solicitud.
-- R7: todos los usuarios, de cualquier rol, pueden añadir, cambiar y quitar una imagen de perfil, que se muestra en un círculo (avatar) como en cualquier otra app; sin imagen se muestran las iniciales. Cada persona gestiona solo la suya. Pendiente de concretar con el usuario: tamaño máximo, formatos y quién más puede ver la imagen (propuesta: cualquier usuario autenticado de la misma academia; el profesor y el Dean la ven en listas).
+- R7: todos los usuarios, de cualquier rol, pueden añadir, cambiar y quitar una imagen de perfil, que se muestra en un círculo (avatar) como en cualquier otra app; sin imagen se muestran las iniciales. Cada persona gestiona solo la suya. Formatos JPEG, PNG o WebP; la app la recorta en cuadrado y la reduce en el navegador antes de subirla (máximo 2 MB). La imagen la ven su dueño, los usuarios activos de su misma academia y el Rector; la del Rector, todos los usuarios activos. Fuera de la academia y sin sesión, nadie.
 - R4: el Dean o el Rector (según RN8) pueden desactivar y reactivar una cuenta. Una cuenta desactivada no puede iniciar sesión, pero su historial se conserva (RN14).
 
 ## Fuera de alcance
