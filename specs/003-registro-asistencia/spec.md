@@ -19,7 +19,7 @@ Que el alumno avise fácilmente de que no irá a una sesión, que el profesor pa
 - R1: la lista tiene solo dos estados: **presente** y **ausente**. No hay "tarde" ni "justificado" como estados.
 - R2: un ausente puede llevar la marca **con aviso**, si el alumno avisó hasta 2 horas antes (RN25). Solo un ausente con aviso genera un recuperable (RN23).
 - R3: al abrir la lista, todos los matriculados vienen como presentes y los que avisaron vienen como ausentes con aviso; el profesor solo cambia las excepciones y guarda.
-- R4: el alumno se apunta él mismo desde la app a una sesión de recuperación de su academia mientras tenga saldo; puede cancelar hasta 2 horas antes (RN25, RN28). El profesor lo ve en su lista como recuperación.
+- R4: el alumno se apunta él mismo desde la app a una sesión de recuperación de su academia o de otra mientras tenga saldo; puede cancelar hasta 2 horas antes (RN25, RN28). El profesor lo ve en su lista como recuperación.
 - R5: pueden pasar lista el profesor titular, el sustituto asignado a esa sesión y el Dean de la academia. El Dean puede hacerlo en cualquier momento; el titular y el sustituto, dentro del plazo de corrección (RN5).
 
 - R6: el Dean puede conceder un recuperable a una falta sin aviso de forma excepcional; queda auditado (RN6, RN30).

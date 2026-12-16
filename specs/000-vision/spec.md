@@ -48,7 +48,7 @@ Principios de uso:
 - RN21: el dashboard de Dean y Rector lista a cada alumno con su evolución anual: clases suscritas, asistidas, recuperables pendientes y recuperaciones realizadas. El Dean solo ve su academia; el Rector ve todas.
 - RN22: el alumno avisa de forma rápida desde su móvil de que no irá a una sesión; el profesor ve esos avisos, pasa la lista real y puede exportar a CSV o PDF. La lista real del profesor es la que cuenta.
 - RN23: una clase suscrita a la que el alumno no asiste suma 1 recuperable **solo si avisó a tiempo** (ver RN25). Sin aviso a tiempo, la falta no es recuperable. Los recuperables no caducan durante el periodo.
-- RN24: el alumno puede recuperar en cualquier sesión de su academia. No hay cupo máximo por sesión en v1.
+- RN24: el alumno puede recuperar en cualquier sesión de su academia o de otra academia. No hay cupo máximo por sesión en v1.
 - RN25: el alumno puede avisar de que no irá, o retirar su aviso, hasta 2 horas antes del inicio de la sesión. Pasado ese plazo solo puede cambiarlo el profesor.
 - RN26: el periodo anual (dashboard y suscripciones) va de septiembre a agosto, con agosto libre (sin sesiones). El Rector puede configurar las fechas del periodo.
 

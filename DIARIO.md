@@ -3,6 +3,9 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · regla · Recuperar también en otras academias: RN24 (000), R4 (003), R6/R9/CA11 (007) y tasks.md de la 007 actualizados.
+- 2026-12-16 · decisión · Redactado specs/007-recuperaciones-dashboard/tasks.md (T1-T14, 5 decisiones abiertas) pendiente de revisión.
+- 2026-12-16 · impl · Spec 003 cerrada y fusionada en development: rutas y menú (App.tsx, Shell.tsx), tasks.md T9-T12 marcadas y ajuste de validarAsistenciaInvitado (domain/invitados.ts) para el tutor del menor.
 - 2026-12-16 · impl · Spec 003 T9-T12 (UI): alumno /mis-clases (avisar, quitar aviso, historial), profesor/Dean/Rector /asistencia y /asistencia/:id (lista, invitados, corrección fuera de plazo, historial para el Rector), /invitados (pruebas sin apuntar); recorrido en móvil y escritorio hecho. Pendiente: historial de cambios visible para el Dean (auditoría solo la lee el Rector); recuperaciones y saldo en la 007.
 - 2026-12-16 · impl · Spec 003 T4-T8 (BD): tablas config/avisos/asistencias/invitados con RLS de solo lectura y RPC avisar_ausencia, cancelar_aviso, obtener_lista, guardar_lista (auditoría al corregir), registrar_invitado, invitados_sin_apuntar; supabase/tests/rpc_003.sql pasa y las 4 suites previas siguen en verde; tipos regenerados.
 - 2026-12-16 · impl · Spec 003 T1-T3 (dominio con TDD): plazos.ts (puedePasarLista; el Rector solo corrige fuera de plazo según la matriz de la 001), lista.ts (lista inicial, resolverFila, generaRecuperable, validarLista), invitados.ts (normalización y validación, tutor del menor); 27 tests nuevos.
