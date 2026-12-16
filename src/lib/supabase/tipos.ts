@@ -114,6 +114,111 @@ export type Database = {
           },
         ]
       }
+      asistencia_invitados: {
+        Row: {
+          asistio: boolean
+          es_menor: boolean
+          invitado_id: string
+          registrado_en: string
+          registrado_por: string | null
+          tutor_consentimiento: boolean | null
+          tutor_contacto: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          asistio: boolean
+          es_menor?: boolean
+          invitado_id: string
+          registrado_en?: string
+          registrado_por?: string | null
+          tutor_consentimiento?: boolean | null
+          tutor_contacto?: string | null
+        }
+        Update: {
+          asistio?: boolean
+          es_menor?: boolean
+          invitado_id?: string
+          registrado_en?: string
+          registrado_por?: string | null
+          tutor_consentimiento?: boolean | null
+          tutor_contacto?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "asistencia_invitados_invitado_id_fkey"
+            columns: ["invitado_id"]
+            isOneToOne: true
+            referencedRelation: "invitados"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "asistencia_invitados_registrado_por_fkey"
+            columns: ["registrado_por"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      asistencias: {
+        Row: {
+          actualizado_en: string
+          alumno_id: string
+          con_aviso: boolean
+          estado: Database["public"]["Enums"]["estado_asistencia"]
+          id: string
+          registrado_en: string
+          registrado_por: string | null
+          sesion_id: string
+          tipo: Database["public"]["Enums"]["tipo_asistencia"]
+        }
+        ComputedFields: never
+        Insert: {
+          actualizado_en?: string
+          alumno_id: string
+          con_aviso?: boolean
+          estado: Database["public"]["Enums"]["estado_asistencia"]
+          id?: string
+          registrado_en?: string
+          registrado_por?: string | null
+          sesion_id: string
+          tipo?: Database["public"]["Enums"]["tipo_asistencia"]
+        }
+        Update: {
+          actualizado_en?: string
+          alumno_id?: string
+          con_aviso?: boolean
+          estado?: Database["public"]["Enums"]["estado_asistencia"]
+          id?: string
+          registrado_en?: string
+          registrado_por?: string | null
+          sesion_id?: string
+          tipo?: Database["public"]["Enums"]["tipo_asistencia"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "asistencias_alumno_id_fkey"
+            columns: ["alumno_id"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "asistencias_registrado_por_fkey"
+            columns: ["registrado_por"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "asistencias_sesion_id_fkey"
+            columns: ["sesion_id"]
+            isOneToOne: false
+            referencedRelation: "sesiones"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       auditoria: {
         Row: {
           antes: Json | null
@@ -149,6 +254,43 @@ export type Database = {
             columns: ["usuario"]
             isOneToOne: false
             referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      avisos: {
+        Row: {
+          alumno_id: string
+          creado_en: string
+          id: string
+          sesion_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          alumno_id: string
+          creado_en?: string
+          id?: string
+          sesion_id: string
+        }
+        Update: {
+          alumno_id?: string
+          creado_en?: string
+          id?: string
+          sesion_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "avisos_alumno_id_fkey"
+            columns: ["alumno_id"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "avisos_sesion_id_fkey"
+            columns: ["sesion_id"]
+            isOneToOne: false
+            referencedRelation: "sesiones"
             referencedColumns: ["id"]
           },
         ]
@@ -202,6 +344,22 @@ export type Database = {
           },
         ]
       }
+      config: {
+        Row: {
+          clave: string
+          valor: string
+        }
+        ComputedFields: never
+        Insert: {
+          clave: string
+          valor: string
+        }
+        Update: {
+          clave?: string
+          valor?: string
+        }
+        Relationships: []
+      }
       festivos: {
         Row: {
           academia_id: string
@@ -228,6 +386,62 @@ export type Database = {
             columns: ["academia_id"]
             isOneToOne: false
             referencedRelation: "academias"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      invitados: {
+        Row: {
+          academia_id: string
+          correo: string
+          creado_en: string
+          creado_por: string | null
+          id: string
+          nombre: string
+          sesion_id: string
+          telefono: string
+        }
+        ComputedFields: never
+        Insert: {
+          academia_id: string
+          correo: string
+          creado_en?: string
+          creado_por?: string | null
+          id?: string
+          nombre: string
+          sesion_id: string
+          telefono: string
+        }
+        Update: {
+          academia_id?: string
+          correo?: string
+          creado_en?: string
+          creado_por?: string | null
+          id?: string
+          nombre?: string
+          sesion_id?: string
+          telefono?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invitados_academia_id_fkey"
+            columns: ["academia_id"]
+            isOneToOne: false
+            referencedRelation: "academias"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invitados_creado_por_fkey"
+            columns: ["creado_por"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invitados_sesion_id_fkey"
+            columns: ["sesion_id"]
+            isOneToOne: false
+            referencedRelation: "sesiones"
             referencedColumns: ["id"]
           },
         ]
@@ -462,6 +676,7 @@ export type Database = {
     Functions: {
       academia_actual: { Args: Record<PropertyKey, never>; Returns: string }
       academia_de_clase: { Args: { p_clase: string }; Returns: string }
+      academia_de_sesion: { Args: { p_sesion: string }; Returns: string }
       activar_academia: {
         Args: { p_activa: boolean; p_id: string }
         Returns: undefined
@@ -482,9 +697,14 @@ export type Database = {
         Args: { p_sesion: string; p_sustituto: string }
         Returns: undefined
       }
+      avisar_ausencia: { Args: { p_sesion: string }; Returns: undefined }
       baja_alumno: { Args: { p_alumno: string }; Returns: undefined }
       cambiar_academia_alumno: {
         Args: { p_academia: string; p_alumno: string }
+        Returns: undefined
+      }
+      cambiar_aviso: {
+        Args: { p_avisar: boolean; p_sesion: string }
         Returns: undefined
       }
       cambiar_estado_cuenta: {
@@ -496,6 +716,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      cancelar_aviso: { Args: { p_sesion: string }; Returns: undefined }
       cancelar_sesion: {
         Args: { p_cancelar?: boolean; p_sesion: string }
         Returns: undefined
@@ -540,6 +761,10 @@ export type Database = {
         Returns: undefined
       }
       exigir_gestion: { Args: { p_academia: string }; Returns: undefined }
+      exigir_permiso_lista: {
+        Args: { p_escribir: boolean; p_sesion: string }
+        Returns: boolean
+      }
       generar_sesiones_clase: {
         Args: { p_clase: string; p_desde: string }
         Returns: number
@@ -555,9 +780,53 @@ export type Database = {
         }
         Returns: string
       }
+      guardar_lista: {
+        Args: { p_alumnos: Json; p_invitados?: Json; p_sesion: string }
+        Returns: undefined
+      }
+      invitados_sin_apuntar: {
+        Args: { p_academia?: string }
+        Returns: {
+          academia_id: string
+          asistio: boolean
+          correo: string
+          dia: string
+          id: string
+          nombre: string
+          telefono: string
+        }[]
+      }
+      matriculados_de_sesion: {
+        Args: { p_sesion: string }
+        Returns: {
+          alumno_id: string
+          nombre: string
+        }[]
+      }
       matricular: {
         Args: { p_alumno: string; p_clase: string; p_desde?: string }
         Returns: string
+      }
+      normalizar_telefono: { Args: { p_telefono: string }; Returns: string }
+      obtener_lista: {
+        Args: { p_sesion: string }
+        Returns: {
+          asistio: boolean
+          clase: string
+          con_aviso: boolean
+          es_menor: boolean
+          estado: string
+          guardado: boolean
+          id: string
+          nombre: string
+          tipo: string
+          tutor_consentimiento: boolean
+          tutor_contacto: string
+        }[]
+      }
+      plazo_correccion_horas: {
+        Args: Record<PropertyKey, never>
+        Returns: number
       }
       puede_gestionar: { Args: { p_objetivo: string }; Returns: boolean }
       quitar_festivo: { Args: { p_festivo: string }; Returns: undefined }
@@ -565,6 +834,15 @@ export type Database = {
       rechazar_cuenta: {
         Args: { p_id: string; p_motivo?: string }
         Returns: undefined
+      }
+      registrar_invitado: {
+        Args: {
+          p_correo: string
+          p_nombre: string
+          p_sesion: string
+          p_telefono: string
+        }
+        Returns: string
       }
       rol_actual: {
         Args: Record<PropertyKey, never>
@@ -576,9 +854,11 @@ export type Database = {
       }
     }
     Enums: {
+      estado_asistencia: "presente" | "ausente"
       estado_cuenta: "pendiente" | "activo" | "rechazado" | "desactivado"
       estado_sesion: "activa" | "cancelada"
       rol_usuario: "rector" | "dean" | "profesor" | "alumno"
+      tipo_asistencia: "regular" | "recuperacion"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -709,9 +989,11 @@ export const Constants = {
   },
   public: {
     Enums: {
+      estado_asistencia: ["presente", "ausente"],
       estado_cuenta: ["pendiente", "activo", "rechazado", "desactivado"],
       estado_sesion: ["activa", "cancelada"],
       rol_usuario: ["rector", "dean", "profesor", "alumno"],
+      tipo_asistencia: ["regular", "recuperacion"],
     },
   },
 } as const

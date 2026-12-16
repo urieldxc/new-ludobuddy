@@ -15,6 +15,10 @@ import { Clases } from './features/clases/Clases'
 import { Sesiones } from './features/clases/Sesiones'
 import { Festivos } from './features/festivos/Festivos'
 import { Alumnos } from './features/alumnos/Alumnos'
+import { MisClases } from './features/asistencia/MisClases'
+import { SesionesAsistencia } from './features/asistencia/Sesiones'
+import { Lista } from './features/asistencia/Lista'
+import { InvitadosSinApuntar } from './features/asistencia/InvitadosSinApuntar'
 
 function Cargando() {
   return (
@@ -125,6 +129,38 @@ export default function App() {
             element={
               <Privada roles={['rector', 'dean']}>
                 <Festivos />
+              </Privada>
+            }
+          />
+          <Route
+            path="mis-clases"
+            element={
+              <Privada roles={['alumno']}>
+                <MisClases />
+              </Privada>
+            }
+          />
+          <Route
+            path="asistencia"
+            element={
+              <Privada roles={['profesor', 'dean', 'rector']}>
+                <SesionesAsistencia />
+              </Privada>
+            }
+          />
+          <Route
+            path="asistencia/:id"
+            element={
+              <Privada roles={['profesor', 'dean', 'rector']}>
+                <Lista />
+              </Privada>
+            }
+          />
+          <Route
+            path="invitados"
+            element={
+              <Privada roles={['dean', 'rector']}>
+                <InvitadosSinApuntar />
               </Privada>
             }
           />

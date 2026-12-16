@@ -18,10 +18,22 @@ export function Shell() {
         style={{ borderColor: ROL_COLOR[perfil.rol] }}
       >
         <p className="font-display text-lg font-bold">Ludosport</p>
-        <nav aria-label="Principal" className="order-last flex w-full flex-wrap gap-1 sm:order-none sm:w-auto sm:flex-1">
+        <nav
+          aria-label="Principal"
+          className="order-last flex w-full flex-wrap gap-1 sm:order-none sm:w-auto sm:flex-1"
+        >
           <NavLink to="/" end className={enlace}>
             Inicio
           </NavLink>
+          {perfil.rol === 'alumno' ? (
+            <NavLink to="/mis-clases" className={enlace}>
+              Mis clases
+            </NavLink>
+          ) : (
+            <NavLink to="/asistencia" className={enlace}>
+              Pasar lista
+            </NavLink>
+          )}
           {gestiona ? (
             <NavLink to="/personas" className={enlace}>
               Personas
@@ -37,6 +49,8 @@ export function Shell() {
                 ['/clases', 'Clases'],
                 ['/alumnos', 'Alumnos'],
                 ['/festivos', 'Festivos'],
+                ['/invitados', 'Pruebas'],
+                ['/invitados', 'Pruebas'],
               ].map(([ruta, texto]) => (
                 <NavLink key={ruta} to={ruta} className={enlace}>
                   {texto}
