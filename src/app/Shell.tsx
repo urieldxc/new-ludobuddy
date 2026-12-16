@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth, type Perfil } from '../lib/auth/contexto'
 import { Avatar } from '../ui/Avatar'
+import { BotonTema } from '../ui/BotonTema'
 import { IconoSeccion } from '../ui/IconoSeccion'
 import { ROL_COLOR, ROL_ETIQUETA } from '../ui/roles'
 import { seccionesDe } from './navegacion'
@@ -75,16 +76,17 @@ export function Shell() {
   return (
     <div className="min-h-dvh lg:pl-64">
       {/* Escritorio: barra lateral fija */}
-      <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col gap-6 border-r border-linea bg-white px-4 py-5 lg:flex">
+      <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col gap-6 border-r border-linea bg-superficie px-4 py-5 lg:flex">
         <Marca />
         <div className="flex-1 overflow-y-auto">
           <Menu perfil={perfil} />
         </div>
+        <BotonTema />
         <Usuario perfil={perfil} onSalir={salir} />
       </aside>
 
       {/* Móvil: barra superior y cajón */}
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-linea bg-white/90 px-4 py-3 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-linea bg-superficie/90 px-4 py-3 backdrop-blur lg:hidden">
         <button
           type="button"
           aria-label="Abrir menú"
@@ -120,19 +122,20 @@ export function Shell() {
             type="button"
             aria-label="Cerrar menú"
             onClick={() => setAbierto(false)}
-            className="absolute inset-0 bg-tinta/30"
+            className="absolute inset-0 bg-black/50"
           />
           {/* Al pulsar cualquier enlace del cajón, se cierra. */}
           <aside
             onClick={(e) => {
               if ((e.target as HTMLElement).closest('a')) setAbierto(false)
             }}
-            className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col gap-6 bg-white px-4 py-5 shadow-xl"
+            className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col gap-6 bg-superficie px-4 py-5 shadow-xl"
           >
             <Marca />
             <div className="flex-1 overflow-y-auto">
               <Menu perfil={perfil} />
             </div>
+            <BotonTema />
             <Usuario perfil={perfil} onSalir={salir} />
           </aside>
         </div>

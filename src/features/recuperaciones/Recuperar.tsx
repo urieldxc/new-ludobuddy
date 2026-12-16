@@ -120,7 +120,7 @@ export function RecuperarClases() {
             No hay sesiones de otras clases en los próximos 60 días.
           </p>
         ) : null}
-        <ul className="divide-y divide-linea overflow-hidden rounded-2xl border border-linea bg-white empty:hidden">
+        <ul className="divide-y divide-linea overflow-hidden rounded-2xl border border-linea bg-superficie empty:hidden">
           {sesiones.map((s) => {
             const r = puedeApuntarse({
               saldo: saldo ?? 0,

@@ -190,7 +190,7 @@ export function Dashboard() {
       {perfil?.rol === 'rector' && !academia && academias.length > 0 ? (
         <div className="flex flex-col gap-2">
           <h2 className="text-xl font-bold">Comparativa entre academias</h2>
-          <ul className="flex flex-col divide-y divide-linea rounded-2xl border border-linea bg-white">
+          <ul className="flex flex-col divide-y divide-linea rounded-2xl border border-linea bg-superficie">
             {academias.map((ac) => {
               const c = comparativa.find((x) => x.academiaId === ac.id) ?? {
                 academiaId: ac.id,

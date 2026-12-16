@@ -112,7 +112,7 @@ export function Registro() {
   if (enviado) {
     return (
       <PantallaAcceso titulo="Solicitud enviada" hoja={ROL_COLOR[f.rol]}>
-        <p className="rounded-lg bg-white p-4" role="status">
+        <p className="rounded-lg bg-superficie p-4" role="status">
           Revisa tu correo para confirmar la cuenta. Cuando la apruebe{' '}
           {f.rol === 'dean' ? 'el Rector' : 'el Dean de tu academia'}, podrás entrar.
         </p>
@@ -207,7 +207,7 @@ export function Registro() {
         />
 
         {esMenor ? (
-          <fieldset className="flex flex-col gap-4 rounded-xl border-2 border-alumno/60 bg-white p-4">
+          <fieldset className="flex flex-col gap-4 rounded-xl border-2 border-alumno/60 bg-superficie p-4">
             <legend className="px-1 font-display text-lg font-bold">Datos de tu tutor</legend>
             <p className="text-sm text-tinta-suave">
               Como eres menor de 18 años, necesitamos los datos de tu tutor. El Dean los verificará.

@@ -14,7 +14,7 @@ export function Tabla({
   children: ReactNode
 }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-linea bg-white">
+    <div className="overflow-hidden rounded-2xl border border-linea bg-superficie">
       <div
         aria-hidden="true"
         className={`hidden gap-4 border-b border-linea px-5 py-3 text-xs font-bold uppercase tracking-wide text-tinta-suave sm:grid ${rejilla}`}
@@ -44,7 +44,7 @@ export function Fila({ children }: { children: ReactNode }) {
 const TONOS = {
   verde: 'bg-profesor/10 text-profesor',
   rojo: 'bg-error/10 text-error',
-  ambar: 'bg-alumno/15 text-[#8a5700]',
+  ambar: 'bg-alumno/15 text-alumno-texto',
   azul: 'bg-dean/10 text-dean',
   gris: 'bg-papel text-tinta-suave',
 }

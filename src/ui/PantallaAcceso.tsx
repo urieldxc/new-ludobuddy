@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { BotonTema } from './BotonTema'
 
 /** Marco de las pantallas de acceso: una tarjeta blanca centrada sobre el fondo gris. */
 export function PantallaAcceso({
@@ -14,7 +15,8 @@ export function PantallaAcceso({
   children: ReactNode
 }) {
   return (
-    <main className="flex min-h-dvh w-full items-start justify-center px-4 py-8 sm:items-center sm:py-14">
+    <main className="relative flex min-h-dvh w-full items-start justify-center px-4 py-16 sm:items-center">
+      <BotonTema className="absolute right-3 top-3" />
       <div className="flex w-full max-w-md flex-col gap-5">
         <div className="flex items-center justify-center gap-2.5">
           <span
@@ -25,7 +27,7 @@ export function PantallaAcceso({
           </span>
           <span className="text-xl font-extrabold tracking-tight">Ludosport</span>
         </div>
-        <div className="overflow-hidden rounded-2xl border border-linea bg-white">
+        <div className="overflow-hidden rounded-2xl border border-linea bg-superficie">
           <div
             aria-hidden="true"
             className="h-1"

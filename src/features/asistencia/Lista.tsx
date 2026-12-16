@@ -235,12 +235,12 @@ export function Lista() {
       {!permiso.permitido ? (
         <p
           role="status"
-          className="rounded-xl border border-linea bg-white px-4 py-3 font-semibold"
+          className="rounded-xl border border-linea bg-superficie px-4 py-3 font-semibold"
         >
           {MOTIVOS[permiso.motivo]}
         </p>
       ) : permiso.fueraDePlazo ? (
-        <p role="status" className="rounded-xl border border-linea bg-white px-4 py-3 text-sm">
+        <p role="status" className="rounded-xl border border-linea bg-superficie px-4 py-3 text-sm">
           Estás corrigiendo fuera de plazo. El cambio queda registrado.
         </p>
       ) : null}
@@ -277,8 +277,8 @@ export function Lista() {
                   className={`min-h-10 min-w-24 rounded-lg px-3 text-sm font-bold disabled:opacity-50 ${
                     a.estado === e
                       ? e === 'presente'
-                        ? 'bg-profesor text-white'
-                        : 'bg-error text-white'
+                        ? 'bg-profesor text-superficie'
+                        : 'bg-error text-superficie'
                       : 'text-tinta-suave'
                   }`}
                 >
@@ -293,7 +293,7 @@ export function Lista() {
       {invitados.length > 0 ? (
         <div className="flex flex-col gap-2">
           <h2 className="text-xl font-bold">Invitados a clase de prueba</h2>
-          <ul className="flex flex-col divide-y divide-linea rounded-2xl border border-linea bg-white">
+          <ul className="flex flex-col divide-y divide-linea rounded-2xl border border-linea bg-superficie">
             {invitados.map((i) => (
               <li key={i.id} className="flex flex-col gap-2 px-4 py-3">
                 <label className="flex min-h-11 items-center gap-3 font-semibold">

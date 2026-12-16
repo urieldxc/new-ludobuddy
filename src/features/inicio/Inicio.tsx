@@ -32,7 +32,7 @@ export function Inicio() {
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-1 rounded-2xl border border-linea bg-white px-6 py-6 sm:px-8">
+      <section className="flex flex-col gap-1 rounded-2xl border border-linea bg-superficie px-6 py-6 sm:px-8">
         <p className="text-sm font-semibold text-tinta-suave">
           {fecha.charAt(0).toUpperCase() + fecha.slice(1)}
         </p>
@@ -58,7 +58,7 @@ export function Inicio() {
             <li key={s.ruta}>
               <Link
                 to={s.ruta}
-                className="group flex items-center gap-4 rounded-2xl border border-linea bg-white p-4 transition hover:-translate-y-0.5 hover:border-acento/40 hover:shadow-md"
+                className="group flex items-center gap-4 rounded-2xl border border-linea bg-superficie p-4 transition hover:-translate-y-0.5 hover:border-acento/40 hover:shadow-md"
               >
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-acento-suave text-acento">
                   <IconoSeccion icono={s.icono} className="size-5.5" />

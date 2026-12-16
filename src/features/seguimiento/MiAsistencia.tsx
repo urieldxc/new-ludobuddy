@@ -73,7 +73,7 @@ export function MiAsistencia() {
         <p className="text-tinta-suave">Periodo {periodo.nombre}</p>
       </div>
 
-      <div className="flex flex-wrap items-end gap-x-8 gap-y-2 rounded-xl border border-linea bg-white px-5 py-4">
+      <div className="flex flex-wrap items-end gap-x-8 gap-y-2 rounded-xl border border-linea bg-superficie px-5 py-4">
         <p className="font-display text-5xl font-bold">
           {resumen.porcentaje === null ? 'Sin datos' : `${Math.round(resumen.porcentaje)} %`}
         </p>

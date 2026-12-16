@@ -105,14 +105,14 @@ export function Alumnos() {
         </p>
       ) : null}
       {!periodoId ? (
-        <p className="rounded-lg bg-white p-3 text-sm">
+        <p className="rounded-lg bg-superficie p-3 text-sm">
           No hay un periodo en curso: Ludosport+ y federado se podrán marcar cuando exista.
         </p>
       ) : null}
       {alumnos.length === 0 ? (
         <p className="text-tinta-suave">No hay alumnos activos en esta academia.</p>
       ) : (
-        <ul className="divide-y divide-linea overflow-hidden rounded-2xl border border-linea bg-white">
+        <ul className="divide-y divide-linea overflow-hidden rounded-2xl border border-linea bg-superficie">
           {alumnos.map((al) => {
             const suyas = matriculas.filter((m) => m.alumno_id === al.id)
             const libres = clases.filter((c) => !suyas.some((m) => m.clase_id === c.id))
@@ -148,7 +148,7 @@ export function Alumnos() {
                         <button
                           type="button"
                           aria-label={`Quitar de ${c?.nombre ?? 'la clase'}`}
-                          className="rounded-full px-2 py-1 font-bold hover:bg-white"
+                          className="rounded-full px-2 py-1 font-bold hover:bg-superficie"
                           onClick={() =>
                             void ejecutar(
                               supabase.rpc('desmatricular', {

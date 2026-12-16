@@ -64,7 +64,7 @@ export function CargaCsv({
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl bg-white p-4">
+    <div className="flex flex-col gap-3 rounded-xl bg-superficie p-4">
       <h2 className="text-xl font-bold">Cargar alumnos desde CSV</h2>
       <p className="text-sm text-tinta-suave">
         Columnas: nombre, correo y nacimiento (AAAA-MM-DD) son obligatorias. Opcionales: teléfono,

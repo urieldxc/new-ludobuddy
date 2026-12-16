@@ -117,7 +117,7 @@ export function MisClases() {
             No tienes clases próximas. Cuando tu Dean te matricule en una, aparecerá aquí.
           </p>
         ) : null}
-        <ul className="divide-y divide-linea overflow-hidden rounded-2xl border border-linea bg-white empty:hidden">
+        <ul className="divide-y divide-linea overflow-hidden rounded-2xl border border-linea bg-superficie empty:hidden">
           {proximas.map((s) => {
             const avisada = avisadas.has(s.id)
             const abierto = puedeAvisar(s, ahora)

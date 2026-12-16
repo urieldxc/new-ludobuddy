@@ -3,6 +3,7 @@
 
 @theme {
   --color-papel: #f4f5f8;
+  --color-superficie: #fff;
   --color-tinta: #1d2433;
   --color-tinta-suave: #6b7385;
   --color-linea: #e6e8ee;
@@ -12,9 +13,32 @@
   --color-dean: #2d5bff;
   --color-profesor: #0f9d58;
   --color-alumno: #d98a00;
+  --color-alumno-texto: #8a5700;
   --color-error: #c62339;
   --font-display: 'Nunito', system-ui, sans-serif;
   --font-sans: 'Nunito', system-ui, sans-serif;
+}
+
+/* Modo oscuro: solo cambian los tokens (la clase la pone lib/tema). */
+:root {
+  color-scheme: light;
+}
+:root.dark {
+  color-scheme: dark;
+  --color-papel: #11131a;
+  --color-superficie: #1a1d27;
+  --color-tinta: #e9ebf2;
+  --color-tinta-suave: #9da5b8;
+  --color-linea: #2d3240;
+  --color-acento: #ff8138;
+  --color-acento-suave: #3b2417;
+  --color-rector: #b794ff;
+  --color-dean: #7f9dff;
+  --color-profesor: #3fcb8a;
+  --color-alumno: #f0a92e;
+  --color-alumno-texto: #f5bd5c;
+  --color-error: #ff7a8a;
+  --border: #454c60;
 }
 
 body {
@@ -31,8 +55,8 @@ h3 {
   letter-spacing: -0.015em;
 }
 
-/* Tarjetas: blancas, borde tenue y una sombra muy ligera. */
-.bg-white.border-linea {
+/* Tarjetas: superficie, borde tenue y una sombra muy ligera. */
+.bg-superficie.border-linea {
   box-shadow:
     0 1px 2px rgb(29 36 51 / 0.04),
     0 1px 8px rgb(29 36 51 / 0.03);
@@ -81,7 +105,8 @@ h3 {
   min-height: 2.75rem;
   border: 1.5px solid var(--color-linea);
   border-radius: 0.75rem;
-  background: #fff;
+  background: var(--color-superficie);
+  color: inherit;
   padding: 0.5rem 0.8rem;
   font: inherit;
 }

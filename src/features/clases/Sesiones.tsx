@@ -84,7 +84,7 @@ export function Sesiones() {
       <h1 className="text-3xl font-bold">Sesiones de {clase?.nombre ?? '…'}</h1>
       <form
         onSubmit={crearExtra}
-        className="flex flex-col gap-3 rounded-xl bg-white p-4"
+        className="flex flex-col gap-3 rounded-xl bg-superficie p-4"
         noValidate
       >
         <h2 className="text-xl font-bold">Añadir sesión extra</h2>

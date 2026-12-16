@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-16 · impl · Modo oscuro (rama feature/ui-modo-oscuro): tokens bajo :root.dark y --color-superficie en vez de bg-white (index.css), interruptor en menú y acceso (ui/BotonTema.tsx), sigue al sistema hasta que se elige y se guarda (lib/tema, script en index.html).
 - 2026-12-16 · impl · Listas con aspecto de tabla (ui/Tabla.tsx: cabecera de columnas, filas, etiquetas de estado de color) en personas, clases, sesiones, pasar lista, invitados, academias, festivos, periodos, dashboard, historiales y ausencias; en móvil las filas se apilan.
 - 2026-12-16 · impl · Nuevo estilo de la interfaz (inspirado en Jibble), en la rama feature/ui-estilo-jibble: barra lateral blanca con iconos en escritorio y cajón en móvil (app/Shell.tsx, app/navegacion.ts, ui/IconoSeccion.tsx); fuente Nunito, acento naranja --color-acento, tarjetas con sombra suave (index.css); inicio con saludo y accesos rápidos; acceso en tarjeta centrada (ui/PantallaAcceso.tsx).
 - 2026-12-16 · regla · Eliminada la skill frontend-design (ya no se usa al crear la UI); agent-browser sigue siendo obligatorio (CLAUDE.md, skills-lock.json).

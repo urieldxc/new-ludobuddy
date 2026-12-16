@@ -26,7 +26,7 @@ export function Recuperar() {
       subtitulo="Te enviamos un enlace al correo de tu cuenta."
     >
       {enviado ? (
-        <p role="status" className="rounded-lg bg-white p-4">
+        <p role="status" className="rounded-lg bg-superficie p-4">
           Si el correo tiene una cuenta, te llegará un enlace para elegir una contraseña nueva.
         </p>
       ) : (

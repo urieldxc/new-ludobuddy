@@ -159,7 +159,7 @@ function Solicitud({
   const [rechazando, setRechazando] = useState(false)
   const [motivo, setMotivo] = useState('')
   return (
-    <li className="flex flex-col gap-3 rounded-2xl border border-linea bg-white p-5">
+    <li className="flex flex-col gap-3 rounded-2xl border border-linea bg-superficie p-5">
       <div className="flex items-center gap-3">
         <Avatar nombre={p.nombre} rol={p.rol} />
         <div className="min-w-0">

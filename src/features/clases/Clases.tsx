@@ -76,7 +76,11 @@ export function Clases() {
     <section className="flex max-w-2xl flex-col gap-6">
       <h1 className="text-3xl font-bold">Clases</h1>
       {selector}
-      <form onSubmit={guardar} className="flex flex-col gap-3 rounded-xl bg-white p-4" noValidate>
+      <form
+        onSubmit={guardar}
+        className="flex flex-col gap-3 rounded-xl bg-superficie p-4"
+        noValidate
+      >
         <h2 className="text-xl font-bold">{f.id ? 'Editar clase' : 'Nueva clase'}</h2>
         <Campo
           id="nombre"

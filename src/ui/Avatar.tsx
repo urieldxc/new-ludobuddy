@@ -40,7 +40,7 @@ export function Avatar({
     <AvatarHero className={`${className} shrink-0 !rounded-full`} aria-label={nombre}>
       {url ? <AvatarImage src={url} alt="" /> : null}
       <AvatarFallback
-        className="font-display font-bold text-white"
+        className="font-display font-bold text-superficie"
         style={{ background: ROL_COLOR[rol] }}
       >
         {iniciales(nombre)}
