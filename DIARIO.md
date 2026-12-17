@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-17 · impl · Spec 010 T2 (TDD): ui/Pestanas.tsx con PaginaConPestanas y usePestana (pestaña en ?pestana=, barra con desplazamiento horizontal, sin barra con una sola pestaña). 266 tests.
 - 2026-12-17 · impl · Spec 010 T1 (TDD): app/navegacion.ts con el menú nuevo por rol (Dean 5 entradas, Rector 6, profesor 3) y icono de Ajustes. Hasta T3 las rutas /seguimiento, /ajustes y /mis-alumnos aún no existen.
 - 2026-12-17 · decisión · Spec 010 aprobada (con Mis alumnos para el profesor, histórico de 10 ascensos y contador simple) y redactados su plan.md y tasks.md (T1-T10, dos fases), pendientes de revisión.
 - 2026-12-17 · decisión · Spec 010 (navegación agrupada y ficha única del alumno, en 2 fases) redactada como borrador en la rama feature/010-navegacion-agrupada; Niveles desaparece como entrada (se promociona desde la ficha); 3 preguntas abiertas, pendiente de revisión.

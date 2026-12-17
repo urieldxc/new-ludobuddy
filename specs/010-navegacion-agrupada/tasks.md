@@ -3,7 +3,7 @@
 ## Fase 1: agrupar
 
 - [x] T1 (TDD): `app/navegacion.ts` con el menú nuevo por rol y su test. Cubre R1, R5, CA1, CA2, CA3.
-- [ ] T2 (TDD): `ui/Pestanas.tsx` y `usePestana` (pestaña en la dirección, barra desplazable en móvil). Cubre R3, R4, CA5, CA13.
+- [x] T2 (TDD): `ui/Pestanas.tsx` y `usePestana` (pestaña en la dirección, barra desplazable en móvil). Cubre R3, R4, CA5, CA13.
 - [ ] T3: contenedores Pasar lista, Clases, Seguimiento, Ajustes y Personas (con Alumnos, Cuentas y Pendientes), rutas nuevas y redirecciones de las antiguas. Cubre R1, R2, CA4.
 - [ ] T4 (TDD): repartir `Niveles` en `AscensosPendientes`, "Ajustar nivel" en Alumnos y `MisAlumnos` para el profesor. Cubre R8, CA3, CA9.
 - [ ] T5: recorrido con agent-browser de la fase 1 (móvil y escritorio, claro y oscuro), diario y cierre.
