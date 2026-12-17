@@ -3,6 +3,8 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-18 · impl · Marca: logo de Ludosport Levante (public/logo.png) en menú y acceso sin la "L", título "Ludobuddy" y favicon (public/favicon.png).
+2026-12-18 · feature · Spec 011: calendario semanal propio (CalendarioSemanal, domain/calendario) en Clases y Pasar lista; Pasar lista muestra las sesiones de hoy y la tabla solo con 'Ver como lista' (T1-T5)
 2026-12-17 · spec · Spec 011 aprobada con plan y tareas T1-T5 (solo frontend, calendario semanal propio sin librería)
 2026-12-17 · spec · Spec 011 (calendario semanal en Clases y Pasar lista de hoy con 'Ver como lista') en borrador (specs/011-calendario-semanal/spec.md)
 2026-12-17 · ajuste · Personas > Alumnos: importar CSV pasa a botón secundario con panel desplegable, botones de fila rellenos (secondary) y de contorno con más contraste, y se elimina el scroll fantasma de las pestañas (Pestanas.tsx, Alumnos.tsx, CargaCsv.tsx, index.css)

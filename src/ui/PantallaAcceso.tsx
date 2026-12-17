@@ -19,13 +19,8 @@ export function PantallaAcceso({
       <BotonTema className="absolute right-3 top-3" />
       <div className="flex w-full max-w-md flex-col gap-5">
         <div className="flex items-center justify-center gap-2.5">
-          <span
-            aria-hidden="true"
-            className="grid size-9 place-items-center rounded-lg bg-acento text-lg font-extrabold text-white"
-          >
-            L
-          </span>
-          <span className="text-xl font-extrabold tracking-tight">Ludosport</span>
+          <img src="/logo.png" alt="" className="size-12" />
+          <span className="text-xl font-extrabold tracking-tight">Ludobuddy</span>
         </div>
         <div className="overflow-hidden rounded-2xl border border-linea bg-superficie">
           <div

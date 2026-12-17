@@ -11,13 +11,8 @@ import { seccionesDe } from './navegacion'
 function Marca() {
   return (
     <div className="flex items-center gap-2.5 px-2">
-      <span
-        aria-hidden="true"
-        className="grid size-8 place-items-center rounded-lg bg-acento font-display text-lg font-extrabold text-white"
-      >
-        L
-      </span>
-      <span className="font-display text-lg font-extrabold tracking-tight">Ludosport</span>
+      <img src="/logo.png" alt="" className="size-9" />
+      <span className="font-display text-lg font-extrabold tracking-tight">Ludobuddy</span>
     </div>
   )
 }
