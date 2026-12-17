@@ -8,6 +8,7 @@ import { useAcademia } from '../../ui/useAcademia'
 import { CargaCsv } from './CargaCsv'
 import { NivelAlumno } from '../../ui/InsigniaForma'
 import { useNiveles } from '../../lib/niveles/useNiveles'
+import { AjusteNivel } from '../niveles/AjusteNivel'
 
 type Alumno = { id: string; nombre: string }
 type Clase = { id: string; nombre: string; dia: number; hora: string }
@@ -24,7 +25,8 @@ export function Alumnos() {
   const [periodoId, setPeriodoId] = useState('')
   const [academias, setAcademias] = useState<{ id: string; nombre: string }[]>([])
   const [error, setError] = useState('')
-  const { niveles } = useNiveles()
+  const { niveles, recargar: recargarNiveles } = useNiveles()
+  const [ajustando, setAjustando] = useState<string | null>(null)
 
   const cargar = useCallback(async () => {
     if (!academiaId) return
@@ -135,6 +137,15 @@ export function Alumnos() {
                       semana
                     </p>
                   </div>
+                  {niveles.get(al.id) ? (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onPress={() => setAjustando(ajustando === al.id ? null : al.id)}
+                    >
+                      Ajustar nivel
+                    </Button>
+                  ) : null}
                   <Button
                     size="sm"
                     variant="outline"
@@ -143,6 +154,15 @@ export function Alumnos() {
                     Dar de baja
                   </Button>
                 </div>
+                {ajustando === al.id && niveles.get(al.id) ? (
+                  <AjusteNivel
+                    alumno={{ alumno_id: al.id, ...niveles.get(al.id)! }}
+                    onGuardado={() => {
+                      setAjustando(null)
+                      recargarNiveles()
+                    }}
+                  />
+                ) : null}
                 <ul className="flex flex-wrap gap-2">
                   {suyas.map((m) => {
                     const c = clases.find((x) => x.id === m.clase_id)

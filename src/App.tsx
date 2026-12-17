@@ -9,7 +9,7 @@ import { NuevaContrasena } from './features/auth/NuevaContrasena'
 import { EstadoCuenta } from './features/auth/EstadoCuenta'
 import { Inicio } from './features/inicio/Inicio'
 import { MiPerfil } from './features/perfil/MiPerfil'
-import { Niveles } from './features/niveles/Niveles'
+import { MisAlumnos } from './features/niveles/MisAlumnos'
 import { Sesiones } from './features/clases/Sesiones'
 import { MisClases } from './features/asistencia/MisClases'
 import { RecuperarClases } from './features/recuperaciones/Recuperar'
@@ -154,7 +154,7 @@ export default function App() {
             path="mis-alumnos"
             element={
               <Privada roles={['profesor']}>
-                <Niveles />
+                <MisAlumnos />
               </Privada>
             }
           />

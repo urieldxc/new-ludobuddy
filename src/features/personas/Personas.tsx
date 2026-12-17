@@ -9,6 +9,7 @@ import { CambiosPendientes } from './CambiosPendientes'
 import { Etiqueta, Fila, Tabla } from '../../ui/Tabla'
 import { NivelAlumno } from '../../ui/InsigniaForma'
 import { useNiveles } from '../../lib/niveles/useNiveles'
+import { AscensosPendientes } from '../niveles/AscensosPendientes'
 
 type Tutor = { alumno_id: string; nombre: string; contacto: string }
 const ETIQUETA_ESTADO: Record<EstadoCuenta, string> = {
@@ -99,6 +100,8 @@ export function Pendientes() {
       </div>
 
       {yo ? <CambiosPendientes yoId={yo.id} onResuelto={() => void cargar()} /> : null}
+
+      <AscensosPendientes />
     </div>
   )
 }

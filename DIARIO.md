@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-17 · impl · Spec 010 T4 (TDD): Niveles se reparte en AscensosPendientes (pestaña Pendientes), AjusteNivel (botón Ajustar nivel en Alumnos) y MisAlumnos (profesor); useNiveles incluye el nombre. 273 tests. Visto en navegador: Pendientes del Dean; MisAlumnos y Ajustar nivel solo con tests (sin profesor ni alumnos activos de prueba).
 - 2026-12-17 · impl · Spec 010 T3: contenedores con pestañas (app/paginas.tsx), rutas nuevas y redirecciones de las antiguas; Personas se divide en Pendientes y Cuentas. Ajuste de spec: el profesor conserva Reportes como pestaña de Pasar lista. Hasta T4 el Dean no ve aún los ascensos pendientes ni Ajustar nivel. 268 tests.
 - 2026-12-17 · impl · Spec 010 T2 (TDD): ui/Pestanas.tsx con PaginaConPestanas y usePestana (pestaña en ?pestana=, barra con desplazamiento horizontal, sin barra con una sola pestaña). 266 tests.
 - 2026-12-17 · impl · Spec 010 T1 (TDD): app/navegacion.ts con el menú nuevo por rol (Dean 5 entradas, Rector 6, profesor 3) y icono de Ajustes. Hasta T3 las rutas /seguimiento, /ajustes y /mis-alumnos aún no existen.
