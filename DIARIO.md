@@ -3,6 +3,11 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-17 · impl · Spec 009 T5-T7: insignias (ui/InsigniaForma), forma en Clases, sección Niveles (profesor propone; Dean y Rector aprueban, rechazan y ajustan), Mi nivel en el perfil y bloque "Asistencia por forma" en el dashboard. 252 tests.
+- 2026-12-17 · impl · Spec 009 T1-T4: domain/formas.ts (TDD, 20 tests), migraciones en producción (formas, rangos, propuestas, RPC de ascensos, guardar_clase con forma, sin escritura directa), tipos regenerados y supabase/tests/seguridad_009.sql en verde; rpc_002 adaptado.
+- 2026-12-17 · fix · Spec 009: quitada de R8 una frase sobrante (specs/009-formas-y-rangos/spec.md).
+- 2026-12-17 · decisión · Spec 009 (formas, armas y rangos) redactada como borrador en la rama feature/009-formas-y-rangos; con 3 preguntas abiertas, pendiente de revisión.
+- 2026-12-17 · decisión · development (dc1de19) subida a GitHub y fusionada en integration en local (71 commits por delante de origin, sin push); build y 218 tests en verde.
 - 2026-12-17 · decisión · Cambio de texto "Recuperaciones pendientes" (d615268) fusionado en development; sin push.
 - 2026-12-17 · fix · Columna "Recuperaciones pendientes" del dashboard ensanchada a 14rem para que quepa la cabecera (features/dashboard/Dashboard.tsx).
 - 2026-12-17 · impl · La etiqueta "Saldo" pasa a "Recuperaciones pendientes" en dashboard, ficha de alumno, Recuperar y columnas de reportes (rama feature/texto-recuperaciones-pendientes); en el historial la columna es "Cantidad".

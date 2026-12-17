@@ -6,10 +6,19 @@ import { supabase } from '../../lib/supabase/cliente'
 import { DIAS, NULO } from '../../lib/supabase/rpc'
 import { Campo, Seleccion } from '../../ui/Campo'
 import { useAcademia } from '../../ui/useAcademia'
+import { InsigniaForma } from '../../ui/InsigniaForma'
+import { FORMAS, type Forma } from '../../domain/formas'
 
-type Clase = { id: string; nombre: string; dia: number; hora: string; profesor_id: string | null }
+type Clase = {
+  id: string
+  nombre: string
+  dia: number
+  hora: string
+  profesor_id: string | null
+  forma: Forma | null
+}
 type Profesor = { id: string; nombre: string }
-const VACIO = { id: '', nombre: '', dia: '1', hora: '18:00', profesor: '' }
+const VACIO = { id: '', nombre: '', dia: '1', hora: '18:00', profesor: '', forma: '' }
 
 export function Clases() {
   const { academiaId, selector } = useAcademia()
@@ -23,7 +32,7 @@ export function Clases() {
     const [c, p] = await Promise.all([
       supabase
         .from('clases')
-        .select('id, nombre, dia, hora, profesor_id')
+        .select('id, nombre, dia, hora, profesor_id, forma')
         .eq('academia_id', academiaId)
         .order('dia')
         .order('hora'),
@@ -44,8 +53,8 @@ export function Clases() {
 
   async function guardar(e: FormEvent) {
     e.preventDefault()
-    if (!f.nombre.trim() || !f.profesor) {
-      setError('Indica el nombre de la clase y su profesor titular.')
+    if (!f.nombre.trim() || !f.profesor || !f.forma) {
+      setError('Indica el nombre de la clase, su profesor titular y su forma.')
       return
     }
     const { error: fallo } = await supabase.rpc('guardar_clase', {
@@ -55,6 +64,7 @@ export function Clases() {
       p_dia: Number(f.dia),
       p_hora: f.hora,
       p_profesor: f.profesor,
+      p_forma: f.forma as Forma,
     })
     if (fallo) {
       setError(
@@ -123,6 +133,19 @@ export function Clases() {
             </option>
           ))}
         </Seleccion>
+        <Seleccion
+          id="forma"
+          etiqueta="Forma"
+          value={f.forma}
+          onChange={(e) => setF({ ...f, forma: e.target.value })}
+        >
+          <option value="">Elige una forma</option>
+          {FORMAS.map((x) => (
+            <option key={x} value={x}>
+              {x}
+            </option>
+          ))}
+        </Seleccion>
         {profesores.length === 0 ? (
           <p className="text-sm text-tinta-suave">
             Aún no hay profesores activos en esta academia.
@@ -143,12 +166,17 @@ export function Clases() {
         <p className="text-tinta-suave">Esta academia aún no tiene clases.</p>
       ) : (
         <Tabla
-          columnas={['Clase', 'Horario', 'Profesor', '']}
-          rejilla="sm:grid-cols-[minmax(0,2fr)_1fr_1fr_11rem]"
+          columnas={['Clase', 'Forma', 'Horario', 'Profesor', '']}
+          rejilla="sm:grid-cols-[minmax(0,2fr)_5rem_1fr_1fr_11rem]"
         >
           {clases.map((c) => (
             <Fila key={c.id}>
               <span className="truncate font-bold">{c.nombre}</span>
+              {c.forma ? (
+                <InsigniaForma forma={c.forma} />
+              ) : (
+                <span className="text-sm text-tinta-suave">Sin forma</span>
+              )}
               <span className="text-sm">
                 {DIAS[c.dia - 1]} {c.hora.slice(0, 5)}
               </span>
@@ -166,6 +194,7 @@ export function Clases() {
                       dia: String(c.dia),
                       hora: c.hora.slice(0, 5),
                       profesor: c.profesor_id ?? '',
+                      forma: c.forma ?? '',
                     })
                   }
                 >

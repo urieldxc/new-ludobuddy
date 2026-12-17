@@ -6,6 +6,7 @@ import { prepararImagen, quitarAvatar, subirAvatar } from '../../lib/avatar/imag
 import { Avatar } from '../../ui/Avatar'
 import { ROL_ETIQUETA } from '../../ui/roles'
 import { CambioDatos } from './CambioDatos'
+import { MiNivel } from './MiNivel'
 
 const MOTIVOS = {
   formato: 'Usa una imagen JPEG, PNG o WebP.',
@@ -91,6 +92,7 @@ export function MiPerfil() {
           {mensaje?.texto}
         </p>
       </div>
+      {perfil.rol === 'alumno' ? <MiNivel /> : null}
       <CambioDatos />
     </section>
   )

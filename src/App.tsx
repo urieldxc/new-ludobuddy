@@ -13,6 +13,7 @@ import { Personas } from './features/personas/Personas'
 import { Academias } from './features/academias/Academias'
 import { Periodos } from './features/periodos/Periodos'
 import { Clases } from './features/clases/Clases'
+import { Niveles } from './features/niveles/Niveles'
 import { Sesiones } from './features/clases/Sesiones'
 import { Festivos } from './features/festivos/Festivos'
 import { Alumnos } from './features/alumnos/Alumnos'
@@ -110,6 +111,14 @@ export default function App() {
             element={
               <Privada roles={['rector']}>
                 <Periodos />
+              </Privada>
+            }
+          />
+          <Route
+            path="niveles"
+            element={
+              <Privada roles={['profesor', 'dean', 'rector']}>
+                <Niveles />
               </Privada>
             }
           />

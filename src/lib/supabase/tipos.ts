@@ -64,6 +64,33 @@ export type Database = {
         }
         Relationships: []
       }
+      alumno_formas: {
+        Row: {
+          alumno_id: string
+          desde: string
+          forma: Database["public"]["Enums"]["forma_codigo"]
+        }
+        ComputedFields: never
+        Insert: {
+          alumno_id: string
+          desde?: string
+          forma: Database["public"]["Enums"]["forma_codigo"]
+        }
+        Update: {
+          alumno_id?: string
+          desde?: string
+          forma?: Database["public"]["Enums"]["forma_codigo"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "alumno_formas_alumno_id_fkey"
+            columns: ["alumno_id"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       alumno_periodo: {
         Row: {
           actualizado_en: string
@@ -110,6 +137,33 @@ export type Database = {
             columns: ["periodo_id"]
             isOneToOne: false
             referencedRelation: "periodos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      alumno_rangos: {
+        Row: {
+          actualizado_en: string
+          alumno_id: string
+          rango: Database["public"]["Enums"]["rango_alumno"]
+        }
+        ComputedFields: never
+        Insert: {
+          actualizado_en?: string
+          alumno_id: string
+          rango: Database["public"]["Enums"]["rango_alumno"]
+        }
+        Update: {
+          actualizado_en?: string
+          alumno_id?: string
+          rango?: Database["public"]["Enums"]["rango_alumno"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "alumno_rangos_alumno_id_fkey"
+            columns: ["alumno_id"]
+            isOneToOne: true
+            referencedRelation: "perfiles"
             referencedColumns: ["id"]
           },
         ]
@@ -301,6 +355,7 @@ export type Database = {
           activa: boolean
           creada_en: string
           dia: number
+          forma: Database["public"]["Enums"]["forma_codigo"] | null
           hora: string
           id: string
           nombre: string
@@ -312,6 +367,7 @@ export type Database = {
           activa?: boolean
           creada_en?: string
           dia: number
+          forma?: Database["public"]["Enums"]["forma_codigo"] | null
           hora: string
           id?: string
           nombre: string
@@ -322,6 +378,7 @@ export type Database = {
           activa?: boolean
           creada_en?: string
           dia?: number
+          forma?: Database["public"]["Enums"]["forma_codigo"] | null
           hora?: string
           id?: string
           nombre?: string
@@ -668,6 +725,77 @@ export type Database = {
         }
         Relationships: []
       }
+      propuestas_ascenso: {
+        Row: {
+          alumno_id: string
+          antes: Json | null
+          creada_en: string
+          despues: Json | null
+          estado: Database["public"]["Enums"]["estado_ascenso"]
+          forma: Database["public"]["Enums"]["forma_codigo"] | null
+          id: string
+          motivo: string | null
+          propuesto_por: string
+          rango: Database["public"]["Enums"]["rango_alumno"] | null
+          resuelta_en: string | null
+          resuelta_por: string | null
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          alumno_id: string
+          antes?: Json | null
+          creada_en?: string
+          despues?: Json | null
+          estado?: Database["public"]["Enums"]["estado_ascenso"]
+          forma?: Database["public"]["Enums"]["forma_codigo"] | null
+          id?: string
+          motivo?: string | null
+          propuesto_por: string
+          rango?: Database["public"]["Enums"]["rango_alumno"] | null
+          resuelta_en?: string | null
+          resuelta_por?: string | null
+          tipo: string
+        }
+        Update: {
+          alumno_id?: string
+          antes?: Json | null
+          creada_en?: string
+          despues?: Json | null
+          estado?: Database["public"]["Enums"]["estado_ascenso"]
+          forma?: Database["public"]["Enums"]["forma_codigo"] | null
+          id?: string
+          motivo?: string | null
+          propuesto_por?: string
+          rango?: Database["public"]["Enums"]["rango_alumno"] | null
+          resuelta_en?: string | null
+          resuelta_por?: string | null
+          tipo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "propuestas_ascenso_alumno_id_fkey"
+            columns: ["alumno_id"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "propuestas_ascenso_propuesto_por_fkey"
+            columns: ["propuesto_por"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "propuestas_ascenso_resuelta_por_fkey"
+            columns: ["resuelta_por"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sesiones: {
         Row: {
           clase_id: string
@@ -844,6 +972,14 @@ export type Database = {
         Args: { p_activa: boolean; p_id: string }
         Returns: undefined
       }
+      ajustar_nivel: {
+        Args: {
+          p_alumno: string
+          p_formas: Database["public"]["Enums"]["forma_codigo"][]
+          p_rango: Database["public"]["Enums"]["rango_alumno"]
+        }
+        Returns: undefined
+      }
       ajustar_saldo: {
         Args: {
           p_alumno: string
@@ -864,6 +1000,7 @@ export type Database = {
         Args: { p_academia: string; p_fecha: string; p_nombre?: string }
         Returns: string
       }
+      aprobar_ascenso: { Args: { p_id: string }; Returns: undefined }
       aprobar_cambio: { Args: { p_id: string }; Returns: undefined }
       aprobar_cuenta: { Args: { p_id: string }; Returns: undefined }
       apuntadas_pendientes: {
@@ -871,6 +1008,27 @@ export type Database = {
         Returns: number
       }
       apuntarse_recuperacion: { Args: { p_sesion: string }; Returns: undefined }
+      arma_de: {
+        Args: { p: Database["public"]["Enums"]["forma_codigo"] }
+        Returns: string
+      }
+      ascensos_visibles: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          alumno_id: string
+          alumno_nombre: string
+          creada_en: string
+          estado: Database["public"]["Enums"]["estado_ascenso"]
+          forma: Database["public"]["Enums"]["forma_codigo"]
+          id: string
+          motivo: string
+          propuesto_nombre: string
+          propuesto_por: string
+          rango: Database["public"]["Enums"]["rango_alumno"]
+          resuelta_en: string
+          tipo: string
+        }[]
+      }
       asignar_sustituto: {
         Args: { p_sesion: string; p_sustituto: string }
         Returns: undefined
@@ -894,6 +1052,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      cancelar_ascenso: { Args: { p_id: string }; Returns: undefined }
       cancelar_aviso: { Args: { p_sesion: string }; Returns: undefined }
       cancelar_cambio: { Args: Record<PropertyKey, never>; Returns: undefined }
       cancelar_sesion: {
@@ -903,6 +1062,10 @@ export type Database = {
       conceder_recuperable: {
         Args: { p_alumno: string; p_motivo: string; p_sesion: string }
         Returns: undefined
+      }
+      conjunto_formas_valido: {
+        Args: { p_formas: Database["public"]["Enums"]["forma_codigo"][] }
+        Returns: boolean
       }
       crear_academia: {
         Args: { p_ciudad: string; p_nombre: string }
@@ -968,6 +1131,22 @@ export type Database = {
         Args: { p_escribir: boolean; p_sesion: string }
         Returns: boolean
       }
+      fijar_nivel: {
+        Args: {
+          p_alumno: string
+          p_formas: Database["public"]["Enums"]["forma_codigo"][]
+          p_rango: Database["public"]["Enums"]["rango_alumno"]
+        }
+        Returns: undefined
+      }
+      forma_previa: {
+        Args: { p: Database["public"]["Enums"]["forma_codigo"] }
+        Returns: Database["public"]["Enums"]["forma_codigo"]
+      }
+      formas_de: {
+        Args: { p_alumno: string }
+        Returns: Database["public"]["Enums"]["forma_codigo"][]
+      }
       generar_sesiones_clase: {
         Args: { p_clase: string; p_desde: string }
         Returns: number
@@ -976,6 +1155,7 @@ export type Database = {
         Args: {
           p_academia: string
           p_dia: number
+          p_forma: Database["public"]["Enums"]["forma_codigo"]
           p_hora: string
           p_id: string
           p_nombre: string
@@ -1024,6 +1204,16 @@ export type Database = {
         Args: { p_alumno: string; p_clase: string; p_desde?: string }
         Returns: string
       }
+      niveles_visibles: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          academia_id: string
+          alumno_id: string
+          formas: Database["public"]["Enums"]["forma_codigo"][]
+          nombre: string
+          rango: Database["public"]["Enums"]["rango_alumno"]
+        }[]
+      }
       normalizar_telefono: { Args: { p_telefono: string }; Returns: string }
       obtener_lista: {
         Args: { p_sesion: string }
@@ -1046,10 +1236,28 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      proponer_ascenso: {
+        Args: {
+          p_alumno: string
+          p_forma?: Database["public"]["Enums"]["forma_codigo"]
+          p_rango?: Database["public"]["Enums"]["rango_alumno"]
+          p_tipo: string
+        }
+        Returns: string
+      }
       puede_gestionar: { Args: { p_objetivo: string }; Returns: boolean }
+      puede_resolver_ascenso: { Args: { p_alumno: string }; Returns: boolean }
       puede_resolver_cambio: { Args: { p_objetivo: string }; Returns: boolean }
       quitar_festivo: { Args: { p_festivo: string }; Returns: undefined }
+      rango_de: {
+        Args: { p_alumno: string }
+        Returns: Database["public"]["Enums"]["rango_alumno"]
+      }
       reactivar_cuenta: { Args: { p_id: string }; Returns: undefined }
+      rechazar_ascenso: {
+        Args: { p_id: string; p_motivo?: string }
+        Returns: undefined
+      }
       rechazar_cambio: {
         Args: { p_id: string; p_motivo?: string }
         Returns: undefined
@@ -1120,16 +1328,38 @@ export type Database = {
         Args: { p_nacimiento: string; p_nombre: string; p_telefono: string }
         Returns: string
       }
+      transicion_forma: {
+        Args: {
+          p_destino: Database["public"]["Enums"]["forma_codigo"]
+          p_formas: Database["public"]["Enums"]["forma_codigo"][]
+        }
+        Returns: Database["public"]["Enums"]["forma_codigo"][]
+      }
       volver_a_solicitar: {
         Args: Record<PropertyKey, never>
         Returns: undefined
       }
     }
     Enums: {
+      estado_ascenso: "pendiente" | "aprobada" | "rechazada" | "cancelada"
       estado_asistencia: "presente" | "ausente"
       estado_cuenta: "pendiente" | "activo" | "rechazado" | "desactivado"
       estado_sesion: "activa" | "cancelada"
       estado_solicitud: "pendiente" | "aprobada" | "rechazada" | "cancelada"
+      forma_codigo:
+        | "F1"
+        | "F2"
+        | "Ypsilon"
+        | "F3L"
+        | "F4L"
+        | "F5L"
+        | "F3S"
+        | "F4S"
+        | "F5S"
+        | "F3D"
+        | "F4D"
+        | "F5D"
+      rango_alumno: "novizzio" | "iniziato" | "academico" | "cavaliere"
       rol_usuario: "rector" | "dean" | "profesor" | "alumno"
       tipo_asistencia: "regular" | "recuperacion"
       tipo_movimiento:
@@ -1269,10 +1499,26 @@ export const Constants = {
   },
   public: {
     Enums: {
+      estado_ascenso: ["pendiente", "aprobada", "rechazada", "cancelada"],
       estado_asistencia: ["presente", "ausente"],
       estado_cuenta: ["pendiente", "activo", "rechazado", "desactivado"],
       estado_sesion: ["activa", "cancelada"],
       estado_solicitud: ["pendiente", "aprobada", "rechazada", "cancelada"],
+      forma_codigo: [
+        "F1",
+        "F2",
+        "Ypsilon",
+        "F3L",
+        "F4L",
+        "F5L",
+        "F3S",
+        "F4S",
+        "F5S",
+        "F3D",
+        "F4D",
+        "F5D",
+      ],
+      rango_alumno: ["novizzio", "iniziato", "academico", "cavaliere"],
       rol_usuario: ["rector", "dean", "profesor", "alumno"],
       tipo_asistencia: ["regular", "recuperacion"],
       tipo_movimiento: [

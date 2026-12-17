@@ -42,6 +42,12 @@ export function seccionesDe(rol: Rol): Seccion[] {
         icono: 'lista',
         ayuda: 'Marca presentes y ausentes',
       },
+      {
+        ruta: '/niveles',
+        texto: 'Niveles',
+        icono: 'niveles',
+        ayuda: 'Formas, rangos y exámenes',
+      },
       { ruta: '/reportes', texto: 'Reportes', icono: 'reportes', ayuda: 'Descarga CSV y PDF' },
     )
   }

@@ -12,6 +12,7 @@ export type Icono =
   | 'periodos'
   | 'asistencia'
   | 'recuperar'
+  | 'niveles'
 
 const TRAZOS: Record<Icono, string[]> = {
   inicio: ['M3 10.5 12 3l9 7.5', 'M5 9.5V21h14V9.5', 'M10 21v-6h4v6'],
@@ -39,6 +40,7 @@ const TRAZOS: Record<Icono, string[]> = {
   periodos: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18', 'M12 7v5l3 2'],
   asistencia: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18', 'm8 12 3 3 5-6'],
   recuperar: ['M3 12a9 9 0 1 0 3-6.7', 'M3 4v5h5'],
+  niveles: ['M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10', 'M8.5 13.5 7 21l5-3 5 3-1.5-7.5'],
 }
 
 export function IconoSeccion({

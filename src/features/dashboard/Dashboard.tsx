@@ -4,11 +4,13 @@ import { useEffect, useMemo, useState } from 'react'
 import { useAuth } from '../../lib/auth/contexto'
 import { supabase } from '../../lib/supabase/cliente'
 import { NULO } from '../../lib/supabase/rpc'
-import { resumenAlumno, type FilaAsistencia } from '../../domain/dashboard'
+import { filtrarPorRango, resumenAlumno, type FilaAsistencia } from '../../domain/dashboard'
 import type { Movimiento } from '../../domain/saldo'
 import type { Matricula } from '../../domain/suscripcion'
 import { compararAcademias } from '../../domain/comparativa'
 import { DetalleAlumno } from './DetalleAlumno'
+import { AsistenciaPorForma } from './AsistenciaPorForma'
+import { asistenciaPorForma, type Forma } from '../../domain/formas'
 
 type Periodo = { id: string; nombre: string; inicio: string; fin: string }
 type Alumno = { id: string; nombre: string; academia_id: string | null }
@@ -33,6 +35,8 @@ export function Dashboard() {
   const [matriculas, setMatriculas] = useState<(Matricula & { alumno_id: string })[]>([])
   const [filas, setFilas] = useState<FilaRpc[]>([])
   const [movs, setMovs] = useState<MovRow[]>([])
+  const [formasClase, setFormasClase] = useState<Map<string, Forma | null>>(new Map())
+  const [formasAlumno, setFormasAlumno] = useState<Map<string, Forma[]>>(new Map())
   const [abierto, setAbierto] = useState<string | null>(null)
   const [cargando, setCargando] = useState(true)
   const [version, setVersion] = useState(0)
@@ -78,6 +82,12 @@ export function Dashboard() {
           hasta: m.hasta,
         })),
       )
+      const [cl, ni] = await Promise.all([
+        supabase.from('clases').select('id, forma'),
+        supabase.rpc('niveles_visibles'),
+      ])
+      setFormasClase(new Map((cl.data ?? []).map((c) => [c.id, c.forma])))
+      setFormasAlumno(new Map((ni.data ?? []).map((n) => [n.alumno_id, n.formas])))
       const d = await supabase.rpc('dashboard_asistencias', {
         p_periodo: periodoId,
         p_academia: academia || NULO,
@@ -121,6 +131,34 @@ export function Dashboard() {
       }),
     }))
   }, [alumnos, matriculas, filas, movs, periodo, periodoId, desde, hasta])
+
+  const porForma = useMemo(() => {
+    const delAlumnado = new Set(alumnos.map((a) => a.id))
+    return asistenciaPorForma({
+      filas: filtrarPorRango(
+        filas.filter((f) => delAlumnado.has(f.alumno_id)),
+        desde || undefined,
+        hasta || undefined,
+      ).map((f) => ({
+        alumnoId: f.alumno_id,
+        claseId: f.clase_id,
+        fecha: f.fecha,
+        tipo: f.tipo,
+        estado: f.estado,
+        conAviso: f.con_aviso,
+      })),
+      matriculas: matriculas
+        .filter((m) => delAlumnado.has(m.alumno_id))
+        .map((m) => ({
+          alumnoId: m.alumno_id,
+          claseId: m.claseId,
+          desde: m.desde,
+          hasta: m.hasta,
+        })),
+      claseDe: formasClase,
+      formasAlumno,
+    })
+  }, [alumnos, filas, matriculas, formasClase, formasAlumno, desde, hasta])
 
   const comparativa = useMemo(
     () =>
@@ -228,6 +266,8 @@ export function Dashboard() {
           </ul>
         </div>
       ) : null}
+
+      {!cargando ? <AsistenciaPorForma datos={porForma} /> : null}
 
       {cargando ? <p className="text-tinta-suave">Cargando…</p> : null}
       {!cargando && resumenes.length === 0 ? (
