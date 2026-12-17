@@ -1,7 +1,7 @@
 import { SesionesAsistencia } from '../features/asistencia/Sesiones'
 import { InvitadosSinApuntar } from '../features/asistencia/InvitadosSinApuntar'
 import { Alumnos } from '../features/alumnos/Alumnos'
-import { Cuentas, Pendientes } from '../features/personas/Personas'
+import { Equipo, Pendientes } from '../features/personas/Personas'
 import { Clases } from '../features/clases/Clases'
 import { Festivos } from '../features/festivos/Festivos'
 import { Dashboard } from '../features/dashboard/Dashboard'
@@ -35,7 +35,7 @@ export function PaginaPersonas() {
       titulo="Personas"
       pestanas={[
         { id: 'alumnos', texto: 'Alumnos', contenido: <Alumnos /> },
-        { id: 'cuentas', texto: 'Cuentas', contenido: <Cuentas /> },
+        { id: 'equipo', texto: 'Equipo', contenido: <Equipo /> },
         { id: 'pendientes', texto: 'Pendientes', contenido: <Pendientes /> },
       ]}
     />

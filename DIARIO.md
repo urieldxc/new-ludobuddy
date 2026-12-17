@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-17 · impl · Spec 010 T8 (TDD): pestaña Alumnos con todas las cuentas (activas y desactivadas), buscador, filtro de estado, ficha desplegable y Desactivar/Reactivar; pestaña Equipo (profesores, Deans y Rectores) con buscador y filtros; BarraFiltros compartida. Cuentas sustituida por Equipo. 307 tests. Vista en navegador con datos reales (Dean trueno, escritorio y móvil).
 - 2026-12-17 · impl · Spec 010 T7 (TDD): FichaAlumno (datos y tutor, nivel con Ajustar nivel, clases y suscripción, Ludosport+ y federado, cambio de academia del Rector, asistencia y baja). Aún sin enlazar en la lista (T8). 293 tests. El fallo intermitente de los tests ('no tests') se arregló borrando node_modules/.vite: era caché obsoleta.
 - 2026-12-17 · impl · Spec 010 T6 (TDD): domain/personas.ts con filtrarPersonas (texto sin tildes ni mayúsculas, estado y academia, combinables). 8 tests.
 - 2026-12-17 · impl · Spec 010 fase 1 completa (T5): recorrido con agent-browser como Dean (escritorio claro, móvil claro y oscuro, menú lateral móvil, pestañas y redirecciones). Sin ver en navegador los menús de Rector y profesor (sin credenciales): los cubren los tests.

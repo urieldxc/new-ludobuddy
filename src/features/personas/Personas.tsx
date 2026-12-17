@@ -7,8 +7,8 @@ import { Avatar } from '../../ui/Avatar'
 import { ROL_ETIQUETA } from '../../ui/roles'
 import { CambiosPendientes } from './CambiosPendientes'
 import { Etiqueta, Fila, Tabla } from '../../ui/Tabla'
-import { NivelAlumno } from '../../ui/InsigniaForma'
-import { useNiveles } from '../../lib/niveles/useNiveles'
+import { filtrarPersonas, type FiltroPersonas } from '../../domain/personas'
+import { BarraFiltros } from './BarraFiltros'
 import { AscensosPendientes } from '../niveles/AscensosPendientes'
 
 type Tutor = { alumno_id: string; nombre: string; contacto: string }
@@ -106,35 +106,37 @@ export function Pendientes() {
   )
 }
 
-/** Pestaña Cuentas: todas las cuentas ya resueltas, con su estado. */
-export function Cuentas() {
-  const { personas, academias, error, accion } = usePersonas()
-  const { niveles } = useNiveles()
-  const resto = (personas ?? []).filter((p) => p.estado !== 'pendiente')
+/** Pestaña Equipo: cuentas de profesores, Deans y Rectores ya resueltas, con búsqueda y filtros. */
+export function Equipo() {
+  const { yo, personas, academias, error, accion } = usePersonas()
+  const [filtro, setFiltro] = useState<FiltroPersonas>({})
+  const equipo = (personas ?? []).filter((p) => p.rol !== 'alumno' && p.estado !== 'pendiente')
+  const visibles = filtrarPersonas(equipo, filtro)
+  const listaAcademias =
+    yo?.rol === 'rector'
+      ? Object.entries(academias).map(([id, nombre]) => ({ id, nombre }))
+      : undefined
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
       <Aviso error={error} />
-      {personas && resto.length === 0 ? (
-        <p className="text-tinta-suave">Aún no hay cuentas.</p>
+      <BarraFiltros filtro={filtro} onCambio={setFiltro} academias={listaAcademias} />
+      {personas && equipo.length === 0 ? (
+        <p className="text-tinta-suave">Aún no hay profesores ni Deans.</p>
       ) : null}
-      {resto.length > 0 ? (
+      {equipo.length > 0 && visibles.length === 0 ? (
+        <p className="text-tinta-suave">Ninguna cuenta coincide con la búsqueda.</p>
+      ) : null}
+      {visibles.length > 0 ? (
         <Tabla
           columnas={['Nombre', 'Rol', 'Academia', 'Estado', '']}
           rejilla="sm:grid-cols-[minmax(0,2fr)_1fr_1fr_1fr_8rem]"
         >
-          {resto.map((p) => (
+          {visibles.map((p) => (
             <Fila key={p.id}>
               <div className="flex min-w-0 items-center gap-3">
                 <Avatar nombre={p.nombre} rol={p.rol} className="size-9" />
-                <div className="min-w-0">
-                  <p className="truncate font-bold">{p.nombre}</p>
-                  {niveles.get(p.id) ? (
-                    <div className="mt-1">
-                      <NivelAlumno {...niveles.get(p.id)!} />
-                    </div>
-                  ) : null}
-                </div>
+                <p className="truncate font-bold">{p.nombre}</p>
               </div>
               <span className="text-sm">{ROL_ETIQUETA[p.rol]}</span>
               <span className="truncate text-sm text-tinta-suave">

@@ -41,7 +41,7 @@ La pestaña `cuentas` es provisional: en la fase 2 se divide en Alumnos y Equipo
 
 - **Ficha** (`features/alumnos/FichaAlumno.tsx`): panel que se abre al pulsar un alumno, como el detalle del dashboard. Secciones: datos personales y tutor (lectura permitida al Dean y al Rector por las políticas actuales), nivel con "Ajustar nivel" (reutiliza `Ajuste`, R7), matrículas, Ludosport+ y federado, asistencia y recuperaciones (reutiliza `DetalleAlumno`) y baja. Se retiran de la fila de la lista los controles que pasan a la ficha.
 - **Lista de alumnos y Equipo:** la pestaña Alumnos pasa a listar también las cuentas no activas, con su estado y "Desactivar/Reactivar" (R12); Equipo muestra las cuentas de profesores y Deans, y sustituye a `cuentas`.
-- **Búsqueda (R11):** `domain/personas.ts` con `filtrarPersonas` (texto sin distinguir mayúsculas ni tildes, estado y academia), usado por Alumnos y Equipo. El Rector sigue eligiendo academia con el selector actual, que ahora admite "Todas".
+- **Búsqueda (R11):** `domain/personas.ts` con `filtrarPersonas` (texto sin distinguir mayúsculas ni tildes, estado y academia), usado por Alumnos y Equipo. En Alumnos el Rector sigue eligiendo una academia con el selector actual (la carga CSV y las matrículas necesitan una concreta); en Equipo, donde se ven cuentas de todas las academias, el filtro de academia va en la barra de filtros. Ajustado al implementar la T8.
 - **Pendientes unificado y contador (R9, R10):** un contexto en el `Shell` calcula cuántas altas, cambios de datos y ascensos puede resolver el usuario, con las lecturas que ya hacen esas pantallas, y se recarga al resolver cualquiera. El menú pinta el número junto a Personas solo si es mayor que cero.
 
 ## Pruebas
