@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-17 · impl · Spec 010 fase 1 completa (T5): recorrido con agent-browser como Dean (escritorio claro, móvil claro y oscuro, menú lateral móvil, pestañas y redirecciones). Sin ver en navegador los menús de Rector y profesor (sin credenciales): los cubren los tests.
 - 2026-12-17 · impl · Spec 010 T4 (TDD): Niveles se reparte en AscensosPendientes (pestaña Pendientes), AjusteNivel (botón Ajustar nivel en Alumnos) y MisAlumnos (profesor); useNiveles incluye el nombre. 273 tests. Visto en navegador: Pendientes del Dean; MisAlumnos y Ajustar nivel solo con tests (sin profesor ni alumnos activos de prueba).
 - 2026-12-17 · impl · Spec 010 T3: contenedores con pestañas (app/paginas.tsx), rutas nuevas y redirecciones de las antiguas; Personas se divide en Pendientes y Cuentas. Ajuste de spec: el profesor conserva Reportes como pestaña de Pasar lista. Hasta T4 el Dean no ve aún los ascensos pendientes ni Ajustar nivel. 268 tests.
 - 2026-12-17 · impl · Spec 010 T2 (TDD): ui/Pestanas.tsx con PaginaConPestanas y usePestana (pestaña en ?pestana=, barra con desplazamiento horizontal, sin barra con una sola pestaña). 266 tests.
