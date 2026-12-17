@@ -114,3 +114,24 @@ describe('Alumnos (spec 010, R6, R11 y R12)', () => {
     expect(rpc).toHaveBeenCalledWith('reactivar_cuenta', { p_id: 'a2' })
   })
 })
+
+describe('Alumnos: la importación es secundaria', () => {
+  it('la carga CSV está oculta hasta pedirla con el botón', async () => {
+    render(<Alumnos />)
+    const u = userEvent.setup()
+    await screen.findByText('Daniel Gil Herrera')
+    expect(screen.queryByText('Carga CSV')).not.toBeInTheDocument()
+    await u.click(screen.getByRole('button', { name: 'Importar CSV' }))
+    expect(screen.getByText('Carga CSV')).toBeInTheDocument()
+    await u.click(screen.getByRole('button', { name: 'Cerrar importación' }))
+    expect(screen.queryByText('Carga CSV')).not.toBeInTheDocument()
+  })
+
+  it('muestra cuántos alumnos hay y cuántos coinciden con el filtro', async () => {
+    render(<Alumnos />)
+    await screen.findByText('Daniel Gil Herrera')
+    expect(screen.getByText('3 alumnos')).toBeInTheDocument()
+    await userEvent.setup().type(screen.getByRole('searchbox'), 'gil')
+    expect(screen.getByText('2 de 3 alumnos')).toBeInTheDocument()
+  })
+})

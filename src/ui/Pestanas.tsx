@@ -40,7 +40,7 @@ export function PaginaConPestanas({
         <div
           role="tablist"
           aria-label={titulo}
-          className="-mx-1 flex max-w-full gap-1 overflow-x-auto border-b border-linea px-1"
+          className="flex max-w-full gap-1 overflow-x-auto overflow-y-hidden shadow-[inset_0_-2px_0_var(--color-linea)]"
         >
           {pestanas.map((p) => (
             <button
@@ -51,7 +51,7 @@ export function PaginaConPestanas({
               aria-selected={p.id === activa}
               aria-controls={`panel-${p.id}`}
               onClick={() => elegir(p.id)}
-              className={`-mb-px shrink-0 whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-bold transition-colors ${
+              className={`shrink-0 whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-bold transition-colors ${
                 p.id === activa
                   ? 'border-acento text-acento'
                   : 'border-transparent text-tinta-suave hover:text-tinta'

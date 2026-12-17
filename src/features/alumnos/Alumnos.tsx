@@ -37,6 +37,7 @@ export function Alumnos() {
   const [error, setError] = useState('')
   const [filtro, setFiltro] = useState<FiltroPersonas>({})
   const [abierto, setAbierto] = useState<string | null>(null)
+  const [importando, setImportando] = useState(false)
   const { niveles, recargar: recargarNiveles } = useNiveles()
 
   const cargar = useCallback(async () => {
@@ -110,19 +111,38 @@ export function Alumnos() {
   return (
     <section className="flex max-w-4xl flex-col gap-6">
       {selector}
-      {academiaId ? (
+      {error ? (
+        <p role="alert" className="font-semibold text-error">
+          {error}
+        </p>
+      ) : null}
+      <div className="flex flex-wrap items-end gap-3">
+        <div className="min-w-0 flex-1">
+          <BarraFiltros filtro={filtro} onCambio={setFiltro} />
+        </div>
+        <Button
+          variant="secondary"
+          className="min-h-11"
+          aria-expanded={importando}
+          onPress={() => setImportando((v) => !v)}
+        >
+          {importando ? 'Cerrar importación' : 'Importar CSV'}
+        </Button>
+      </div>
+      {importando && academiaId ? (
         <CargaCsv
           academiaId={academiaId}
           clases={clases.map((c) => c.nombre)}
           onImportado={() => void cargar()}
         />
       ) : null}
-      {error ? (
-        <p role="alert" className="font-semibold text-error">
-          {error}
+      {alumnos.length > 0 ? (
+        <p className="-mb-3 text-sm text-tinta-suave">
+          {visibles.length === alumnos.length
+            ? `${alumnos.length} ${alumnos.length === 1 ? 'alumno' : 'alumnos'}`
+            : `${visibles.length} de ${alumnos.length} alumnos`}
         </p>
       ) : null}
-      <BarraFiltros filtro={filtro} onCambio={setFiltro} />
       {alumnos.length === 0 ? (
         <p className="text-tinta-suave">No hay alumnos en esta academia.</p>
       ) : visibles.length === 0 ? (
@@ -152,7 +172,7 @@ export function Alumnos() {
                   <span className="flex gap-2 sm:justify-self-end">
                     <Button
                       size="sm"
-                      variant="outline"
+                      variant="secondary"
                       aria-expanded={abierto === al.id}
                       onPress={() => setAbierto(abierto === al.id ? null : al.id)}
                     >

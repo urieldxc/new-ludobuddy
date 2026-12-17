@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from 'react'
+import { useRef, useState, type ChangeEvent } from 'react'
 import { Button } from '@heroui/react'
 import { supabase } from '../../lib/supabase/cliente'
 import { hoyMadrid } from '../../lib/supabase/rpc'
@@ -21,9 +21,12 @@ export function CargaCsv({
   const [aviso, setAviso] = useState('')
   const [enviando, setEnviando] = useState(false)
   const [envios, setEnvios] = useState<Envio[] | null>(null)
+  const entrada = useRef<HTMLInputElement>(null)
+  const [nombreArchivo, setNombreArchivo] = useState('')
 
   async function elegir(e: ChangeEvent<HTMLInputElement>) {
     const archivo = e.target.files?.[0]
+    setNombreArchivo(archivo?.name ?? '')
     setEnvios(null)
     setResultado(null)
     setAviso('')
@@ -64,19 +67,29 @@ export function CargaCsv({
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl bg-superficie p-4">
-      <h2 className="text-xl font-bold">Cargar alumnos desde CSV</h2>
+    <div className="flex flex-col gap-3 rounded-2xl border border-linea bg-superficie p-5">
+      <h2 className="text-lg font-bold">Importar alumnos desde CSV</h2>
       <p className="text-sm text-tinta-suave">
         Columnas: nombre, correo y nacimiento (AAAA-MM-DD) son obligatorias. Opcionales: teléfono,
         clases (separadas por «;») y, para menores de 18, tutor_nombre, tutor_contacto y
         tutor_consentimiento (sí). Cada alumno recibe un enlace para elegir su contraseña.
       </p>
       <input
+        ref={entrada}
         type="file"
         accept=".csv,text/csv"
         aria-label="Archivo CSV"
+        className="sr-only"
         onChange={(e) => void elegir(e)}
       />
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant="secondary" onPress={() => entrada.current?.click()}>
+          Elegir archivo CSV
+        </Button>
+        <span className="text-sm text-tinta-suave">
+          {nombreArchivo || 'Ningún archivo elegido'}
+        </span>
+      </div>
       {aviso ? (
         <p role="alert" className="text-sm font-semibold text-error">
           {aviso}

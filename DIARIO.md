@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+2026-12-17 · ajuste · Personas > Alumnos: importar CSV pasa a botón secundario con panel desplegable, botones de fila rellenos (secondary) y de contorno con más contraste, y se elimina el scroll fantasma de las pestañas (Pestanas.tsx, Alumnos.tsx, CargaCsv.tsx, index.css)
 - 2026-12-17 · fix · Spec 010: marcadas como hechas T3, T5 y T10 en tasks.md (el marcador no las había detectado).
 - 2026-12-17 · impl · Spec 010 completa (T10): recorrido de la fase 2 con agent-browser como Dean (Alumnos con ficha en escritorio claro y móvil, filtros, Equipo, Pendientes con contador). 312 tests, build y formato en verde. Sin ver en navegador: menús de Rector y profesor, flujo del profesor y escritura del buscador (cubiertos por tests).
 - 2026-12-17 · impl · Spec 010 T9 (TDD): contador de pendientes junto a Personas en el menú (lib/pendientes, ui/ContadorPendientes): altas + cambios de datos + ascensos, sin número si es 0, solo Dean y Rector; se recalcula al cambiar de pantalla y al resolver. La pestaña Pendientes ya tenía los tres bloques. 312 tests.

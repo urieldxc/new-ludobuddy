@@ -123,3 +123,12 @@ h3 {
   --accent: var(--color-acento);
   --accent-foreground: #fff;
 }
+
+/* Los botones de contorno de HeroUI usan un borde casi invisible: se refuerza para que se vean como botones. */
+.button--outline {
+  border-color: color-mix(in srgb, var(--color-tinta) 30%, transparent);
+  background: var(--color-superficie);
+}
+.button--outline:hover {
+  border-color: var(--color-tinta-suave);
+}
