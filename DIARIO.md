@@ -3,6 +3,8 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+2026-12-17 · spec · Spec 011 aprobada con plan y tareas T1-T5 (solo frontend, calendario semanal propio sin librería)
+2026-12-17 · spec · Spec 011 (calendario semanal en Clases y Pasar lista de hoy con 'Ver como lista') en borrador (specs/011-calendario-semanal/spec.md)
 2026-12-17 · ajuste · Personas > Alumnos: importar CSV pasa a botón secundario con panel desplegable, botones de fila rellenos (secondary) y de contorno con más contraste, y se elimina el scroll fantasma de las pestañas (Pestanas.tsx, Alumnos.tsx, CargaCsv.tsx, index.css)
 - 2026-12-17 · fix · Spec 010: marcadas como hechas T3, T5 y T10 en tasks.md (el marcador no las había detectado).
 - 2026-12-17 · impl · Spec 010 completa (T10): recorrido de la fase 2 con agent-browser como Dean (Alumnos con ficha en escritorio claro y móvil, filtros, Equipo, Pendientes con contador). 312 tests, build y formato en verde. Sin ver en navegador: menús de Rector y profesor, flujo del profesor y escritura del buscador (cubiertos por tests).
