@@ -10,6 +10,7 @@ import { Etiqueta, Fila, Tabla } from '../../ui/Tabla'
 import { filtrarPersonas, type FiltroPersonas } from '../../domain/personas'
 import { BarraFiltros } from './BarraFiltros'
 import { AscensosPendientes } from '../niveles/AscensosPendientes'
+import { usePendientes } from '../../lib/pendientes/pendientes'
 
 type Tutor = { alumno_id: string; nombre: string; contacto: string }
 const ETIQUETA_ESTADO: Record<EstadoCuenta, string> = {
@@ -73,7 +74,12 @@ function Aviso({ error }: { error: string }) {
 
 /** Pestaña Pendientes: altas por aprobar y cambios de datos. */
 export function Pendientes() {
-  const { yo, personas, tutores, academias, error, cargar, accion } = usePersonas()
+  const { yo, personas, tutores, academias, error, cargar, accion: resolver } = usePersonas()
+  const { recargar } = usePendientes()
+  const accion = async (...args: Parameters<typeof resolver>) => {
+    await resolver(...args)
+    recargar()
+  }
   const pendientes = (personas ?? []).filter((p) => p.estado === 'pendiente')
 
   return (
@@ -99,9 +105,17 @@ export function Pendientes() {
         </ul>
       </div>
 
-      {yo ? <CambiosPendientes yoId={yo.id} onResuelto={() => void cargar()} /> : null}
+      {yo ? (
+        <CambiosPendientes
+          yoId={yo.id}
+          onResuelto={() => {
+            void cargar()
+            recargar()
+          }}
+        />
+      ) : null}
 
-      <AscensosPendientes />
+      <AscensosPendientes onCambio={recargar} />
     </div>
   )
 }

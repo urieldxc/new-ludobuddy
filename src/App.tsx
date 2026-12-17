@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { ProveedorAuth } from './lib/auth/ProveedorAuth'
 import { useAuth, type Rol } from './lib/auth/contexto'
 import { Shell } from './app/Shell'
+import { ProveedorPendientes } from './lib/pendientes/pendientes'
 import { Login } from './features/auth/Login'
 import { Registro } from './features/auth/Registro'
 import { Recuperar } from './features/auth/Recuperar'
@@ -89,7 +90,9 @@ export default function App() {
         <Route
           element={
             <Privada>
-              <Shell />
+              <ProveedorPendientes>
+                <Shell />
+              </ProveedorPendientes>
             </Privada>
           }
         >

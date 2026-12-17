@@ -3,6 +3,7 @@ import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth, type Perfil } from '../lib/auth/contexto'
 import { Avatar } from '../ui/Avatar'
 import { BotonTema } from '../ui/BotonTema'
+import { ContadorPendientes } from '../ui/ContadorPendientes'
 import { IconoSeccion } from '../ui/IconoSeccion'
 import { ROL_COLOR, ROL_ETIQUETA } from '../ui/roles'
 import { seccionesDe } from './navegacion'
@@ -32,6 +33,7 @@ function Menu({ perfil }: { perfil: Perfil }) {
         <NavLink key={s.ruta} to={s.ruta} end={s.ruta === '/'} className={enlace}>
           <IconoSeccion icono={s.icono} />
           {s.texto}
+          {s.ruta === '/personas' ? <ContadorPendientes /> : null}
         </NavLink>
       ))}
     </nav>

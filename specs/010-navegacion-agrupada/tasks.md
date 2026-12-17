@@ -13,5 +13,5 @@
 - [x] T6 (TDD): `domain/personas.ts` con `filtrarPersonas`. Cubre R11, CA12.
 - [x] T7 (TDD): `FichaAlumno` con datos, nivel, matrículas, asistencia y baja. Cubre R6, R7, CA6, CA7.
 - [x] T8 (TDD): pestañas Alumnos (todas las cuentas, estado, buscador y filtros, abre la ficha) y Equipo. Cubre R11, R12.
-- [ ] T9 (TDD): contador de pendientes en el menú y pestaña Pendientes con sus tres bloques. Cubre R9, R10, CA10, CA11.
+- [x] T9 (TDD): contador de pendientes en el menú y pestaña Pendientes con sus tres bloques. Cubre R9, R10, CA10, CA11.
 - [ ] T10: recorrido con agent-browser de la fase 2, diario y cierre.
