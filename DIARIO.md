@@ -3,6 +3,8 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-17 · decisión · Spec 010 (navegación agrupada y ficha única del alumno, en 2 fases) redactada como borrador en la rama feature/010-navegacion-agrupada; Niveles desaparece como entrada (se promociona desde la ficha); 3 preguntas abiertas, pendiente de revisión.
+- 2026-12-17 · impl · Datos de prueba en producción (academia del fuego): 30 alumnos @seed.example.com (15 básicas, 15 avanzadas) y clases Forma 1, 2, 3L, 4L y 5L (supabase/seed/alumnos_prueba_fuego.sql).
 - 2026-12-17 · impl · Spec 009: las insignias de forma y rango se ven también en Personas y en Alumnos (lib/niveles/useNiveles.ts); en Personas solo las cuentas de alumnos activos.
 - 2026-12-17 · impl · Spec 009 completa (T8): Clases, Niveles (escritorio y móvil, oscuro; datos simulados con la red) y Dashboard revisados con agent-browser. Sin probar a mano: flujo del profesor y bloque por forma con datos reales (no hay profesor ni alumnos activos de prueba en la academia trueno); lo cubren los tests SQL y de componentes.
 - 2026-12-17 · impl · Spec 009 T5-T7: insignias (ui/InsigniaForma), forma en Clases, sección Niveles (profesor propone; Dean y Rector aprueban, rechazan y ajustan), Mi nivel en el perfil y bloque "Asistencia por forma" en el dashboard. 252 tests.
