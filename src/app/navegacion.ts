@@ -9,9 +9,11 @@ export interface Seccion {
   ayuda: string
 }
 
-/** Secciones del menú según el rol, en el orden en que se muestran. */
+/**
+ * Secciones del menú según el rol, en el orden en que se muestran (spec 010, R1).
+ * Lo que antes eran entradas sueltas son pestañas dentro de estas.
+ */
 export function seccionesDe(rol: Rol): Seccion[] {
-  const gestiona = rol === 'rector' || rol === 'dean'
   const s: Seccion[] = [{ ruta: '/', texto: 'Inicio', icono: 'inicio', ayuda: '' }]
   if (rol === 'alumno') {
     s.push(
@@ -34,66 +36,44 @@ export function seccionesDe(rol: Rol): Seccion[] {
         ayuda: 'Apúntate a recuperar clases',
       },
     )
-  } else {
-    s.push(
-      {
-        ruta: '/asistencia',
-        texto: 'Pasar lista',
-        icono: 'lista',
-        ayuda: 'Marca presentes y ausentes',
-      },
-      {
-        ruta: '/niveles',
-        texto: 'Niveles',
-        icono: 'niveles',
-        ayuda: 'Formas, rangos y exámenes',
-      },
-      { ruta: '/reportes', texto: 'Reportes', icono: 'reportes', ayuda: 'Descarga CSV y PDF' },
-    )
+    return s
   }
-  if (gestiona) {
-    s.push(
-      {
-        ruta: '/dashboard',
-        texto: 'Dashboard',
-        icono: 'dashboard',
-        ayuda: 'Asistencia de un vistazo',
-      },
-      {
-        ruta: '/personas',
-        texto: 'Personas',
-        icono: 'personas',
-        ayuda: 'Aprueba altas y gestiona roles',
-      },
-    )
-  }
-  if (rol === 'rector') {
+  s.push({
+    ruta: '/asistencia',
+    texto: 'Pasar lista',
+    icono: 'lista',
+    ayuda: 'Marca presentes y ausentes',
+  })
+  if (rol === 'profesor') {
     s.push({
-      ruta: '/academias',
-      texto: 'Academias',
-      icono: 'academias',
-      ayuda: 'Crea y edita academias',
+      ruta: '/mis-alumnos',
+      texto: 'Mis alumnos',
+      icono: 'niveles',
+      ayuda: 'Propón ascensos tras un examen',
     })
+    return s
   }
-  if (gestiona) {
-    s.push(
-      { ruta: '/clases', texto: 'Clases', icono: 'clases', ayuda: 'Horarios y sesiones' },
-      { ruta: '/alumnos', texto: 'Alumnos', icono: 'alumnos', ayuda: 'Altas y datos de alumnos' },
-      { ruta: '/festivos', texto: 'Festivos', icono: 'festivos', ayuda: 'Días sin clase' },
-      {
-        ruta: '/invitados',
-        texto: 'Pruebas',
-        icono: 'pruebas',
-        ayuda: 'Clases de prueba sin apuntar',
-      },
-    )
-  }
+  s.push(
+    {
+      ruta: '/personas',
+      texto: 'Personas',
+      icono: 'personas',
+      ayuda: 'Alumnos, equipo y aprobaciones',
+    },
+    { ruta: '/clases', texto: 'Clases', icono: 'clases', ayuda: 'Horarios, sesiones y festivos' },
+    {
+      ruta: '/seguimiento',
+      texto: 'Seguimiento',
+      icono: 'dashboard',
+      ayuda: 'Dashboard y reportes',
+    },
+  )
   if (rol === 'rector') {
     s.push({
-      ruta: '/periodos',
-      texto: 'Periodos',
-      icono: 'periodos',
-      ayuda: 'Temporadas y suscripciones',
+      ruta: '/ajustes',
+      texto: 'Ajustes',
+      icono: 'ajustes',
+      ayuda: 'Academias y periodos',
     })
   }
   return s
