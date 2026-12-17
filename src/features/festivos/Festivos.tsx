@@ -48,7 +48,6 @@ export function Festivos() {
 
   return (
     <section className="flex max-w-xl flex-col gap-6">
-      <h1 className="text-3xl font-bold">Festivos</h1>
       <p className="text-tinta-suave">
         Las sesiones de un festivo se cancelan solas; al quitarlo se reactivan.
       </p>

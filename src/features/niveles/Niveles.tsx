@@ -103,7 +103,7 @@ export function Niveles() {
 
   return (
     <section className="flex max-w-3xl flex-col gap-6">
-      <h1 className="text-3xl font-bold">Niveles</h1>
+      <h1 className="text-3xl font-bold">Mis alumnos</h1>
       <p className="text-tinta-suave">
         {gestiona
           ? 'Aprueba los exámenes que proponen los profesores o ajusta el nivel de un alumno.'

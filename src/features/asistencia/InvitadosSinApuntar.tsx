@@ -25,7 +25,7 @@ export function InvitadosSinApuntar() {
   }, [])
   return (
     <section className="flex max-w-4xl flex-col gap-4">
-      <h1 className="text-3xl font-bold">Clases de prueba sin apuntar</h1>
+      <h2 className="text-xl font-bold">Clases de prueba sin apuntar</h2>
       <p className="text-tinta-suave">Invitados que probaron una clase y aún no son alumnos.</p>
       {cargando ? <p className="text-tinta-suave">Cargando…</p> : null}
       {!cargando && filas.length === 0 ? (

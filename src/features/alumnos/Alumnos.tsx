@@ -93,7 +93,6 @@ export function Alumnos() {
 
   return (
     <section className="flex max-w-4xl flex-col gap-6">
-      <h1 className="text-3xl font-bold">Alumnos</h1>
       {selector}
       {academiaId ? (
         <CargaCsv

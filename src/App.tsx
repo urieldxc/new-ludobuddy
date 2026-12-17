@@ -9,22 +9,19 @@ import { NuevaContrasena } from './features/auth/NuevaContrasena'
 import { EstadoCuenta } from './features/auth/EstadoCuenta'
 import { Inicio } from './features/inicio/Inicio'
 import { MiPerfil } from './features/perfil/MiPerfil'
-import { Personas } from './features/personas/Personas'
-import { Academias } from './features/academias/Academias'
-import { Periodos } from './features/periodos/Periodos'
-import { Clases } from './features/clases/Clases'
 import { Niveles } from './features/niveles/Niveles'
 import { Sesiones } from './features/clases/Sesiones'
-import { Festivos } from './features/festivos/Festivos'
-import { Alumnos } from './features/alumnos/Alumnos'
 import { MisClases } from './features/asistencia/MisClases'
-import { SesionesAsistencia } from './features/asistencia/Sesiones'
 import { RecuperarClases } from './features/recuperaciones/Recuperar'
 import { MiAsistencia } from './features/seguimiento/MiAsistencia'
-import { Reportes } from './features/reportes/Reportes'
-import { Dashboard } from './features/dashboard/Dashboard'
 import { Lista } from './features/asistencia/Lista'
-import { InvitadosSinApuntar } from './features/asistencia/InvitadosSinApuntar'
+import {
+  PaginaAjustes,
+  PaginaAsistencia,
+  PaginaClases,
+  PaginaPersonas,
+  PaginaSeguimiento,
+} from './app/paginas'
 
 function Cargando() {
   return (
@@ -43,6 +40,13 @@ function Privada({ roles, children }: { roles?: Rol[]; children: React.ReactNode
   if (perfil.estado !== 'activo') return <EstadoCuenta />
   if (roles && !roles.includes(perfil.rol)) return <Navigate to="/" replace />
   return <>{children}</>
+}
+
+/** Enlace antiguo: lleva a su pestaña nueva, que puede depender del rol (spec 010, R2). */
+export function Redirigir({ a }: { a: string | ((rol: Rol) => string) }) {
+  const { perfil } = useAuth()
+  const destino = typeof a === 'string' ? a : perfil ? a(perfil.rol) : '/'
+  return <Navigate to={destino} replace />
 }
 
 /** Las pantallas de acceso redirigen si ya hay sesión. */
@@ -94,31 +98,15 @@ export default function App() {
             path="personas"
             element={
               <Privada roles={['rector', 'dean']}>
-                <Personas />
+                <PaginaPersonas />
               </Privada>
             }
           />
           <Route
-            path="academias"
+            path="ajustes"
             element={
               <Privada roles={['rector']}>
-                <Academias />
-              </Privada>
-            }
-          />
-          <Route
-            path="periodos"
-            element={
-              <Privada roles={['rector']}>
-                <Periodos />
-              </Privada>
-            }
-          />
-          <Route
-            path="niveles"
-            element={
-              <Privada roles={['profesor', 'dean', 'rector']}>
-                <Niveles />
+                <PaginaAjustes />
               </Privada>
             }
           />
@@ -126,7 +114,7 @@ export default function App() {
             path="clases"
             element={
               <Privada roles={['rector', 'dean']}>
-                <Clases />
+                <PaginaClases />
               </Privada>
             }
           />
@@ -139,50 +127,10 @@ export default function App() {
             }
           />
           <Route
-            path="festivos"
+            path="seguimiento"
             element={
               <Privada roles={['rector', 'dean']}>
-                <Festivos />
-              </Privada>
-            }
-          />
-          <Route
-            path="recuperaciones"
-            element={
-              <Privada roles={['alumno']}>
-                <RecuperarClases />
-              </Privada>
-            }
-          />
-          <Route
-            path="mi-asistencia"
-            element={
-              <Privada roles={['alumno']}>
-                <MiAsistencia />
-              </Privada>
-            }
-          />
-          <Route
-            path="reportes"
-            element={
-              <Privada roles={['profesor', 'dean', 'rector']}>
-                <Reportes />
-              </Privada>
-            }
-          />
-          <Route
-            path="dashboard"
-            element={
-              <Privada roles={['dean', 'rector']}>
-                <Dashboard />
-              </Privada>
-            }
-          />
-          <Route
-            path="mis-clases"
-            element={
-              <Privada roles={['alumno']}>
-                <MisClases />
+                <PaginaSeguimiento />
               </Privada>
             }
           />
@@ -190,7 +138,7 @@ export default function App() {
             path="asistencia"
             element={
               <Privada roles={['profesor', 'dean', 'rector']}>
-                <SesionesAsistencia />
+                <PaginaAsistencia />
               </Privada>
             }
           />
@@ -203,10 +151,34 @@ export default function App() {
             }
           />
           <Route
-            path="invitados"
+            path="mis-alumnos"
             element={
-              <Privada roles={['dean', 'rector']}>
-                <InvitadosSinApuntar />
+              <Privada roles={['profesor']}>
+                <Niveles />
+              </Privada>
+            }
+          />
+          <Route
+            path="mis-clases"
+            element={
+              <Privada roles={['alumno']}>
+                <MisClases />
+              </Privada>
+            }
+          />
+          <Route
+            path="mi-asistencia"
+            element={
+              <Privada roles={['alumno']}>
+                <MiAsistencia />
+              </Privada>
+            }
+          />
+          <Route
+            path="recuperaciones"
+            element={
+              <Privada roles={['alumno']}>
+                <RecuperarClases />
               </Privada>
             }
           />
@@ -218,12 +190,31 @@ export default function App() {
               </Privada>
             }
           />
+          {/* Rutas antiguas: llevan a la pestaña nueva (spec 010, R2). */}
+          <Route path="alumnos" element={<Redirigir a="/personas?pestana=alumnos" />} />
+          <Route path="festivos" element={<Redirigir a="/clases?pestana=festivos" />} />
+          <Route path="invitados" element={<Redirigir a="/asistencia?pestana=pruebas" />} />
+          <Route path="dashboard" element={<Redirigir a="/seguimiento?pestana=dashboard" />} />
           <Route
-            path="alumnos"
+            path="reportes"
             element={
-              <Privada roles={['rector', 'dean']}>
-                <Alumnos />
-              </Privada>
+              <Redirigir
+                a={(rol) =>
+                  rol === 'profesor'
+                    ? '/asistencia?pestana=reportes'
+                    : '/seguimiento?pestana=reportes'
+                }
+              />
+            }
+          />
+          <Route path="academias" element={<Redirigir a="/ajustes?pestana=academias" />} />
+          <Route path="periodos" element={<Redirigir a="/ajustes?pestana=periodos" />} />
+          <Route
+            path="niveles"
+            element={
+              <Redirigir
+                a={(rol) => (rol === 'profesor' ? '/mis-alumnos' : '/personas?pestana=pendientes')}
+              />
             }
           />
         </Route>

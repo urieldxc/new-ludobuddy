@@ -26,7 +26,7 @@ Pestañas dentro de cada entrada:
 
 | Entrada | Pestañas |
 | --- | --- |
-| Pasar lista | Sesiones; Pruebas (invitados sin apuntar) |
+| Pasar lista | Sesiones; Pruebas (invitados sin apuntar, Dean y Rector); Reportes (solo el profesor) |
 | Personas | Alumnos; Equipo (profesores y Deans); Pendientes |
 | Clases | Clases; Festivos |
 | Seguimiento | Dashboard; Reportes |
@@ -73,6 +73,10 @@ Pestañas dentro de cada entrada:
 ## Fuera de alcance
 
 Cambiar reglas de negocio o permisos, rediseñar el aspecto de las pantallas, buscador global de toda la app, notificaciones por correo, y cualquier cambio en la base de datos que no sea necesario para el contador de pendientes.
+
+## Ajuste posterior
+
+2026-12-17, al implementar la T3: el profesor exporta hoy la asistencia de sus clases desde Reportes (spec 006, HU1 y HU2) y el menú nuevo no le daba sitio. Se le añade la pestaña Reportes dentro de Pasar lista, sin entrada nueva en el menú. El Dean y el Rector siguen con Reportes en Seguimiento.
 
 ## Fases
 

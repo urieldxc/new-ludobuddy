@@ -12,7 +12,7 @@ Estado: aprobado (2026-12-17). Las referencias (R, CA, HU) son de `spec.md`. No 
 
 | Entrada (ruta) | Pestañas (valor de `pestana`) | Pantalla que contiene |
 | --- | --- | --- |
-| Pasar lista (`/asistencia`) | `sesiones`, `pruebas` (Dean y Rector) | `SesionesAsistencia`, `InvitadosSinApuntar` |
+| Pasar lista (`/asistencia`) | `sesiones`, `pruebas` (Dean y Rector), `reportes` (profesor) | `SesionesAsistencia`, `InvitadosSinApuntar`, `Reportes` |
 | Personas (`/personas`) | `alumnos`, `cuentas`, `pendientes` | `Alumnos`, `Personas` (cuentas), solicitudes + cambios de datos + ascensos |
 | Clases (`/clases`) | `clases`, `festivos` | `Clases`, `Festivos` |
 | Seguimiento (`/seguimiento`) | `dashboard`, `reportes` | `Dashboard`, `Reportes` |
@@ -23,7 +23,7 @@ La pestaña `cuentas` es provisional: en la fase 2 se divide en Alumnos y Equipo
 
 ### Redirecciones (R2, CA4)
 
-`/alumnos` → `/personas?pestana=alumnos`; `/festivos` → `/clases?pestana=festivos`; `/invitados` → `/asistencia?pestana=pruebas`; `/dashboard` y `/reportes` → `/seguimiento?pestana=…`; `/academias` y `/periodos` → `/ajustes?pestana=…`; `/niveles` → `/personas?pestana=pendientes` (Dean y Rector) o `/mis-alumnos` (profesor).
+`/alumnos` → `/personas?pestana=alumnos`; `/festivos` → `/clases?pestana=festivos`; `/invitados` → `/asistencia?pestana=pruebas`; `/dashboard` → `/seguimiento?pestana=dashboard`; `/reportes` → `/seguimiento?pestana=reportes` (o `/asistencia?pestana=reportes` para el profesor); `/academias` y `/periodos` → `/ajustes?pestana=…`; `/niveles` → `/personas?pestana=pendientes` (Dean y Rector) o `/mis-alumnos` (profesor).
 
 ### Menú (R1, R5)
 

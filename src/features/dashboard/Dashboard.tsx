@@ -172,7 +172,6 @@ export function Dashboard() {
 
   return (
     <section className="flex max-w-3xl flex-col gap-5">
-      <h1 className="text-3xl font-bold">Dashboard</h1>
       <div className="flex flex-wrap gap-4">
         <label className="flex flex-col gap-1.5 text-sm font-semibold">
           Periodo

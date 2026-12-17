@@ -19,13 +19,13 @@ const ETIQUETA_ESTADO: Record<EstadoCuenta, string> = {
 }
 const hoyISO = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' })
 
-export function Personas() {
+/** Cuentas y acciones sobre ellas; las usan las pestañas de Personas (spec 010). */
+function usePersonas() {
   const { perfil: yo } = useAuth()
   const [personas, setPersonas] = useState<Perfil[] | null>(null)
   const [tutores, setTutores] = useState<Record<string, Tutor>>({})
   const [academias, setAcademias] = useState<Record<string, string>>({})
   const [error, setError] = useState('')
-  const { niveles } = useNiveles()
 
   const cargar = useCallback(async () => {
     const [p, t, a] = await Promise.all([
@@ -59,18 +59,25 @@ export function Personas() {
     await cargar()
   }
 
+  return { yo, personas, tutores, academias, error, cargar, accion }
+}
+
+function Aviso({ error }: { error: string }) {
+  return error ? (
+    <p role="alert" className="font-semibold text-error">
+      {error}
+    </p>
+  ) : null
+}
+
+/** Pestaña Pendientes: altas por aprobar y cambios de datos. */
+export function Pendientes() {
+  const { yo, personas, tutores, academias, error, cargar, accion } = usePersonas()
   const pendientes = (personas ?? []).filter((p) => p.estado === 'pendiente')
-  const resto = (personas ?? []).filter((p) => p.estado !== 'pendiente')
 
   return (
-    <section className="flex flex-col gap-8">
-      <h1 className="text-3xl font-bold">Personas</h1>
-      {error ? (
-        <p role="alert" className="font-semibold text-error">
-          {error}
-        </p>
-      ) : null}
-
+    <div className="flex flex-col gap-8">
+      <Aviso error={error} />
       <div className="flex flex-col gap-3">
         <h2 className="text-xl font-bold">Solicitudes pendientes</h2>
         {personas && pendientes.length === 0 ? (
@@ -92,63 +99,72 @@ export function Personas() {
       </div>
 
       {yo ? <CambiosPendientes yoId={yo.id} onResuelto={() => void cargar()} /> : null}
+    </div>
+  )
+}
 
-      <div className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold">Cuentas</h2>
-        {personas && resto.length === 0 ? (
-          <p className="text-tinta-suave">Aún no hay cuentas.</p>
-        ) : null}
-        {resto.length > 0 ? (
-          <Tabla
-            columnas={['Nombre', 'Rol', 'Academia', 'Estado', '']}
-            rejilla="sm:grid-cols-[minmax(0,2fr)_1fr_1fr_1fr_8rem]"
-          >
-            {resto.map((p) => (
-              <Fila key={p.id}>
-                <div className="flex min-w-0 items-center gap-3">
-                  <Avatar nombre={p.nombre} rol={p.rol} className="size-9" />
-                  <div className="min-w-0">
-                    <p className="truncate font-bold">{p.nombre}</p>
-                    {niveles.get(p.id) ? (
-                      <div className="mt-1">
-                        <NivelAlumno {...niveles.get(p.id)!} />
-                      </div>
-                    ) : null}
-                  </div>
+/** Pestaña Cuentas: todas las cuentas ya resueltas, con su estado. */
+export function Cuentas() {
+  const { personas, academias, error, accion } = usePersonas()
+  const { niveles } = useNiveles()
+  const resto = (personas ?? []).filter((p) => p.estado !== 'pendiente')
+
+  return (
+    <div className="flex flex-col gap-3">
+      <Aviso error={error} />
+      {personas && resto.length === 0 ? (
+        <p className="text-tinta-suave">Aún no hay cuentas.</p>
+      ) : null}
+      {resto.length > 0 ? (
+        <Tabla
+          columnas={['Nombre', 'Rol', 'Academia', 'Estado', '']}
+          rejilla="sm:grid-cols-[minmax(0,2fr)_1fr_1fr_1fr_8rem]"
+        >
+          {resto.map((p) => (
+            <Fila key={p.id}>
+              <div className="flex min-w-0 items-center gap-3">
+                <Avatar nombre={p.nombre} rol={p.rol} className="size-9" />
+                <div className="min-w-0">
+                  <p className="truncate font-bold">{p.nombre}</p>
+                  {niveles.get(p.id) ? (
+                    <div className="mt-1">
+                      <NivelAlumno {...niveles.get(p.id)!} />
+                    </div>
+                  ) : null}
                 </div>
-                <span className="text-sm">{ROL_ETIQUETA[p.rol]}</span>
-                <span className="truncate text-sm text-tinta-suave">
-                  {academias[p.academia_id ?? ''] ?? 'Sin academia'}
-                </span>
-                <Etiqueta tono={p.estado === 'activo' ? 'verde' : 'gris'}>
-                  {ETIQUETA_ESTADO[p.estado]}
-                </Etiqueta>
-                <span className="sm:justify-self-end">
-                  {p.estado === 'activo' ? (
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onPress={() => void accion('desactivar_cuenta', p.id)}
-                    >
-                      Desactivar
-                    </Button>
-                  ) : null}
-                  {p.estado === 'desactivado' ? (
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onPress={() => void accion('reactivar_cuenta', p.id)}
-                    >
-                      Reactivar
-                    </Button>
-                  ) : null}
-                </span>
-              </Fila>
-            ))}
-          </Tabla>
-        ) : null}
-      </div>
-    </section>
+              </div>
+              <span className="text-sm">{ROL_ETIQUETA[p.rol]}</span>
+              <span className="truncate text-sm text-tinta-suave">
+                {academias[p.academia_id ?? ''] ?? 'Sin academia'}
+              </span>
+              <Etiqueta tono={p.estado === 'activo' ? 'verde' : 'gris'}>
+                {ETIQUETA_ESTADO[p.estado]}
+              </Etiqueta>
+              <span className="sm:justify-self-end">
+                {p.estado === 'activo' ? (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onPress={() => void accion('desactivar_cuenta', p.id)}
+                  >
+                    Desactivar
+                  </Button>
+                ) : null}
+                {p.estado === 'desactivado' ? (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onPress={() => void accion('reactivar_cuenta', p.id)}
+                  >
+                    Reactivar
+                  </Button>
+                ) : null}
+              </span>
+            </Fila>
+          ))}
+        </Tabla>
+      ) : null}
+    </div>
   )
 }
 

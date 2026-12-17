@@ -199,7 +199,6 @@ export function Reportes() {
     ['dashboard_academia', 'listado_alumnos', 'pruebas_sin_apuntar'].includes(tipo)
   return (
     <section className="flex max-w-2xl flex-col gap-5">
-      <h1 className="text-3xl font-bold">Reportes</h1>
       <p className="text-tinta-suave">
         {rol === 'profesor'
           ? 'Exporta la asistencia de tus clases: solo nombre y asistencia.'

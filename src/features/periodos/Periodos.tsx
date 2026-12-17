@@ -44,7 +44,6 @@ export function Periodos() {
 
   return (
     <section className="flex max-w-xl flex-col gap-6">
-      <h1 className="text-3xl font-bold">Periodos</h1>
       <p className="text-tinta-suave">
         Cada periodo va de septiembre a agosto, y agosto queda libre. Al crearlo se generan las
         sesiones de todas las clases y las matrículas abiertas continúan solas.

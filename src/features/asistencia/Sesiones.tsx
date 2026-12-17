@@ -51,7 +51,6 @@ export function SesionesAsistencia() {
   const ahora = new Date()
   return (
     <section className="flex max-w-4xl flex-col gap-4">
-      <h1 className="text-3xl font-bold">Pasar lista</h1>
       <p className="text-tinta-suave">Sesiones de la última semana y de la próxima.</p>
       {cargando ? <p className="text-tinta-suave">Cargando…</p> : null}
       {!cargando && filas.length === 0 ? (

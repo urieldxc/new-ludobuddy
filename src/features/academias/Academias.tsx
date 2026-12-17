@@ -49,7 +49,6 @@ export function Academias() {
 
   return (
     <section className="flex max-w-xl flex-col gap-6">
-      <h1 className="text-3xl font-bold">Academias</h1>
       <form onSubmit={crear} className="flex flex-col gap-3" noValidate>
         <Campo
           id="nombre"
