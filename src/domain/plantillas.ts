@@ -72,7 +72,7 @@ const DEFINICION: Record<
       c('ausencias_sin_aviso', 'Ausencias sin aviso'),
       c('generados', 'Recuperables generados'),
       c('usados', 'Recuperables usados'),
-      c('saldo', 'Saldo de recuperables'),
+      c('saldo', 'Recuperaciones pendientes'),
     ],
     porDefecto: [
       'nombre',
@@ -96,7 +96,7 @@ const DEFINICION: Record<
       c('generados', 'Recuperables generados'),
       c('usados', 'Recuperables usados'),
       c('recuperaciones', 'Recuperaciones realizadas'),
-      c('saldo', 'Saldo de recuperables'),
+      c('saldo', 'Recuperaciones pendientes'),
     ],
     porDefecto: [
       'nombre',

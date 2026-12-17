@@ -167,12 +167,12 @@ export function DetalleAlumno({
           <Dato etiqueta="Generados" valor={r.generados} />
           <Dato etiqueta="Usados" valor={r.usados} />
           <Dato etiqueta="Recuperaciones realizadas" valor={r.recuperacionesRealizadas} />
-          <Dato etiqueta="Saldo" valor={r.saldo} />
+          <Dato etiqueta="Recuperaciones pendientes" valor={r.saldo} />
         </dl>
         {r.saldoNegativo ? (
           <p role="alert" className="text-sm font-semibold text-error">
-            Saldo negativo: una corrección de lista afectó a un recuperable ya gastado. Revisa si
-            hace falta un ajuste.
+            Recuperaciones pendientes en negativo: una corrección de lista afectó a un recuperable
+            ya gastado. Revisa si hace falta un ajuste.
           </p>
         ) : null}
       </Bloque>
@@ -245,7 +245,7 @@ export function DetalleAlumno({
           onSubmit={(e) => void ajustar(e)}
           className="flex flex-col gap-3 rounded-xl bg-papel px-4 py-3"
         >
-          <h3 className="font-display text-lg font-bold">Ajustar saldo</h3>
+          <h3 className="font-display text-lg font-bold">Ajustar recuperaciones pendientes</h3>
           <Campo
             id={`aj-cant-${alumno.id}`}
             etiqueta="Cantidad (negativa para restar)"

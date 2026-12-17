@@ -91,14 +91,14 @@ export function RecuperarClases() {
       <div className="flex flex-col gap-1">
         <h1 className="text-3xl font-bold">Recuperar clases</h1>
         <p className="text-lg">
-          Tus recuperables:{' '}
+          Recuperaciones pendientes:{' '}
           <span className={`font-bold ${saldo !== null && saldo < 0 ? 'text-error' : ''}`}>
             {saldo ?? '…'}
           </span>
         </p>
         {saldo !== null && saldo < 0 ? (
           <p className="text-sm text-error">
-            Tu saldo es negativo por una corrección en una lista. Habla con tu Dean.
+            Están en negativo por una corrección en una lista. Habla con tu Dean.
           </p>
         ) : null}
         <p className="text-sm text-tinta-suave">
@@ -168,7 +168,7 @@ export function RecuperarClases() {
           <p className="text-tinta-suave">Aún no hay movimientos.</p>
         ) : (
           <Tabla
-            columnas={['Movimiento', 'Fecha', 'Saldo']}
+            columnas={['Movimiento', 'Fecha', 'Cantidad']}
             rejilla="sm:grid-cols-[minmax(0,2fr)_1fr_5rem]"
           >
             {movimientos.map((m) => (

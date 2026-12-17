@@ -3,6 +3,9 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-17 · fix · Columna "Recuperaciones pendientes" del dashboard ensanchada a 14rem para que quepa la cabecera (features/dashboard/Dashboard.tsx).
+- 2026-12-17 · impl · La etiqueta "Saldo" pasa a "Recuperaciones pendientes" en dashboard, ficha de alumno, Recuperar y columnas de reportes (rama feature/texto-recuperaciones-pendientes); en el historial la columna es "Cantidad".
+- 2026-12-17 · decisión · development (d163281) subida a GitHub y fusionada en integration en local (sin push); build y 218 tests en verde.
 - 2026-12-17 · decisión · Spec 008 (spec, plan, tareas y dominio cambiosDatos) fusionada en development junto al estilo nuevo y el modo oscuro; sin push.
 - 2026-12-17 · impl · Spec 008 completa (T8): recorrido real de alumno (móvil, oscuro) y Dean (escritorio, claro): pedir, cancelar, rechazar, aprobar y menor sin tutor. Falta probar a mano el rol Rector. Cuenta alumno-prueba-008@example.com desactivada.
 - 2026-12-17 · impl · Spec 008 T7 (TDD): "Cambios de datos pendientes" en Personas (features/personas/CambiosPendientes.tsx): actual y propuesto, aprobar y rechazar con motivo; ui/Diferencias.tsx compartido con Mi perfil. 218 tests.

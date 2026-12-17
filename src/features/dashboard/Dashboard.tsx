@@ -219,7 +219,7 @@ export function Dashboard() {
                         : `${c.ausenciasSinAviso} faltas sin aviso`}
                     </span>
                     <span className={c.saldoTotal < 0 ? 'font-bold text-error' : ''}>
-                      Saldo {c.saldoTotal}
+                      Recuperaciones pendientes: {c.saldoTotal}
                     </span>
                   </span>
                 </li>
@@ -235,8 +235,8 @@ export function Dashboard() {
       ) : null}
       {resumenes.length > 0 ? (
         <Tabla
-          columnas={['Alumno', 'Asistencia', 'Saldo']}
-          rejilla="sm:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_6rem]"
+          columnas={['Alumno', 'Asistencia', 'Recuperaciones pendientes']}
+          rejilla="sm:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_14rem]"
         >
           {resumenes.map(({ alumno, r }) => (
             <li key={alumno.id}>
@@ -244,7 +244,7 @@ export function Dashboard() {
                 type="button"
                 aria-expanded={abierto === alumno.id}
                 onClick={() => setAbierto(abierto === alumno.id ? null : alumno.id)}
-                className="flex min-h-14 w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 text-left transition-colors hover:bg-papel/50 sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_6rem]"
+                className="flex min-h-14 w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 text-left transition-colors hover:bg-papel/50 sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_14rem]"
               >
                 <span className="flex min-w-0 items-center gap-3">
                   <Avatar nombre={alumno.nombre} rol="alumno" className="size-9" />
@@ -269,7 +269,8 @@ export function Dashboard() {
                 <span
                   className={`text-sm ${r.saldoNegativo ? 'font-bold text-error' : 'font-semibold'}`}
                 >
-                  Saldo {r.saldo}
+                  <span className="sm:hidden">Recuperaciones pendientes: </span>
+                  {r.saldo}
                 </span>
               </button>
               {abierto === alumno.id && periodo ? (
