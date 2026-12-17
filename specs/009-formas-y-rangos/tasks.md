@@ -7,4 +7,4 @@
 - [x] T5 (TDD): insignias, forma en Clases y tipos regenerados. Cubre CA1, CA10.
 - [x] T6 (TDD): sección Niveles (profesor, Dean, Rector) y niveles en Mi perfil. Cubre HU1 a HU4.
 - [x] T7 (TDD): "Asistencia por forma" en el dashboard. Cubre HU6, CA11, CA12.
-- [ ] T8: recorrido con agent-browser (móvil y escritorio, claro y oscuro) y cierre.
+- [x] T8: recorrido con agent-browser (móvil y escritorio, claro y oscuro) y cierre.
