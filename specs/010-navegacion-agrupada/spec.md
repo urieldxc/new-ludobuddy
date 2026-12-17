@@ -1,6 +1,6 @@
 # Spec 010: Navegación agrupada y ficha única del alumno
 
-Estado: borrador, pendiente de revisión (2026-12-17). Reorganiza pantallas de las specs 001, 002, 003, 004, 006, 007, 008 y 009 sin cambiar sus reglas. Sin tecnología.
+Estado: aprobada (2026-12-17), con las tres propuestas de "Preguntas abiertas" aceptadas. Reorganiza pantallas de las specs 001, 002, 003, 004, 006, 007, 008 y 009 sin cambiar sus reglas. Sin tecnología.
 
 ## Objetivo
 
@@ -79,8 +79,10 @@ Cambiar reglas de negocio o permisos, rediseñar el aspecto de las pantallas, bu
 - **Fase 1** (R1 a R5, CA1 a CA5, CA13): reorganizar menú, rutas y pestañas con las pantallas actuales. No toca la base de datos.
 - **Fase 2** (R6 a R12, CA6 a CA12): ficha única, "Mis alumnos", Pendientes unificado, contador y búsqueda. Cada fase se revisa y se puede fusionar por separado.
 
-## Preguntas abiertas
+## Decisiones
 
-1. El profesor necesita algún sitio donde proponer ascensos sin ver Personas. Propuesta: la entrada "Mis alumnos" (R8). Es el antiguo Niveles, recortado a su caso.
-2. Los Deans y el Rector, ¿deben ver también los ascensos propuestos ya resueltos (histórico)? Propuesta: sí, las últimas 10 al final de Pendientes, como ahora en Niveles.
-3. El contador de pendientes cuenta cada solicitud como 1, sin distinguir tipos. ¿Vale?
+Aprobadas el 2026-12-17:
+
+1. El profesor tiene la entrada "Mis alumnos" (el antiguo Niveles recortado a nombre, nivel y proponer ascenso).
+2. Al final de Pendientes se ven las últimas 10 propuestas de ascenso ya resueltas.
+3. El contador del menú cuenta cada solicitud como 1, sin distinguir tipos.
