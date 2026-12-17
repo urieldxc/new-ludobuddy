@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-17 · impl · Spec 009: las insignias de forma y rango se ven también en Personas y en Alumnos (lib/niveles/useNiveles.ts); en Personas solo las cuentas de alumnos activos.
 - 2026-12-17 · impl · Spec 009 completa (T8): Clases, Niveles (escritorio y móvil, oscuro; datos simulados con la red) y Dashboard revisados con agent-browser. Sin probar a mano: flujo del profesor y bloque por forma con datos reales (no hay profesor ni alumnos activos de prueba en la academia trueno); lo cubren los tests SQL y de componentes.
 - 2026-12-17 · impl · Spec 009 T5-T7: insignias (ui/InsigniaForma), forma en Clases, sección Niveles (profesor propone; Dean y Rector aprueban, rechazan y ajustan), Mi nivel en el perfil y bloque "Asistencia por forma" en el dashboard. 252 tests.
 - 2026-12-17 · impl · Spec 009 T1-T4: domain/formas.ts (TDD, 20 tests), migraciones en producción (formas, rangos, propuestas, RPC de ascensos, guardar_clase con forma, sin escritura directa), tipos regenerados y supabase/tests/seguridad_009.sql en verde; rpc_002 adaptado.

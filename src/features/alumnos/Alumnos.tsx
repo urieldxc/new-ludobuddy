@@ -6,6 +6,8 @@ import { DIAS, hoyMadrid } from '../../lib/supabase/rpc'
 import { Avatar } from '../../ui/Avatar'
 import { useAcademia } from '../../ui/useAcademia'
 import { CargaCsv } from './CargaCsv'
+import { NivelAlumno } from '../../ui/InsigniaForma'
+import { useNiveles } from '../../lib/niveles/useNiveles'
 
 type Alumno = { id: string; nombre: string }
 type Clase = { id: string; nombre: string; dia: number; hora: string }
@@ -22,6 +24,7 @@ export function Alumnos() {
   const [periodoId, setPeriodoId] = useState('')
   const [academias, setAcademias] = useState<{ id: string; nombre: string }[]>([])
   const [error, setError] = useState('')
+  const { niveles } = useNiveles()
 
   const cargar = useCallback(async () => {
     if (!academiaId) return
@@ -123,6 +126,11 @@ export function Alumnos() {
                   <Avatar nombre={al.nombre} rol="alumno" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold">{al.nombre}</p>
+                    {niveles.get(al.id) ? (
+                      <div className="my-1">
+                        <NivelAlumno {...niveles.get(al.id)!} />
+                      </div>
+                    ) : null}
                     <p className="text-sm text-tinta-suave">
                       Suscripción: {suyas.length} {suyas.length === 1 ? 'clase' : 'clases'} por
                       semana

@@ -7,6 +7,8 @@ import { Avatar } from '../../ui/Avatar'
 import { ROL_ETIQUETA } from '../../ui/roles'
 import { CambiosPendientes } from './CambiosPendientes'
 import { Etiqueta, Fila, Tabla } from '../../ui/Tabla'
+import { NivelAlumno } from '../../ui/InsigniaForma'
+import { useNiveles } from '../../lib/niveles/useNiveles'
 
 type Tutor = { alumno_id: string; nombre: string; contacto: string }
 const ETIQUETA_ESTADO: Record<EstadoCuenta, string> = {
@@ -23,6 +25,7 @@ export function Personas() {
   const [tutores, setTutores] = useState<Record<string, Tutor>>({})
   const [academias, setAcademias] = useState<Record<string, string>>({})
   const [error, setError] = useState('')
+  const { niveles } = useNiveles()
 
   const cargar = useCallback(async () => {
     const [p, t, a] = await Promise.all([
@@ -106,6 +109,11 @@ export function Personas() {
                   <Avatar nombre={p.nombre} rol={p.rol} className="size-9" />
                   <div className="min-w-0">
                     <p className="truncate font-bold">{p.nombre}</p>
+                    {niveles.get(p.id) ? (
+                      <div className="mt-1">
+                        <NivelAlumno {...niveles.get(p.id)!} />
+                      </div>
+                    ) : null}
                   </div>
                 </div>
                 <span className="text-sm">{ROL_ETIQUETA[p.rol]}</span>
