@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-17 · fix · Spec 010: marcadas como hechas T3, T5 y T10 en tasks.md (el marcador no las había detectado).
 - 2026-12-17 · impl · Spec 010 completa (T10): recorrido de la fase 2 con agent-browser como Dean (Alumnos con ficha en escritorio claro y móvil, filtros, Equipo, Pendientes con contador). 312 tests, build y formato en verde. Sin ver en navegador: menús de Rector y profesor, flujo del profesor y escritura del buscador (cubiertos por tests).
 - 2026-12-17 · impl · Spec 010 T9 (TDD): contador de pendientes junto a Personas en el menú (lib/pendientes, ui/ContadorPendientes): altas + cambios de datos + ascensos, sin número si es 0, solo Dean y Rector; se recalcula al cambiar de pantalla y al resolver. La pestaña Pendientes ya tenía los tres bloques. 312 tests.
 - 2026-12-17 · impl · Spec 010 T8 (TDD): pestaña Alumnos con todas las cuentas (activas y desactivadas), buscador, filtro de estado, ficha desplegable y Desactivar/Reactivar; pestaña Equipo (profesores, Deans y Rectores) con buscador y filtros; BarraFiltros compartida. Cuentas sustituida por Equipo. 307 tests. Vista en navegador con datos reales (Dean trueno, escritorio y móvil).
