@@ -27,7 +27,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Los tests no hablan con Supabase: basta con valores de relleno para crear el cliente.
       - run: npm test
+        env:
+          VITE_SUPABASE_URL: https://ejemplo.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ejemplo
       - run: npm run build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
