@@ -3,7 +3,10 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
-- 2026-12-18 · impl · Marca: logo de Ludosport Levante (public/logo.png) en menú y acceso sin la "L", título "Ludobuddy" y favicon (public/favicon.png).
+- 2026-12-18 · impl · Logo sustituido por la versión sin texto (public/logo.png y favicon.png).
+- 2026-12-18 · fix · Marca de agua centrada y tarjeta del usuario opaca por encima (app/Shell.tsx).
+- 2026-12-18 · impl · Marca de agua: logo al 5% de opacidad al fondo del menú lateral y del cajón móvil, recortado por el borde (app/Shell.tsx).
+- 2026-12-18 · impl · Marca: logo de Ludosport Levante (public/logo.png) en menú (app/Shell.tsx) y acceso (ui/PantallaAcceso.tsx) sin la "L", título "Ludobuddy" y favicon (public/favicon.png).
 2026-12-18 · feature · Spec 011: calendario semanal propio (CalendarioSemanal, domain/calendario) en Clases y Pasar lista; Pasar lista muestra las sesiones de hoy y la tabla solo con 'Ver como lista' (T1-T5)
 2026-12-17 · spec · Spec 011 aprobada con plan y tareas T1-T5 (solo frontend, calendario semanal propio sin librería)
 2026-12-17 · spec · Spec 011 (calendario semanal en Clases y Pasar lista de hoy con 'Ver como lista') en borrador (specs/011-calendario-semanal/spec.md)

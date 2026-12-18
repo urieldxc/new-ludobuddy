@@ -17,6 +17,18 @@ function Marca() {
   )
 }
 
+/** Logo grande y casi transparente al fondo del menú, recortado por el borde. */
+function MarcaDeAgua() {
+  return (
+    <img
+      src="/logo.png"
+      alt=""
+      aria-hidden="true"
+      className="pointer-events-none absolute -bottom-10 left-1/2 w-72 max-w-none -translate-x-1/2 select-none opacity-5"
+    />
+  )
+}
+
 function Menu({ perfil }: { perfil: Perfil }) {
   const enlace = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.95rem] font-semibold transition-colors ${
@@ -37,7 +49,7 @@ function Menu({ perfil }: { perfil: Perfil }) {
 
 function Usuario({ perfil, onSalir }: { perfil: Perfil; onSalir: () => void }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-linea p-2.5">
+    <div className="relative flex items-center gap-3 rounded-xl border border-linea bg-superficie p-2.5">
       <NavLink to="/mi-perfil" aria-label="Mi perfil" className="rounded-full">
         <Avatar nombre={perfil.nombre} rol={perfil.rol} usuarioId={perfil.id} className="size-9" />
       </NavLink>
@@ -73,7 +85,8 @@ export function Shell() {
   return (
     <div className="min-h-dvh lg:pl-64">
       {/* Escritorio: barra lateral fija */}
-      <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col gap-6 border-r border-linea bg-superficie px-4 py-5 lg:flex">
+      <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col gap-6 overflow-hidden border-r border-linea bg-superficie px-4 py-5 lg:flex">
+        <MarcaDeAgua />
         <Marca />
         <div className="flex-1 overflow-y-auto">
           <Menu perfil={perfil} />
@@ -126,8 +139,9 @@ export function Shell() {
             onClick={(e) => {
               if ((e.target as HTMLElement).closest('a')) setAbierto(false)
             }}
-            className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col gap-6 bg-superficie px-4 py-5 shadow-xl"
+            className="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col gap-6 overflow-hidden bg-superficie px-4 py-5 shadow-xl"
           >
+            <MarcaDeAgua />
             <Marca />
             <div className="flex-1 overflow-y-auto">
               <Menu perfil={perfil} />
