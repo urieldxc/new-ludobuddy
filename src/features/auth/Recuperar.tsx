@@ -14,7 +14,7 @@ export function Recuperar() {
     e.preventDefault()
     setEnviando(true)
     await supabase.auth.resetPasswordForEmail(correo.trim(), {
-      redirectTo: `${window.location.origin}/nueva-contrasena`,
+      redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}nueva-contrasena`,
     })
     setEnviando(false)
     setEnviado(true) // Misma respuesta exista o no el correo.

@@ -53,7 +53,7 @@ export function CargaCsv({
       body: {
         academiaId,
         alumnos: resultado.validas,
-        redirectTo: `${window.location.origin}/nueva-contrasena`,
+        redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}nueva-contrasena`,
       },
     })
     setEnviando(false)

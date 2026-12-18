@@ -11,7 +11,7 @@ import { seccionesDe } from './navegacion'
 function Marca() {
   return (
     <div className="flex items-center gap-2.5 px-2">
-      <img src="/logo.png" alt="" className="size-9" />
+      <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" className="size-9" />
       <span className="font-display text-lg font-extrabold tracking-tight">Ludobuddy</span>
     </div>
   )
@@ -21,7 +21,7 @@ function Marca() {
 function MarcaDeAgua() {
   return (
     <img
-      src="/logo.png"
+      src={`${import.meta.env.BASE_URL}logo.png`}
       alt=""
       aria-hidden="true"
       className="pointer-events-none absolute -bottom-10 left-1/2 w-72 max-w-none -translate-x-1/2 select-none opacity-5"

@@ -3,6 +3,7 @@
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
 
+- 2026-12-18 · impl · Despliegue en GitHub Pages: workflow .github/workflows/pages.yml (al subir a main), base y basename desde VITE_BASE, 404.html para la SPA; requiere activar Pages y 2 secretos.
 - 2026-12-18 · impl · Logo sustituido por la versión sin texto (public/logo.png y favicon.png).
 - 2026-12-18 · fix · Marca de agua centrada y tarjeta del usuario opaca por encima (app/Shell.tsx).
 - 2026-12-18 · impl · Marca de agua: logo al 5% de opacidad al fondo del menú lateral y del cajón móvil, recortado por el borde (app/Shell.tsx).
