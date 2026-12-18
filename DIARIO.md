@@ -2,6 +2,7 @@
 
 Una o dos líneas por entrada, la más reciente arriba. Formato: `AAAA-MM-DD · tipo · qué cambió (spec/archivo)`.
 Tipos: `regla`, `impl`, `decisión`, `fix`.
+- 2026-12-18 · impl · App desplegada en https://urieldxc.github.io/new-ludobuddy/ (workflow lanzado a mano desde feature/011); PR #1 fusionado en main con solo pages.yml; tests de CI con valores de relleno de Supabase.
 - 2026-12-18 · decisión · Rama chore/workflow-pages (solo pages.yml, disparo manual) subida para llevarlo a main por PR: GitHub solo muestra "Run workflow" si el archivo está en la rama por defecto.
 
 - 2026-12-18 · impl · Despliegue en GitHub Pages: workflow .github/workflows/pages.yml (al subir a main), base y basename desde VITE_BASE, 404.html para la SPA; requiere activar Pages y 2 secretos.
